@@ -891,3 +891,10 @@ vs. "es un problema real y persistente", no para confirmar el video largo.
 - **Dónde:** ruta nueva `kx_montaje.py` → `KxVideo` (composición de prueba sobre el sobregiro). `pipeline.py --voice qw_korex` sigue en `korex_motion.py` (la ruta nueva aún solo monta el sobregiro): ningún vídeo subido cambia.
 - **Medido:** tramo 6–18 s del piloto, sobre el MP4: −14,4 LUFS, −1,1 dBTP, ducking de la música 10,2 dB, Whisper 97,1 % (34/35 palabras), SFX ≤ −8,6 dB bajo la voz. Detalle en `misiones/0001-fase5-sonido.md`.
 - **Hipótesis:** puntuar solo los beats (en vez de un whoosh por corte) hace que el giro y la cifra se noten; el −14 LUFS evita que YouTube baje o suba el vídeo y deja la voz comparable entre Shorts.
+
+## 2026-11-29 — KoreX, Misión 0001 Fase 6: modo animatic
+- **Investigación/origen:** plan de la misión 0001 (Fase 6, «modo animatic a baja resolución con la voz final»). Hace falta revisar ritmo y sincronía del montaje sin pagar el render de ~2 min cada vez.
+- **Cambio:** `kx_montaje.py --animatic` + `kx_animatic.py`: el mismo manifest y la misma `KxVideo` a 270×480, 1 de cada 2 frames (15 fps), sin grano, con la voz sola; mide la sincronía por palabra (correlación cruzada del audio + alineación de frames contra el final) con control negativo.
+- **Dónde:** herramienta de previsualización de la ruta nueva; no cambia el render final ni ningún vídeo publicado (`KxVideo` solo gana la prop `animatic`, que por defecto es `false`).
+- **Medido:** piloto completo en 11,6 s contra 129,7 s del final (×11,2); audio Δ 0 ms en 176 palabras; karaoke Δ máx 95 ms; cortes Δ máx 33 ms; el desfase inyectado (200 ms / 4 frames) falla. Whisper no sirve de criterio: da hasta 208 ms sobre el mismo audio. Detalle en `misiones/0001-fase6-animatic.md`.
+- **Hipótesis:** con un animatic de 12 s, los pendientes de Fabian (transiciones, largo, velocidad de la mano) se deciden mirando el vídeo entero y no frames sueltos.

@@ -13,6 +13,9 @@ Guion JSON + `words.json` de `qw_korex` → manifest → `npx remotion render Kx
 Audio (Fase 5): `kx_sonido.py` — voz + música con ducking + SFX solo en los beats + máster
 −14 LUFS; el MP4 final lleva esa pista (el render de Remotion sale mudo). `--tramo A B`
 renderiza solo ese tramo. Sustituye a `korex_motion.py` → KorexMotion (LEGACY, de referencia).
+Animatic (Fase 6): `--animatic` — el mismo manifest a 270×480, sin grano, con la voz sola, y la
+sincronía por palabra medida (`kx_animatic.py`). `--con-final` renderiza también el final de
+referencia con el mismo bundle y el mismo reloj; `--final MP4` compara contra uno ya hecho.
 """
 from __future__ import annotations
 
@@ -35,6 +38,7 @@ KX = MG / "src" / "kx"
 PILOT = ROOT / "output" / "2026-11-21-el-banco-no-te-bloque-la-compra-por-erro"
 GUION = ROOT / "scripts" / "korex-sobregiro-cortesia.json"
 EVID = ROOT / "misiones" / "evidencia" / "0001-fase4"
+EVID_ANIMATIC = ROOT / "misiones" / "evidencia" / "0001-fase6"
 FPS = 30
 SEED = 20261129
 PLANTILLAS = ("hook", "tadeo", "pizarra", "heroe", "giro", "cierre")
@@ -250,6 +254,11 @@ def main() -> int:
     ap.add_argument("--evid", default=str(EVID))
     ap.add_argument("--tramo", nargs=2, type=float, metavar=("A", "B"),
                     help="renderiza solo el tramo A-B s (frames de remotion + audio recortado igual)")
+    ap.add_argument("--animatic", action="store_true", help="animatic 270×480 con la voz + sincronía medida (Fase 6)")
+    ap.add_argument("--con-final", action="store_true", help="con --animatic: renderiza también el final de referencia")
+    ap.add_argument("--final", default=None, help="con --animatic: MP4 final ya renderizado para comparar la imagen")
+    ap.add_argument("--whisper", action="store_true", help="con --animatic: Whisper como dato auxiliar (no decide)")
+    ap.add_argument("--control", action="store_true", help="con --animatic y final: control negativo (desfase inyectado debe fallar)")
     a = ap.parse_args()
     import kx_gate
     import kx_sonido
@@ -268,6 +277,8 @@ def main() -> int:
 
     plan = PLAN_SOBREGIRO if Path(a.guion).name == GUION.name else None
     m = build_manifest(data, words, f"kxm/montaje/{voice.name}", plan)
+    if a.animatic:
+        return animatic(a, m, words, voice)
     props = evid / "props.json"
     props.write_text(json.dumps({"manifest": m}, ensure_ascii=False, indent=1), encoding="utf-8")
     lay = layout()
@@ -283,6 +294,8 @@ def main() -> int:
     subprocess.run(["npx", "remotion", "render", "src/index.jsx", "KxVideo", str(mudo), f"--props={props}",
                     "--crf=18", "--muted", "--log=error", *frames], cwd=MG, check=True, shell=True, timeout=3600)
     render_s = round(time.time() - t, 1)
+    import kx_animatic
+    (out / "manifest.sha1").write_text(kx_animatic.manifest_sha1(m), encoding="utf-8")  # para comparar con el animatic
     # Fase 5: el audio lo hace kx_sonido (voz + música con ducking + SFX en los beats + máster
     # −14 LUFS); se sustituye la pista sin re-codificar el vídeo.
     snd = kx_sonido.mezclar(data, m, voice, out / "sonido", tramo)
@@ -354,6 +367,74 @@ def main() -> int:
     kx_gate.contact_sheet(video, evid / "contactsheet.png")
     kx_gate.save_report(evid / "gate.json", report)
     print(json.dumps({k: v for k, v in report.items() if k != "transiciones"}, ensure_ascii=False, indent=1))
+    print("OK" if not fails else "FALLA")
+    return 1 if fails else 0
+
+
+def animatic(a, m: dict, words: list, voice: Path) -> int:
+    """Fase 6: el mismo manifest, la misma composición; barato y con el timing del final."""
+    import kx_animatic as ka
+    import kx_gate
+
+    out = Path(a.out).resolve() if a.out else ROOT / "output" / f"{dt.date.today():%Y-%m-%d}-kx-animatic"
+    evid = Path(a.evid).resolve() if a.evid != str(EVID) else EVID_ANIMATIC
+    out.mkdir(parents=True, exist_ok=True)
+    evid.mkdir(parents=True, exist_ok=True)
+    sha = ka.manifest_sha1(m)
+    props = out / "props_animatic.json"
+    props.write_text(json.dumps({"manifest": m, "animatic": True}, ensure_ascii=False), encoding="utf-8")
+    serve, bundle_s = ka.bundle(_log)
+    voz_pub = serve / "public" / m["voice"]  # el bundle se reutiliza: la voz se copia aparte
+    voz_pub.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(voice, voz_pub)
+    mudo, video = out / "animatic_mudo.mp4", out / "animatic.mp4"
+    _log(f"animatic {m['durationInFrames']} frames (1 de cada {ka.NTH}) a ×{ka.SCALE} → {video}")
+    render_s = ka.render(serve, props, mudo)
+    mux_s = ka.mux_voz(mudo, voice, video)
+    tiempos = {"bundle_s": bundle_s, "animatic": {"render_s": render_s, "mux_s": mux_s, "total_s": round(render_s + mux_s, 1),
+                                                   "escala": ka.SCALE, "fps": FPS / ka.NTH, "nth": ka.NTH, "crf": ka.CRF, "grano": False}}
+    final = Path(a.final).resolve() if a.final else None
+    if a.con_final:
+        final = out / "final_mudo.mp4"
+        pf = out / "props_final.json"
+        pf.write_text(json.dumps({"manifest": m}, ensure_ascii=False), encoding="utf-8")
+        _log(f"final de referencia {m['durationInFrames']} frames a ×1 → {final}")
+        tiempos["final"] = {"render_s": ka.render(serve, pf, final, scale=1, crf=18, nth=1), "escala": 1, "fps": FPS, "crf": 18, "grano": True}
+        (out / "manifest.sha1").write_text(sha, encoding="utf-8")
+    if "final" in tiempos:
+        tiempos["razon"] = round(tiempos["final"]["render_s"] / tiempos["animatic"]["total_s"], 2)
+        tiempos["ok"] = tiempos["razon"] >= 10
+    kx_gate.save_report(evid / "tiempos.json", tiempos)
+
+    sync: dict = {"manifest_sha1": sha, "audio": ka.sync_audio(video, voice, words)}
+    fails = [] if sync["audio"]["ok"] else [f"audio: Δ máx {sync['audio'].get('max_ms')} ms > {ka.DELTA_MAX_MS}"]
+    if final:
+        ref_sha = final.parent / "manifest.sha1"
+        sync["final"] = {"video": str(final), "manifest_sha1": ref_sha.read_text().strip() if ref_sha.exists() else None}
+        if sync["final"]["manifest_sha1"] != sha:
+            fails.append("el final de referencia no sale del mismo manifest (manifest.sha1 distinto o ausente)")
+        sync["imagen"] = ka.sync_imagen(video, final, words, m["scenes"])
+        for k in ("karaoke", "cortes"):
+            if not sync["imagen"][k]["ok"]:
+                fails.append(f"imagen/{k}: Δ máx {sync['imagen'][k].get('max_ms')} ms > {ka.DELTA_MAX_MS}")
+        if a.control:
+            sync["control_negativo"] = ka.control_negativo(video, final, voice, words, m["scenes"], out)
+            if not sync["control_negativo"]["detecta"]:
+                fails.append("control negativo: un desfase inyectado pasó la medición")
+    else:
+        sync["imagen"] = None
+        fails.append("sin render final para comparar la imagen (--con-final o --final)")
+    if a.whisper:
+        sync["whisper"] = ka.sync_whisper(video, words)
+    if tiempos.get("ok") is False:
+        fails.append(f"tiempo: el final tarda solo ×{tiempos['razon']} lo del animatic (< ×10)")
+    sync["fails"] = fails
+    kx_gate.save_report(evid / "sync.json", sync)
+    kx_gate.contact_sheet(video, evid / "contactsheet.png")
+    brief = {"tiempos": tiempos, "audio": {k: sync["audio"][k] for k in ("n", "mediana_ms", "max_ms", "ok")},
+             "imagen": sync["imagen"] and {k: {x: sync["imagen"][k][x] for x in ("n", "max_ms", "ok")} for k in ("karaoke", "cortes")},
+             "whisper": sync.get("whisper"), "control": (sync.get("control_negativo") or {}).get("detecta"), "fails": fails}
+    print(json.dumps(brief, ensure_ascii=False, indent=1))
     print("OK" if not fails else "FALLA")
     return 1 if fails else 0
 
