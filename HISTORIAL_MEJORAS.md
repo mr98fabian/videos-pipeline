@@ -877,3 +877,10 @@ vs. "es un problema real y persistente", no para confirmar el video largo.
 - **Medido:** con el rig real de Remotion, el cuerpo coincide con su lámina (IoU ≥ 0,992, tinta ~100 %) y la cabeza cae a ≤ 0,1 % del ancho del antifaz de su sitio (`py kx_lamina.py --rig`). Comprobado en 6 fotogramas del piloto del sobregiro (las tres poses que usa tienen lámina): el gancho, las escenas de personaje y el Tadeo acompañante, sin solaparse con el título.
 - **Hipótesis:** un Tadeo idéntico entre escenas, con parpadeo y cara viva, se lee como personaje de serie y no como recortes de IA distintos; se mide con «Regular viewers» de los Shorts KOREX siguientes.
 - **Ajuste (27 nov, mismo día):** franja del cuello de `orgulloso` arreglada. Su cara es más larga que la del rig y el corte dejaba una banda de su mandíbula en el cuerpo. Ahora la cabeza se corta en la barbilla propia de la lámina y la del rig baja hasta apoyarse en ella (0,08 A en `orgulloso`, ≤ 0,02 A en las otras cuatro del rig), y el relleno del cuello continúa el tono del cuerpo. Medido: mismo gris encima y debajo del corte.
+
+## 2026-11-29 — El iris sale de la ruta legacy KorexVideo.jsx (decisión C4)
+- **Investigación/origen:** decisión C4 de Fabian (transiciones oficiales = barrido de tinta + flash-cut). La PR #23 la marcó resuelta diciendo que no había código que quitar; la auditoría mostró que el iris seguía en `KorexVideo.jsx` y se renderizaba cada 3.er corte.
+- **Cambio:** `motion_graphics/src/korex/KorexVideo.jsx`: fuera `"iris"` de `KX_TRANSITIONS`, su máscara SVG y su whoosh. El ciclo (`i % KX_TRANSITIONS.length`) pasa de 3 a 2 variantes. Comentarios de `korex_engine.py` alineados.
+- **Dónde:** solo la ruta legacy (`--korex-legacy` / composición `KorexVideo`): los vídeos legacy nuevos rotan 2 transiciones. La ruta por defecto (KorexMotion) no cambia; ningún vídeo ya subido se regenera.
+- **Medido:** el JSX compila con esbuild; sin render.
+- **Hipótesis:** ninguna de rendimiento; es coherencia con la guía de estilo.

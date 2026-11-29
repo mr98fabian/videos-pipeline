@@ -24,8 +24,8 @@ import { makeCamera, parallaxDepth, pop, POP_EASE, SLAM_EASE } from "../archivo/
 //     que cada imagen generada no traiga su propio balance de blancos.
 //  3. TIPOGRAFIA anclada SIEMPRE en la misma zona (sin rebotar), resaltado
 //     karaoke unicamente en el acento del villano de esa escena.
-//  4. CORTES DUROS sobre golpe de foley; 3 wipes de la era rubber-hose (iris,
-//     barrido, match-cut) rotando. Cero disolvencias lentas.
+//  4. CORTES DUROS sobre golpe de foley; 2 wipes de la era rubber-hose (barrido,
+//     flash-cut) rotando. Cero disolvencias lentas.
 //  5. MOVIMIENTO: push-in lento de camara + squash-stretch del personaje sobre
 //     las silabas. Nada de punch-zooms aleatorios.
 //
@@ -282,36 +282,16 @@ const DataAnnotation = ({ variant, from = 0, dur = 22, accent }) => {
 };
 
 // ============================================================================
-// TRANSICIONES rubber-hose (regla 4): iris, barrido de tinta, match-cut blanco.
+// TRANSICIONES rubber-hose (regla 4): barrido de tinta y flash-cut blanco (C4: sin iris).
 // Duras y cortas. Nada de fundidos.
 // ============================================================================
-const KX_TRANSITIONS = ["iris", "inkSweep", "flashCut"];
+const KX_TRANSITIONS = ["inkSweep", "flashCut"];
 
 const Transition = ({ at, variant, dur = 12 }) => {
   const frame = useCurrentFrame();
   const local = frame - at;
   if (local < 0 || local > dur) return null;
   const t = interpolate(local, [0, dur], [0, 1]);
-
-  if (variant === "iris") {
-    // iris clasico: cierra y abre sobre el corte
-    const r = local < dur / 2
-      ? interpolate(local, [0, dur / 2], [80, 0], { easing: Easing.in(Easing.quad) })
-      : interpolate(local, [dur / 2, dur], [0, 80], { easing: Easing.out(Easing.quad) });
-    return (
-      <AbsoluteFill style={{ pointerEvents: "none" }}>
-        <svg width="100%" height="100%">
-          <defs>
-            <mask id="kxiris">
-              <rect width="100%" height="100%" fill="#fff" />
-              <circle cx="540" cy="900" r={`${r}%`} fill="#000" />
-            </mask>
-          </defs>
-          <rect width="100%" height="100%" fill={KX_INK} mask="url(#kxiris)" />
-        </svg>
-      </AbsoluteFill>
-    );
-  }
 
   if (variant === "inkSweep") {
     const pos = interpolate(t, [0, 1], [-30, 130]);
@@ -512,8 +492,7 @@ export const KorexVideo = ({ manifest }) => {
       {/* SFX de corte, emparejado al caracter de cada transicion */}
       {scenes.slice(1).map((s, i) => {
         const v = KX_TRANSITIONS[i % KX_TRANSITIONS.length];
-        const sfx = v === "iris" ? { src: "proof/whoosh.mp3", vol: 0.4 }
-                  : v === "inkSweep" ? { src: "proof/paper.mp3", vol: 0.42 }
+        const sfx = v === "inkSweep" ? { src: "proof/paper.mp3", vol: 0.42 }
                   : { src: "proof/impact.mp3", vol: 0.38 };
         return (
           <Sequence key={`sfx-${i}`} from={s.from} durationInFrames={18}>
