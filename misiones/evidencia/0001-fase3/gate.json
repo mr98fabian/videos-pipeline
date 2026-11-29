@@ -5,9 +5,9 @@
     18.0
   ],
   "determinismo": {
-    "hash_run1": "b764108aa97559fa2b7f93a57ec4aa558bba05c3e1f6b5dec15ea779c5701167",
-    "hash_run2": "b764108aa97559fa2b7f93a57ec4aa558bba05c3e1f6b5dec15ea779c5701167",
-    "hash_seed_plus_1": "6a64e2f8cc06f26b2f4e011ee70e828d728d45eee3c60c44da2a5c42b279f9fa"
+    "hash_run1": "1fb5c81f6b4afb778f07e94e398a49d754bd03e3a04dd7c4b978eb81f069805e",
+    "hash_run2": "1fb5c81f6b4afb778f07e94e398a49d754bd03e3a04dd7c4b978eb81f069805e",
+    "hash_seed_plus_1": "a94d8a4d1094557b00f8ad0098226962cd5ed6ddd50694781ec32fbb9bd39aaa"
   },
   "sincronia": [
     {
@@ -86,68 +86,68 @@
   "ancho": [
     {
       "id": "mito",
-      "wMin": 5.32,
-      "wMax": 10.34,
-      "ratio": 0.514
+      "wMin": 7.95,
+      "wMax": 10.83,
+      "ratio": 0.734
     },
     {
       "id": "tache",
-      "wMin": 9.96,
-      "wMax": 11.56,
-      "ratio": 0.861
+      "wMin": 8.55,
+      "wMax": 10.38,
+      "ratio": 0.823
     },
     {
       "id": "verdad",
-      "wMin": 5.65,
-      "wMax": 10.58,
-      "ratio": 0.534
+      "wMin": 7.7,
+      "wMax": 11.09,
+      "ratio": 0.694
     },
     {
       "id": "arrastre",
-      "wMin": 8.52,
-      "wMax": 12.08,
-      "ratio": 0.705
+      "wMin": 10.25,
+      "wMax": 12.71,
+      "ratio": 0.806
     },
     {
       "id": "cargo",
-      "wMin": 8.08,
-      "wMax": 12.02,
-      "ratio": 0.672
+      "wMin": 10.1,
+      "wMax": 12.77,
+      "ratio": 0.791
     },
     {
       "id": "subraya",
-      "wMin": 11.32,
-      "wMax": 12.51,
-      "ratio": 0.905
+      "wMin": 10.19,
+      "wMax": 12.2,
+      "ratio": 0.835
     },
     {
       "id": "total",
-      "wMin": 9.77,
-      "wMax": 14.23,
-      "ratio": 0.686
+      "wMin": 10.48,
+      "wMax": 14.9,
+      "ratio": 0.703
     },
     {
       "id": "veces",
-      "wMin": 5.05,
-      "wMax": 7.65,
-      "ratio": 0.66
+      "wMin": 6.95,
+      "wMax": 8.2,
+      "ratio": 0.848
     },
     {
       "id": "compras",
-      "wMin": 3.35,
-      "wMax": 7.8,
-      "ratio": 0.429
+      "wMin": 6.25,
+      "wMax": 8.18,
+      "ratio": 0.764
     }
   ],
   "escala_mano": {
-    "mito": 2.831,
-    "tache": 2.487,
+    "mito": 2.835,
+    "tache": 2.483,
     "verdad": 1.631,
     "arrastre": 1,
-    "cargo": 2.709,
+    "cargo": 2.705,
     "subraya": 1,
     "total": 1,
-    "veces": 2.385,
+    "veces": 2.372,
     "compras": 1
   },
   "trazo_frames": {
@@ -156,14 +156,14 @@
     "completo": 359
   },
   "palette_still": {
-    "off_palette": 2.7e-05,
-    "debt": 0.0072,
+    "off_palette": 2.6e-05,
+    "debt": 0.0067,
     "char_color_fraction": 0.0
   },
   "palette": {
     "frames": 72,
-    "off_palette_max": 0.000324,
-    "debt_max": 0.0081,
+    "off_palette_max": 0.000392,
+    "debt_max": 0.0077,
     "char_color_fraction": 0.0
   },
   "safe_zone": {

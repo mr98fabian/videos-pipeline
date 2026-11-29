@@ -65,11 +65,11 @@ export const MANO = {
   vEnd: 0.5, // px/ms al apoyar y al levantar
   acc: 0.014, // px/ms² (aceleración y frenado)
   curvK: 0.45, // rad: cuánto giro hace falta para frenar
-  jitterPx: 1.5, // amplitud del temblor perpendicular
-  jitterLen: 55, // px por periodo del temblor
-  thinning: 0.42, // cuánto adelgaza la velocidad (0 = ancho fijo)
-  taperIn: 12, // px de punta al apoyar
-  taperOut: 20, // px de punta al levantar
+  jitterPx: 3, // amplitud del temblor perpendicular (crítica F3 #4: 1,5 no se veía)
+  jitterLen: 120, // px por periodo: comba lenta, no vibración
+  thinning: 0.65, // cuánto adelgaza la velocidad (0 = ancho fijo)
+  taperIn: 3, // px de punta al apoyar (fieltro romo, crítica F3 #3)
+  taperOut: 5, // px de punta al levantar
   liftMs: 45, // marcador en el aire entre trazos
   slant: 0.07, // inclinación de la mano (shear)
 };
@@ -279,7 +279,7 @@ export function buildStroke(poly, { width, seed }) {
     let wi = width * (1 + m.thinning * (0.5 - speed)) * (1 + nzW(s[i] / 40) * 0.06);
     const tin = Math.min(1, s[i] / m.taperIn);
     const tout = Math.min(1, (L - s[i]) / m.taperOut);
-    wi *= Math.max(0.22, Math.sqrt(tin)) * Math.max(0.18, Math.sqrt(tout));
+    wi *= Math.max(0.7, Math.sqrt(tin)) * Math.max(0.7, Math.sqrt(tout));
     return wi;
   });
   // suavizado del ancho (la tinta no salta de una muestra a otra)

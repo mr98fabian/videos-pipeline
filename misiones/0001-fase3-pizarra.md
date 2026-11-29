@@ -26,13 +26,13 @@ No tocar: ni Flow ni Wan; ni el rig de Tadeo (esta composición no lo muestra).
 
 1. **Ancho variable real.** Cada trazo se dibuja como el contorno relleno de la
    línea (estilo perfect-freehand): el ancho sale de la velocidad
-   (`thinning 0,42`: lento = más tinta), con puntas afinadas al apoyar (12 px) y
-   al levantar (20 px), cabeza redonda mientras se dibuja.
+   (`thinning 0,65`: lento = más tinta), con puntas cortas y romas de marcador de
+   fieltro al apoyar (3 px) y al levantar (5 px), cabeza redonda mientras se dibuja.
 2. **Física.** Velocidad objetivo que cae con el giro del trazo
    (`vmin + (vmax−vmin)·e^(−giro/0,45)`, 0,55-2,4 px/ms) y límite de aceleración
    en las dos pasadas (0,014 px/ms²): arranca lento, acelera en las rectas, frena
-   antes de cada vértice. Temblor perpendicular de baja frecuencia (1,5 px,
-   periodo 55 px) y, por letra, giro ±2,5°, escala ±5 % y caída ±3 % — todo de
+   antes de cada vértice. Temblor perpendicular de baja frecuencia (3 px,
+   periodo 120 px: comba, no vibración) y, por letra, giro ±2,5°, escala ±5 % y caída ±3 % — todo de
    un PRNG con semilla (`mulberry32`); el motor no llama a `Math.random`.
 3. **Draw-on por palabra.** Cada elemento lleva `cue = [palabra, aparición]`;
    `kx_pizarra.py` lo resuelve contra `words.json` (la misma fuente del karaoke).
@@ -68,9 +68,9 @@ esqueleto falla con error, no cae a una fuente.
 **Auto-verificación, un artefacto por criterio**
 | # | Criterio | Artefacto | ✅/❌ |
 |---|---|---|---|
-| 1a | determinismo | `gate.json → determinismo`: dos procesos, semilla 20261129 → `b764108a…c5701167` las dos veces; semilla+1 → `6a64e2f8…` (la semilla sí manda). Test `test_determinismo_misma_semilla_mismo_hash` además exige que sea el hash de `huella.json` (el que se renderizó) | ✅ |
+| 1a | determinismo | `gate.json → determinismo`: dos procesos, semilla 20261129 → `1fb5c81f…f069805e` las dos veces; semilla+1 → `a94d8a4d…` (la semilla sí manda). Test `test_determinismo_misma_semilla_mismo_hash` además exige que sea el hash de `huella.json` (el que se renderizó) | ✅ |
 | 1b | sincronía ±120 ms | `gate.json → sincronia`, 9/9: Δ = 8, 21, 21, 1, 21, 15, 21, 8, 1 ms (el resto es el cuantizado a 30 fps). La palabra se busca en `words` de forma independiente del `startMs` del elemento | ✅ |
-| 1c | gate Fase 1 | `gate.json`: MP4 `off_palette_max 0,032 %`, `debt_max 0,81 %` (≤8 %), `safe_zone 0,0`; still final `off 0,0027 %`, `debt 0,72 %`; `fails: []` | ✅ |
+| 1c | gate Fase 1 | `gate.json`: MP4 `off_palette_max 0,039 %`, `debt_max 0,77 %` (≤8 %), `safe_zone 0,0`; still final `off 0,0026 %`, `debt 0,67 %`; `fails: []` | ✅ |
 | 2 | hoja del trazo | `misiones/evidencia/0001-fase3/trazo_frames.png` (frames 69 / 163 / 359) + `contactsheet.png` (12 frames del MP4) | ✅ |
 | 3 | verify + CI | ver salida abajo | ✅ |
 | 4 | crítica | sección *Crítica* | ✅ |
@@ -78,12 +78,14 @@ esqueleto falla con error, no cae a una fuente.
 Salida de los tests (`py -m pytest tests/test_kx_pizarra.py -q`):
 ```
 ......                                                                   [100%]
-6 passed in 2.47s
+6 passed in 2.21s
 ```
 
 Ancho medido (min/máx en el 60 % central de cada trazo, `huella.json → width`):
-texto 0,43-0,71; la X y el subrayado 0,86-0,91 (rectas largas a velocidad casi
-constante: poca variación es lo correcto).
+texto 0,69-0,85 (mediana 0,76); la X y el subrayado 0,82-0,84. Tras aplicar las
+puntas romas de la crítica la variación bajó: `thinning` subió de 0,42 a 0,65 y el
+test exige la mediana de los textos < 0,8 y ninguno > 0,9 (los textos cortos y
+rectos, `-$1` y `×3`, varían poco, como un marcador real).
 
 **Qué falló / límites**
 - **La mano se acelera mucho en el mito y el cargo** (`escala_mano`: mito ×2,83,
@@ -100,6 +102,26 @@ constante: poca variación es lo correcto).
 
 ## Crítica (Opus, sesión separada, no escribió el código)
 
-PENDIENTE
+**Veredicto: mixto; en movimiento tira a plotter.** Quieta, la letra pasa por
+una fuente manuscrita; en movimiento no se lee como alguien escribiendo.
+
+Visto en píxeles (trazo_frames + 2 frames extra a 2,2 s y 6,5 s): renglón plano
+como una regla y letras de alto casi idéntico; O/C/S geométricas y cerradas
+perfectas; rectas de regla (el temblor de 1,5 px no se veía); vértices vivos;
+muescas en las uniones de B, P, R, D, E donde se tocan dos puntas afinadas.
+Deducido del código: con `escala_mano` ×2,5-2,8, cada trazo dura ~55 ms (<2
+frames): el frenado en vértices no llega a verse y el marcador «salta» sin viajar.
+
+| # | Severidad | Hallazgo | Qué se hizo |
+|---|---|---|---|
+| 1 | alta | Velocidad: ~100 ms por letra en mito y cargo. Propone tope de escala ~1,4 y adelantar el arranque o solapar con la voz; no bajar de ~200 ms/letra | **Pendiente, decisión de Mijo/Fabian.** Adelantar choca con «nada se dibuja antes de ser nombrado» y solapar pisa la X sobre el mito. El arreglo limpio es de guion: palabras de pizarra más cortas («BLOQUEO») o más aire entre «bloqueó» y «aprobó» |
+| 2 | alta | No hay mano ni punta del marcador visible, ni viaje por el aire entre trazos | **Pendiente (feature nueva).** Sprite de marcador en la cabeza del contorno que interpole en el aire, `liftMs` ≥ 80 ms sin escalar. Queda para una iteración de esta fase o para la Fase 4 |
+| 3 | media | Puntas de pincel en un marcador de fieltro → muescas en las uniones | **Aplicado:** `taperIn 12→3`, `taperOut 20→5`, suelos 0,22/0,18 → 0,7 |
+| 4 | media | Temblor invisible, rectas de regla | **Aplicado en parte:** `jitterPx 1,5→3`, `jitterLen 55→120`. El arqueo por trazo recto (±1,5 %) queda pendiente |
+| 5 | media | Vértices perfectos | Pendiente: redondeo Bézier ~0,08·cap en giros >60° + sobrepaso de 1-2 px en A, M y E |
+| 6 | baja | Sin deriva de renglón por palabra | Pendiente: ruido acumulado de línea base (±4 % del cap), encogimiento de ~3 % al final, giro por letra ±1,5° |
+
+Según el crítico, con el 1 y el 2 resueltos el trazo pasa a leerse como mano. El
+3 a 6 solo quitan el aire de fuente.
 
 **Rama / PR:** `feat/sistema-videos-korex-fase3` → PR contra `master`, en-auditoria, sin fusionar.
