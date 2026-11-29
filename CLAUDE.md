@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+Cada misión lee `STYLE.md` primero (guía de estilo canónica), antes que cualquier otro .md de estilo.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## What this is

@@ -9,3 +9,4 @@
 | 4 | API de Gemini (Nano Banana) para láminas de pose | fusionada en `master` (PR #8) | `feat/api-gemini-laminas` |
 | 5 | Generar las 9 láminas de pose | fusionada en `master` (PR #10), trazado pendiente → misión 6 | `feat/laminas-9-poses` |
 | 6 | Construir el trazador de láminas (`kx_lamina.py`) | aprobada — fusionada en `master` (PR #12, 27 nov 2026, orden de Fabian); 5 de 9 en el rig y por defecto en KOREX | `feat/trazador-laminas` |
+| 7 | STYLE.md único: una sola guía de estilo canónica | en-auditoria | `docs/style-unico` |
