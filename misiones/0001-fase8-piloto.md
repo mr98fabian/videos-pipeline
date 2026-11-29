@@ -1,6 +1,6 @@
 # MISIÓN 0001 — Fase 8: piloto del sobregiro
 
-Estado: en-auditoria (subida bloqueada por OAuth) · Rama: `feat/sistema-videos-korex-fase8` (apilada sobre `feat/sistema-videos-korex-fase7`, PR #26) ·
+Estado: en-auditoria (subido sin listar: YtjRZoczjj0) · Rama: `feat/sistema-videos-korex-fase8` (apilada sobre `feat/sistema-videos-korex-fase7`, PR #26) ·
 Autor: Mijo · Ejecutor: Opus
 
 ## Objetivo
@@ -42,12 +42,10 @@ cambios en el texto (`git checkout origin/docs/guion-piloto-58s -- scripts/... m
 | 2 | pizarra sin mano acelerada | `misiones/evidencia/0001-fase3/huella.json → mano_rapida: []`. Antes eran 4 elementos (hasta ×2035); ahora la escala máxima es ×2,94 (APROBADO), por debajo de ×3 | ✅ |
 | 3 | montaje sin fallos | `misiones/evidencia/0001-fase8/montaje/gate.json`: `fails: []`, render 111,7 s, −14,6 LUFS / −1,1 dBTP, ducking 10,0 dB, 4 SFX, Whisper 100 %, bucle 0,829 | ✅ |
 | 4 | gate Día 0 en verde | `misiones/evidencia/0001-fase8/gate/gate.json` + `contactsheet.png` + `hoja_de_poses.png`: 59,5 s, Whisper 100 % (deriva mediana 130 ms / p90 170 ms; umbrales 150/250), DEBT máx 3,7 %, fuera de paleta 0,03 %, racha estática máx 4,5 s, bucle 0,41, −14,6 LUFS → GATE VERDE, exit 0 | ✅ |
-| 5 | subida sin listar | `youtube_api.upload_video(..., privacy_status="unlisted", account="korex")` → `google.auth.exceptions.RefreshError: invalid_grant`. **Me detuve ahí; no se tocó ningún token.** | ❌ bloqueada |
+| 5 | subida sin listar | Primer intento: `invalid_grant`, y me detuve. Fabian apartó el token vencido (`token_korex.old.json`) y me pidió hacer el login yo. Consentimiento OAuth en Chrome sobre la cuenta de marca KoreX: `channels.list(mine)` devuelve «KoreX \| La Resistencia Financiera». Subida → **`YtjRZoczjj0`**, https://youtube.com/watch?v=YtjRZoczjj0, `privacy=unlisted`. `track_video.py` lo registró en `video_log.csv` | ✅ |
 | 6 | pytest + verify + CI | `py -m pytest -q tests` → 187 passed, 1 xfailed; verify y CI: ver PR | ✅ |
 
-**Bloqueado esperando a Fabian:** reautorizar el OAuth del canal KoreX (`token_korex.json`, `invalid_grant`). El vídeo listo para subir está en
-`output/2026-11-29-kx-piloto-sobregiro/final/video.mp4` (gate verde). Con el token renovado, la subida es una sola llamada
-(título y descripción del guion aprobado, `privacy_status="unlisted"`, `account="korex"`).
+**Subido SIN LISTAR:** `YtjRZoczjj0`, https://youtube.com/watch?v=YtjRZoczjj0. Lo pasa a público Fabian a mano, después de revisarlo.
 
 **Notas**
 - `character_terms` del guion aprobado todavía dice `*bruja/malvada` en el giro. No sale en pantalla porque `PLAN_SOBREGIRO` lo monta como `giro` (tarjeta).
