@@ -11,3 +11,4 @@
 | 6 | Construir el trazador de láminas (`kx_lamina.py`) | aprobada — fusionada en `master` (PR #12, 27 nov 2026, orden de Fabian); 5 de 9 en el rig y por defecto en KOREX | `feat/trazador-laminas` |
 | 7 | STYLE.md único: una sola guía de estilo canónica | en-auditoria | `docs/style-unico` |
 | 8 | Método de guiones Tonyshev documentado | en-auditoria | `docs/metodo-guiones-tonyshev` |
+| 9 | C4: dos transiciones oficiales (decisión Fabian 29 nov) | en-auditoria | `docs/c4-dos-transiciones` |

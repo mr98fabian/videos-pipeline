@@ -140,6 +140,8 @@ promesa que se pueda leer.
 
 ## 6. Transiciones y sonido
 
+> Nota (C4, 2026-11-29): el iris queda fuera por decisión de Fabian; solo son oficiales el barrido de tinta y el flash-cut (ver STYLE.md, conflicto C4).
+
 Tres cortes **duros** rotando, nunca fundidos lentos, cada uno con su propio
 golpe de foley:
 
