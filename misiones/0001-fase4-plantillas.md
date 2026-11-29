@@ -1,6 +1,6 @@
 # MISIÓN 0001 — Fase 4: Plantillas y montaje
 
-Estado: en-curso · Rama: `feat/sistema-videos-korex-fase4` (sale de `origin/master` `812b225`) ·
+Estado: en-auditoria · Rama: `feat/sistema-videos-korex-fase4` (sale de `origin/master` `812b225`) ·
 Autor: Mijo · Diseño y construcción: Opus · Crítica: Opus en sesión separada
 
 ## Objetivo
@@ -119,3 +119,56 @@ el sonido (anotado en su misión). El encabezado de `KorexMotion.jsx` y
 ### A9. Pendientes que NO resuelve esta fase (los decide Fabian)
 C4 (2 o 3 transiciones), C5 (largo del guion / 58 s), tono del trazador y velocidad
 de la mano de la pizarra (#1 de la crítica de la Fase 3, es de guion).
+
+---
+
+## Reporte de ejecución (Opus) · 29 nov 2026
+
+**Qué se hizo**
+- `motion_graphics/src/kx/plantillas/Plantillas.jsx`: Hook, EscenaTadeo, EscenaPizarra, Heroe,
+  Giro, Cierre, CtaOverlay y las 2 transiciones (`BarridoTinta`, `FlashPapel`).
+- `motion_graphics/src/kx/plantillas/layout.js`: `SITIOS`, `ROJO`, `cajaTadeo()` (tadeoBox + 24),
+  `comprobarRojo()`, `cajaRebote()`, `poseAprobada()` (tabla declarada de poses sin lámina).
+- `motion_graphics/src/kx/KxVideo.jsx` (composición `KxVideo`) + `kx_montaje.py` (driver y gate).
+- `trazo.mjs`: `markerAt()` + sprite `<Marcador>` en `KxPizarra.jsx`; `liftMs` 45 → 80 sin
+  escalar; un trazo que arranca donde acabó el anterior (B, D) no levanta (`joinPx` 4);
+  dos letras nuevas para el tablero 2 (G, I, N, T).
+- LEGACY: `KorexMotion.jsx` y `korex_motion.py` **quedan como referencia** (encabezado
+  LEGACY). `pipeline.py --voice qw_korex` sigue por ahí y funciona igual; el cambio a
+  `kx_montaje.py` se hace cuando la Fase 5 tenga el sonido (A8).
+
+**Auto-verificación, un artefacto por criterio** (`misiones/evidencia/0001-fase4/`)
+| # | Criterio | Artefacto | ✅/❌ |
+|---|---|---|---|
+| 1 | 6 plantillas + CTA sobre el sobregiro con la voz real | `gate.json → plantillas`: hook [0], tadeo [1,6,7,9,10,11], pizarra [2,4,8], heroe [3], giro [5], cierre [12]; `cta` 1231-1582 f. `plantillas.png` (un still por plantilla) + `contactsheet.png`. MP4 de 58,6 s en `output/2026-11-29-kx-montaje/video.mp4`, render 143 s | ✅ |
+| 2 | gate Fase 1 | `gate.json`: MP4 `off_palette_max 0,036 %`, `debt_max 2,9 %`, `safe_zone 0,0`, `char_color_fraction 0,0` sobre 52,6 M px de cajas de Tadeo + 24 px **por escena**; still del héroe `off 0,046 %`, `debt 2,8 %`; `fails: []` | ✅ |
+| 3 | bucle | `gate.json → bucle`: |Δ| medio 0,82 (máx 2,0) entre el frame 0 y el último, fuera de la franja del karaoke (el resto es el grano, que cambia por frame). Por construcción el último frame es el hook congelado en su frame 0 | ✅ |
+| 4 | rebote ×1,25 | `tests/test_kx_plantillas.py::test_rebote_acento_cabe_en_la_zona_segura`: 16 sitio×pose, todas dentro (`layout.json → rebote`) | ✅ |
+| 5 | marcador | `tests/test_kx_pizarra.py`: determinista (`marker_hash` igual en dos procesos y al de `huella.json`), aire = 80 ms en los 48 levantamientos, la punta a < 12 px del trazo en los 126 frames apoyado; los 6 tests de la Fase 3 siguen verdes | ✅ |
+| 6 | verify + CI | `py scripts/verify.py --ci --base origin/master` → `VERDE · tests: 151 passed, 1 xfailed`; CI en la PR | ✅ |
+| 7 | crítica | sección *Crítica* | ver abajo |
+
+**El hash de la Fase 3 cambió (explicado):** `1fb5c81f…` → `c527298d…`. Con el aire fijo de 80 ms
+cambia cuándo se dibuja cada trazo interno; la geometría y el primer trazo de cada elemento no
+(sincronía 9/9 a ≤ 21 ms, gate verde). Evidencia de la Fase 3 regenerada con `py kx_pizarra.py`.
+
+**Qué falló y se arregló (lo cazó el gate, no el ojo)**
+- El hook a 96 px salía en 3 líneas y rebasaba la zona segura por arriba (0,19 % oscuro fuera):
+  72 px y caja de 232 px.
+- El CTA (texto PAPER de 44 px sobre INK) salía con antialias de subpíxel: franjas cian/naranja,
+  0,12 % fuera de paleta y 0,14 % de color en la caja de Tadeo. Arreglo: capa no opaca
+  (`opacity 0,999`) → antialias en grises.
+- La cifra roja dejaba un halo verde del 4:2:0 del H.264 (0,062 % > 0,05 %): borde suavizado 3 px
+  en DEBT → 0,036 %.
+
+**Límites / pendientes**
+- **`liftMs` 80 sin escalar choca con el guion actual:** 4 elementos del tablero 1 (`mito`,
+  `tache`, `cargo`, `veces`) no caben en su hueco y la mano va a >×3 (`huella.json →
+  mano_rapida`; `mito` pide 2 995 ms y tiene 940). Es el pendiente #1 (velocidad de la mano, de
+  guion): el guion reescrito de la Fase 8 tiene que dar ese aire. El motor ya lo mide.
+- En el piloto, `arrastre`, `cargo`, `subraya` y `total` se dibujan mientras está el héroe en
+  pantalla (escena 3): cuando vuelve la pizarra ya están hechos. Se arregla con el guion de la Fase 8.
+- La bruja del guion no existe en el sistema nuevo: sus escenas van a pizarra o al giro
+  (`PLAN_SOBREGIRO`). El plan fijo existe porque el guion se escribió para el prototipo.
+- Sin sonido (Fase 5): el MP4 solo lleva la voz.
+- C4, C5, tono del trazador y velocidad de la mano siguen abiertos (A9).
