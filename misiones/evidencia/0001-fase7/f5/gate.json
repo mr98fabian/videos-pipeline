@@ -1,0 +1,93 @@
+{
+  "video": "C:\\Users\\Khine\\Desktop\\Workspace\\Proyectos_Software\\Videos\\output\\2026-11-29-kx-montaje\\video.mp4",
+  "modo": {
+    "tramo": false,
+    "animatic": false
+  },
+  "duracion_s": 58.645,
+  "timing_source": "words.json",
+  "duracion": {
+    "ok": true,
+    "segundos": 58.645,
+    "minimo": 58.0,
+    "relajado_por_tramo": false
+  },
+  "sincronia": {
+    "ok": true,
+    "cobertura": 0.9943,
+    "palabras_referencia": 176,
+    "palabras_coinciden": 175,
+    "minimo_cobertura": 0.9,
+    "no_escuchadas": [
+      "apagaste."
+    ],
+    "deriva_ms_mediana": 108,
+    "deriva_ms_p90": 148,
+    "deriva_ms_max": 532,
+    "sesgo_ms": 108,
+    "maximo_mediana": 150.0,
+    "maximo_p90": 250.0,
+    "modelo": "faster-whisper small",
+    "escuchado": "Traes cinco dólares en la cuenta y compras un café de seis. El banco te lo deja pasar y ahí está la trampa. No te lo bloqueó, te lo aprobó a propósito. Ese pequeño arrastre te acaba de costar treinta y cinco dólares de sobregiro. Y si ese día hiciste varias compras chiquitas, muchos bancos no las cobran en el orden en que las hiciste. Las reordenan de mayor a menor para que la cuenta se vacíe más rápido y caigas en sobregiro varias veces, no solo una. A eso se le llama sobregiro de cortesía y por ley tienes que haber dicho que sí tú mismo. Si nunca lo aceptaste, no deberían cobrártelo. La mayoría de los bancos grandes ya tienen la opción de apagarlo. Se llama declinar automáticamente. Con eso activado, la tarjeta simplemente se rechaza si no hay fondos. Eso sí, revisa primero qué pagos automáticos tienes activos, porque esos pueden rebotar. La próxima vez que veas sobregiro en tu estado de cuenta, no es mala suerte. Es un botón que nunca..."
+  },
+  "color": {
+    "ok": true,
+    "frames": 352,
+    "off_palette_max": 0.000361,
+    "debt_max": 0.0289,
+    "char_color_fraction": 0.0,
+    "dark_outside_safe_max": 0.0,
+    "nota": "sin manifest no hay cajas de personaje: el color dentro de la caja del personaje lo mide kx_montaje con el layout"
+  },
+  "movimiento": {
+    "ok": false,
+    "racha_max_s": 7.0,
+    "maximo_s": 5.0,
+    "eps": 0.8,
+    "rachas_largas": [
+      {
+        "desde_s": 22.0,
+        "dura_s": 7.0
+      }
+    ],
+    "muestras": 117
+  },
+  "bucle": {
+    "ok": true,
+    "mean_abs_diff": 0.405,
+    "max": 2.0,
+    "excluye_franja_karaoke": [
+      1008,
+      1248
+    ]
+  },
+  "sonido": {
+    "ok": false,
+    "tiene_audio": true,
+    "relajado_por_animatic": false,
+    "objetivo_lufs": -14.0,
+    "tolerancia_lufs": 1.0,
+    "true_peak_max": -0.8,
+    "duracion_audio_s": 58.645,
+    "lufs_integrado": -20.6,
+    "true_peak_dbtp": -4.4
+  },
+  "hoja_de_poses": {
+    "decide": false,
+    "laminas": {
+      "decidido": "decidido.png",
+      "confundido": "confundido_1.png",
+      "orgulloso": "orgulloso.png",
+      "explicando": "explicando_1.png",
+      "asombro": "asombro.png"
+    }
+  },
+  "veredicto": {
+    "ok": false,
+    "exit": 1,
+    "fallos": [
+      "[movimiento] imagen estática 7.0 s (> 5 s) desde t=22.0s (fuera del karaoke)",
+      "[sonido] LUFS integrado -20.6 fuera de -14 ± 1"
+    ]
+  }
+}

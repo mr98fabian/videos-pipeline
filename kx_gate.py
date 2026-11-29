@@ -1,4 +1,8 @@
-"""Comprobaciones del artefacto KoreX (base del gate Día 0 de la Fase 7).
+"""Comprobaciones del artefacto KoreX y gate Día 0 (Fase 7).
+
+    py kx_gate.py <video.mp4> [--words words.json] [--guion scripts/X.json] [--out DIR]
+                  [--tramo] [--animatic]       → gate.json + contactsheet.png + hoja_de_poses.png
+    exit 0 verde · 1 rojo (una línea por fallo, con su motivo) · 2 uso incorrecto
 
 Todas miran el MP4 renderizado, no lo que el generador dice que hizo:
   check_palette     barrido de color: solo INK/PAPER/DEBT y sus mezclas,
@@ -7,17 +11,23 @@ Todas miran el MP4 renderizado, no lo que el generador dice que hizo:
   check_whisper     transcribe el clip renderizado y confirma el texto de
                     cada página del karaoke y su ventana de tiempo.
   contact_sheet     hoja de contacto con la zona segura dibujada.
+Fase 7 (umbrales y su fuente en kx_gate_logica.py): duración, sincronía con el TTS,
+movimiento, bucle, sonido y hoja de poses; `gate_dia0()` las reúne.
 """
 from __future__ import annotations
 
+import argparse
 import difflib
 import json
-import re
 import subprocess
-import unicodedata
+import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
+
+import kx_gate_logica as L
+from kx_gate_logica import norm as _norm
 
 # Mismos valores que motion_graphics/src/kx/tokens.js
 INK, PAPER, DEBT = (17, 17, 17), (244, 241, 234), (200, 16, 46)
@@ -143,12 +153,6 @@ def check_safe_zone(video: Path, fps: float = 6, dark: int = 120) -> tuple[list[
     return fails, {"dark_outside_safe_max": round(worst, 6)}
 
 
-def _norm(w: str) -> str:
-    w = unicodedata.normalize("NFKD", w.lower())
-    w = "".join(c for c in w if not unicodedata.combining(c))
-    return re.sub(r"[^a-z0-9$]", "", w)
-
-
 def check_whisper(video: Path, pages: list[dict], model_size: str = "small",
                   min_page: float = 0.75, window_ms: int = 250) -> tuple[list[str], dict]:
     """Transcribe el MP4 renderizado (el clip exacto, no la voz bruta)."""
@@ -217,3 +221,193 @@ def contact_sheet(video: Path, dst: Path, n: int = 12, cols: int = 6, thumb_w: i
 
 def save_report(path: Path, report: dict) -> None:
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------
+# Gate Día 0 (Fase 7). Umbrales y veredictos puros en kx_gate_logica.py.
+# ---------------------------------------------------------------------------------------
+ROOT = Path(__file__).resolve().parent
+POSES_DIR = ROOT / "assets" / "kx_cast" / "tadeo"
+CAPTION_BAND = (1008, 1248)  # y en 1080×1920; misma franja que kx_montaje.CAPTION_BAND
+
+
+def probe(video: Path) -> dict:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,duration",
+                        "-of", "json", str(video)], capture_output=True, text=True, timeout=60)
+    j = json.loads(r.stdout or "{}")
+    streams = j.get("streams", [])
+    aud = [s for s in streams if s.get("codec_type") == "audio"]
+    return {"dur": float(j["format"]["duration"]), "tiene_audio": bool(aud),
+            "dur_audio": float(aud[0]["duration"]) if aud and aud[0].get("duration") else None}
+
+
+def check_movimiento(video: Path) -> tuple[list[str], dict]:
+    """2 muestras/s en gris con promedio de área (el grano se promedia), sin la franja del karaoke."""
+    w, h = L.MOV_W, L.MOV_H
+    k = 1080 // w
+    cmd = ["ffmpeg", "-v", "error", "-i", str(video), "-vf",
+           f"fps={L.MOV_FPS},scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "-"]
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+    keep = np.ones(h, bool)
+    keep[CAPTION_BAND[0] // k:CAPTION_BAND[1] // k] = False
+    muestras = []
+    try:
+        while True:
+            buf = p.stdout.read(w * h)
+            if len(buf) < w * h:
+                break
+            muestras.append(np.frombuffer(buf, np.uint8).reshape(h, w)[keep].astype(float))
+    finally:
+        p.stdout.close()
+        p.wait(timeout=60)
+    rachas = L.rachas_estaticas(muestras, lambda a, b: float(np.abs(a - b).mean()))
+    fails, info = L.check_movimiento(rachas)
+    info["muestras"] = len(muestras)
+    return fails, info
+
+
+def _frame_png(video: Path, dst: Path, last: bool) -> Path:
+    pre = ["-sseof", "-0.3"] if last else []
+    post = ["-update", "1"] if last else ["-frames:v", "1"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *pre, "-i", str(video), "-vf", f"scale={W}:{H}:flags=neighbor",
+                    *post, str(dst)], check=True, timeout=120)
+    return dst
+
+
+def check_bucle(video: Path) -> tuple[list[str], dict]:
+    """Frame 0 vs último frame del MP4, fuera de la franja del karaoke (kx_montaje.check_loop)."""
+    from kx_montaje import check_loop
+
+    with tempfile.TemporaryDirectory() as td:
+        a = _frame_png(video, Path(td) / "f0.png", False)
+        b = _frame_png(video, Path(td) / "fl.png", True)
+        return check_loop(a, b)
+
+
+def referencia(words: list | None, guion: dict | None) -> list[tuple[str, float | None]]:
+    if words:
+        return [(w, float(s)) for s, _e, w in words]
+    return [(t, None) for t in (guion or {}).get("script", "").split() if _norm(t)]
+
+
+def check_whisper_sync(video: Path, ref: list[tuple[str, float | None]], model_size: str = "small"):
+    """Whisper sobre el MP4 entero (voz + música + SFX) contra la referencia; devuelve también la
+    sincronía cruda (la cobertura sirve al check de sonido)."""
+    from kx_captions import from_whisper
+
+    vocab = {_norm(w) for w, _ in ref}
+    heard = L.palabras_oidas(from_whisper(video, model_size), vocab)
+    s = L.sincronia(ref, heard)
+    fails, info = L.check_sincronia(s)
+    info["modelo"] = f"faster-whisper {model_size}"
+    info["escuchado"] = " ".join(h["text"] for h in heard)
+    return fails, info, s
+
+
+def check_sonido(video: Path, pr: dict, cobertura: float, animatic: bool):
+    from kx_sonido import medir_archivo
+
+    lufs = tp = None
+    if pr["tiene_audio"] and not animatic:
+        m = medir_archivo(video)
+        lufs, tp = m["lufs_integrado"], m["true_peak_dbtp"]
+    return L.check_sonido(pr["tiene_audio"], pr["dur_audio"], pr["dur"], lufs, tp, cobertura, animatic)
+
+
+def hoja_de_poses(dst: Path, carpeta: Path = POSES_DIR) -> tuple[Path, dict]:
+    """Solo las 5 láminas aprobadas, para revisión humana. No decide nada."""
+    from PIL import Image, ImageDraw
+
+    cw, ch = 300, 400
+    sheet = Image.new("RGB", (cw * len(L.POSES_APROBADAS), ch + 30), (244, 241, 234))
+    d = ImageDraw.Draw(sheet)
+    usadas = {}
+    for i, pose in enumerate(L.POSES_APROBADAS):
+        p = L.ruta_pose(pose, carpeta)
+        usadas[pose] = p.name if p else None
+        if p:
+            im = Image.open(p).convert("RGBA")
+            im.thumbnail((cw - 20, ch - 20))
+            sheet.paste(im, (i * cw + (cw - im.width) // 2, 10 + (ch - 20 - im.height) // 2), im)
+        d.text((i * cw + 10, ch + 8), pose + ("" if p else "  (FALTA)"), fill=(17, 17, 17))
+    sheet.save(dst)
+    return dst, usadas
+
+
+def _color(video: Path) -> tuple[list[str], dict]:
+    f1, i1 = check_palette(video, [])
+    f2, i2 = check_safe_zone(video)
+    return f1 + f2, {**i1, **i2, "nota": "sin manifest no hay cajas de personaje: el color dentro de la caja "
+                     "del personaje lo mide kx_montaje con el layout"}
+
+
+def gate_dia0(video: Path, out: Path, words: list | None, guion: dict | None, tramo: bool = False,
+              animatic: bool = False, log=print) -> tuple[int, dict, list[str]]:
+    out.mkdir(parents=True, exist_ok=True)
+    pr = probe(video)
+    report: dict = {"video": str(video), "modo": {"tramo": tramo, "animatic": animatic},
+                    "duracion_s": round(pr["dur"], 3), "timing_source": "words.json" if words else "guion (solo texto)"}
+    res: dict[str, list[str]] = {}
+
+    def run(nombre, fn):
+        log(f"  - {nombre}...")
+        f, info = fn()
+        res[nombre] = f
+        report[nombre] = {"ok": not f, **info}
+        log(f"    {'OK' if not f else 'FALLA'}")
+
+    run("duracion", lambda: L.check_duracion(pr["dur"], tramo))
+    ref = referencia(words, guion)
+    box: dict = {}
+
+    def sync():
+        f, info, s = check_whisper_sync(video, ref)
+        box["s"] = s
+        return f, info
+
+    run("sincronia", sync)
+    run("color", lambda: _color(video))
+    run("movimiento", lambda: check_movimiento(video))
+    run("bucle", lambda: check_bucle(video))
+    run("sonido", lambda: check_sonido(video, pr, box["s"]["cobertura"], animatic))
+    contact_sheet(video, out / "contactsheet.png")
+    _, usadas = hoja_de_poses(out / "hoja_de_poses.png")
+    report["hoja_de_poses"] = {"decide": False, "laminas": usadas}
+    code, lineas = L.veredicto(res)
+    report["veredicto"] = {"ok": code == 0, "exit": code, "fallos": lineas}
+    save_report(out / "gate.json", report)
+    return code, report, lineas
+
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="Gate Día 0 sobre un MP4 KoreX terminado.")
+    ap.add_argument("video")
+    ap.add_argument("--words", help="words.json del TTS [[start,end,word],...]: timing exacto")
+    ap.add_argument("--guion", help="scripts/X.json: solo el texto (la deriva queda sin medir)")
+    ap.add_argument("--out", help="carpeta de salida (por defecto, la del vídeo)")
+    ap.add_argument("--tramo", action="store_true", help="el vídeo es un tramo: relaja SOLO la duración mínima")
+    ap.add_argument("--animatic", action="store_true", help="animatic (voz sola, sin máster): relaja SOLO LUFS/true peak")
+    a = ap.parse_args(argv)
+    if not (a.words or a.guion):
+        ap.error("hace falta --words (timing del TTS) o --guion (solo texto)")
+    video = Path(a.video).resolve()
+    if not video.exists():
+        ap.error(f"no existe {video}")
+    words = json.loads(Path(a.words).read_text(encoding="utf-8")) if a.words else None
+    guion = json.loads(Path(a.guion).read_text(encoding="utf-8")) if a.guion else None
+    out = Path(a.out).resolve() if a.out else video.parent
+    print(f"GATE Día 0 - {video.name}" + (" - tramo" if a.tramo else "") + (" - animatic" if a.animatic else ""))
+    code, report, lineas = gate_dia0(video, out, words, guion, a.tramo, a.animatic)
+    if code == 0:
+        print(f"GATE VERDE - {report['duracion_s']} s - {out}")
+    else:
+        print(f"GATE ROJO - {len(lineas)} fallo(s):")
+        for ln in lineas:
+            print("  x " + ln)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
