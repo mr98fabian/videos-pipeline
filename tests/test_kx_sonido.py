@@ -125,3 +125,11 @@ def test_los_sfx_no_tapan_la_voz(rep):
     respecto a la voz (criterio de korex_motion: -6,9 dB en el piloto)."""
     assert rep["sfx_vs_voz"]["sfx_vs_voice_db_max"] <= -6.0, rep["sfx_vs_voz"]
     assert _j("sound_report_completo.json")["sfx_vs_voz"]["sfx_vs_voice_db_max"] <= -6.0
+
+
+def test_duraciones_de_sfx_coinciden_con_la_sintesis():
+    """SFX_DUR (que usa beats() sin numpy) tiene que ser la duración real de la síntesis."""
+    pytest.importorskip("numpy")
+    import korex_motion as km
+    for name, d in ks.SFX_DUR.items():
+        assert len(km._synth(name)) == int(d * ks.SR), name

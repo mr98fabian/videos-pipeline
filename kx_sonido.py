@@ -32,14 +32,15 @@ import sys
 import wave
 from pathlib import Path
 
-import numpy as np
-
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent
 FPS = 30
 SR = 48000
+# duración de cada SFX (s) de korex_motion._synth; un test la contrasta con len(sfx()) si hay numpy.
+# Se declara aquí para que beats() no necesite numpy (la CI solo instala pytest).
+SFX_DUR = {"riser": 0.6, "impact": 0.7, "pop": 0.14, "whoosh": 0.38}
 HERO_COUNT = 18          # frames de count-up de Heroe (Plantillas.jsx: `const COUNT = 18`)
 RISER_LEAD = 0.15        # el riser TERMINA tantos s antes del momento (SOUND_DESIGN §2: 0,1-0,3)
 GAIN = {"riser": 0.4, "impact": 0.2, "pop": 0.6}
@@ -68,7 +69,6 @@ def beats(data: dict, manifest: dict) -> list[dict]:
 
     [{beat, scene, momento, cues: [{sfx, rol, t, fin, gain}]}]. Solo ellos hacen sonar un SFX.
     """
-    import korex_motion as km
     import kx_cast
 
     scenes = manifest["scenes"]
@@ -77,7 +77,7 @@ def beats(data: dict, manifest: dict) -> list[dict]:
     out: list[dict] = []
 
     def make(beat: str, i: int, momento: float, golpe: str) -> dict:
-        rl, gl = len(km.sfx("riser")) / SR, len(km.sfx(golpe)) / SR
+        rl, gl = SFX_DUR["riser"], SFX_DUR[golpe]
         t_r = momento - RISER_LEAD - rl
         return {"beat": beat, "scene": i, "momento": round(momento, 4), "cues": [
             {"sfx": "riser", "rol": "anticipo", "t": round(t_r, 4), "fin": round(t_r + rl, 4), "gain": GAIN["riser"]},
@@ -107,6 +107,8 @@ def beats_en_tramo(bs: list[dict], t0: float, t1: float) -> list[dict]:
 # Bus de SFX
 # ---------------------------------------------------------------------------
 def build_sfx_bus(bs_tramo: list[dict], dur: float, path: Path) -> None:
+    import numpy as np
+
     import korex_motion as km
 
     bus = np.zeros(int(dur * SR) + SR, dtype=np.float32)
@@ -206,7 +208,9 @@ def medir_archivo(path: Path) -> dict:
             "lra": float(lra.group(1)) if lra else None}
 
 
-def _read_wav(path: Path) -> np.ndarray:
+def _read_wav(path: Path):
+    import numpy as np
+
     with wave.open(str(path)) as w:
         return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float32) / 32768
 
@@ -215,6 +219,8 @@ def medir_ducking(stems: dict[str, Path]) -> dict:
     """Ventanas de 100 ms. Con voz = RMS de la voz > −30 dBFS (0,03), sin voz = < −46 dBFS.
     · atenuacion: RMS(música cruda) − RMS(música con ducking), mediana en ventanas con voz.
     · música sin voz vs con voz: RMS de la música ya mezclada en cada tipo de ventana."""
+    import numpy as np
+
     v, mr, md = (_read_wav(stems[k]) for k in ("voz", "musica_cruda", "musica_ducking"))
     n = min(len(v), len(mr), len(md))
     win = int(0.1 * SR)

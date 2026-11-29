@@ -96,7 +96,7 @@ la mano de la pizarra.
 | 3 | LUFS −14 ± 1 y true peak | `sound_report.json → master`: **−14,4 LUFS**, true peak **−1,1 dBTP**, medidos con ebur128 sobre `video.mp4` (el AAC subía el pico a −0,9: la cadena baja el techo y repite) | ✅ |
 | 4 | ducking > 0 dB | `sound_report.json → ducking`: música baja **10,2 dB** (mediana) con voz; sin voz vs con voz **12,9 dB** (76 ventanas con voz, 22 sin) | ✅ |
 | 5 | SFX solo en beats, riser 0,1–0,3 s antes | `sound_report.json → sfx`: tramo = riser (termina a 0,15 s) + pop en 11,1 s (héroe). El giro (21,4 s) cae fuera del tramo: `beats_fuera_del_tramo`; `sound_report_completo.json` (audio del vídeo entero, sin render) lo muestra con riser 20,65 s + impact 21,4 s. SFX vs voz máx. −8,6 dB (completo) / −11,3 dB (tramo) | ✅ |
-| 6 | pytest + verify + CI | `py -m pytest -q tests` → 160 passed, 1 xfailed; `py scripts/verify.py --ci --base origin/master` → VERDE; CI de la PR | ✅ (CI: ver PR) |
+| 6 | pytest + verify + CI | `py -m pytest -q tests` → 161 passed, 1 xfailed; `py scripts/verify.py --ci --base origin/master` → VERDE; CI de la PR | ✅ (CI: ver PR) |
 
 **Cosas medidas que conviene saber**
 - **Música a 0,06:** sobre el mp3 tal cual (−22 dB de media) quedaba a ~−53 dBFS, inaudible. Se normaliza la pista a −14 LUFS antes de aplicar 0,06, así el 0,06 no depende de lo fuerte que venga el archivo. Aun así queda ~25 dB bajo la voz sin ducking y ~37 dB con ella: es un lecho, no una melodía. Si Fabian la quiere más presente, es subir `MUSIC_VOL` (una constante).
