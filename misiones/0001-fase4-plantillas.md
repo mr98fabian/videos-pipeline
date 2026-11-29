@@ -146,7 +146,7 @@ de la mano de la pizarra (#1 de la crítica de la Fase 3, es de guion).
 | 4 | rebote ×1,25 | `tests/test_kx_plantillas.py::test_rebote_acento_cabe_en_la_zona_segura`: 16 sitio×pose, todas dentro (`layout.json → rebote`) | ✅ |
 | 5 | marcador | `tests/test_kx_pizarra.py`: determinista (`marker_hash` igual en dos procesos y al de `huella.json`), aire = 80 ms en los 48 levantamientos, la punta a < 12 px del trazo en los 126 frames apoyado; los 6 tests de la Fase 3 siguen verdes | ✅ |
 | 6 | verify + CI | `py scripts/verify.py --ci --base origin/master` → `VERDE · tests: 151 passed, 1 xfailed`; CI en la PR | ✅ |
-| 7 | crítica | sección *Crítica* | ver abajo |
+| 7 | crítica | sección *Crítica* | ✅ |
 
 **El hash de la Fase 3 cambió (explicado):** `1fb5c81f…` → `c527298d…`. Con el aire fijo de 80 ms
 cambia cuándo se dibuja cada trazo interno; la geometría y el primer trazo de cada elemento no
@@ -172,3 +172,18 @@ cambia cuándo se dibuja cada trazo interno; la geometría y el primer trazo de 
   (`PLAN_SOBREGIRO`). El plan fijo existe porque el guion se escribió para el prototipo.
 - Sin sonido (Fase 5): el MP4 solo lleva la voz.
 - C4, C5, tono del trazador y velocidad de la mano siguen abiertos (A9).
+
+## Crítica (Opus, sesión separada, no escribió el código)
+
+**Veredicto: se lee como el SISTEMA KoreX.** En píxeles no queda nada del prototipo (ni
+blueprint, ni barras/toggle/check, ni whip, ni parallax, ni Tadeo PNG). Rojo solo en la cifra y
+en el tachado; pizarra trazo a trazo con el rotulador; karaoke invertido; CTA solo en pantalla.
+
+| # | Sev. | Hallazgo (píxeles) | Qué se hizo |
+|---|---|---|---|
+| 1 | alta | El barrido no parecía tinta: rectángulo negro plano, borde recto, lineal | **Aplicado:** borde de tinta irregular (fijo, sin azar) y ease-in-out. **Sigue recortado a la zona segura** (propone frame completo): el gate de la Fase 1 no admite oscuro fuera de la caja; abrirlo es decisión de Mijo/Fabian |
+| 2 | alta | f500: el karaoke de 3 líneas pisa «×3 COMPRAS» y el marcador | **Pendiente:** el tablero 1 llega a y ≈ 985 y la franja empieza en 1008; con 3 líneas de karaoke se tocan. Arreglo en el guion de la Fase 8 (tablero más corto) o reservar franja en `EscenaPizarra` |
+| 3 | media | Mitad inferior vacía; Tadeo pequeño (~15 % del alto) | **Pendiente, chocaría con la zona segura:** todo vive en 840×960 (y 288-1248) por regla; Tadeo ya va al máximo que deja el test del rebote. Agrandarlo pide bajar los pies a la franja del karaoke |
+| 4 | media | El giro: tarjeta negra estática ~7,5 s | **Pendiente:** es la oración más larga del guion; partirla o meter el texto por golpes va con el guion de la Fase 8 (regla «nada estático > 5 s») |
+| 5 | baja | Karaoke de 4 palabras en 3 líneas | Pendiente (Fase 1: tope de 2 líneas) |
+| 6 | baja | Bucle: el último frame no lleva el karaoke del frame 0 | Declarado: el karaoke se excluye de la medida del bucle; repetir la primera página al final pisaría la última palabra hablada |

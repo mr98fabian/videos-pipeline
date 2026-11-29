@@ -148,13 +148,26 @@ export const CtaOverlay = ({ text = "SIGUE A TADEO", dur }) => {
 // TRANSICIONES OFICIALES (2 de las 3 de BRANDING_KOREX §6; el iris queda fuera, C4).
 // Barrido de tinta: una banda INK cruza la zona segura en 10 frames (corte en el centro).
 export const BARRIDO_FRAMES = 10;
+// Borde de tinta irregular (fijo: semilla constante) y ease-in-out; recortado a
+// la zona segura porque el gate no admite oscuro fuera de ella (crítica F4).
+const BORDE = Array.from({ length: 49 }, (_, k) => {
+  const y = (k / 48) * SAFE.height;
+  const dx = 40 * Math.sin(k * 0.55) + 18 * Math.sin(k * 1.9 + 1) + 6 * Math.sin(k * 4.1);
+  return [dx, y];
+});
 export const BarridoTinta = () => {
   const frame = useCurrentFrame();
-  const x = interpolate(frame, [0, BARRIDO_FRAMES], [-SAFE.width, SAFE.width], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const u = interpolate(frame, [0, BARRIDO_FRAMES], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+  const W = SAFE.width + 240;
+  const lead = -120 + e * (SAFE.width + 240) * 2; // borde delantero
+  const tail = lead - W; // borde trasero
+  const edge = (x0, dir) => BORDE.map(([dx, y]) => `${(x0 + dir * dx).toFixed(1)} ${y.toFixed(1)}`);
+  const d = `M${edge(tail, -1).join(" L")} L${edge(lead, 1).reverse().join(" L")} Z`;
   return (
-    <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top, width: SAFE.width, height: SAFE.height, overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: x, top: 0, width: SAFE.width, height: SAFE.height, background: INK }} />
-    </div>
+    <svg style={{ position: "absolute", left: SAFE.left, top: SAFE.top, overflow: "hidden" }} width={SAFE.width} height={SAFE.height}>
+      <path d={d} fill={INK} />
+    </svg>
   );
 };
 // Flash-cut de papel: 2 frames de PAPER liso tapando el corte.
