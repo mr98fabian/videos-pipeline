@@ -12,3 +12,4 @@
 | 7 | STYLE.md único: una sola guía de estilo canónica | en-auditoria | `docs/style-unico` |
 | 8 | Método de guiones Tonyshev documentado | en-auditoria | `docs/metodo-guiones-tonyshev` |
 | 1·F4 | Misión 1, Fase 4: plantillas y montaje (`0001-fase4-plantillas.md`) | en-auditoria | `feat/sistema-videos-korex-fase4` |
+| 1·F5 | Misión 1, Fase 5: sonido (`0001-fase5-sonido.md`) | en-auditoria | `feat/sistema-videos-korex-fase5` |

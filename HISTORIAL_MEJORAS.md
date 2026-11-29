@@ -884,3 +884,10 @@ vs. "es un problema real y persistente", no para confirmar el video largo.
 - **Dónde:** composición de prueba `KxVideo` sobre el sobregiro y la pizarra de la Fase 3 (su evidencia se regeneró). La producción (`pipeline.py --voice qw_korex`) sigue en `KorexMotion` (LEGACY) hasta la Fase 5; ningún vídeo subido cambia.
 - **Medido:** ver `misiones/0001-fase4-plantillas.md` (gate, bucle, rebote).
 - **Hipótesis:** un solo lenguaje (papel, tinta, rojo solo en la cifra) con cortes duros lee como marca propia; el prototipo leía a plantilla genérica de explainer.
+
+## 2026-11-29 — KoreX, Misión 0001 Fase 5: cadena de voz, ducking y máster −14 LUFS
+- **Investigación/origen:** STYLE §8 y SOUND_DESIGN_RETENCION (ducking atk 50 / rel 300 ms, máster −14 LUFS / −1,0 dBTP en dos pasadas, SFX 0,1–0,3 s antes del momento clave). La ruta nueva (`KxVideo`) llevaba solo la voz; la mezcla completa vivía en la LEGACY.
+- **Cambio:** `kx_sonido.py` — voz `qw_korex` + música a 0,06 (pista normalizada a −14 LUFS) con `sidechaincompress` + bus de SFX duckeado + `loudnorm` en dos pasadas; los SFX suenan SOLO en los beats del guion (`*` de `character_terms` y el aterrizaje de la cifra del héroe), riser que termina 0,15 s antes, sin whoosh en cada corte. `kx_montaje.py` renderiza mudo y sustituye la pista; `--tramo A B`.
+- **Dónde:** ruta nueva `kx_montaje.py` → `KxVideo` (composición de prueba sobre el sobregiro). `pipeline.py --voice qw_korex` sigue en `korex_motion.py` (la ruta nueva aún solo monta el sobregiro): ningún vídeo subido cambia.
+- **Medido:** tramo 6–18 s del piloto, sobre el MP4: −14,4 LUFS, −1,1 dBTP, ducking de la música 10,2 dB, Whisper 97,1 % (34/35 palabras), SFX ≤ −8,6 dB bajo la voz. Detalle en `misiones/0001-fase5-sonido.md`.
+- **Hipótesis:** puntuar solo los beats (en vez de un whoosh por corte) hace que el giro y la cifra se noten; el −14 LUFS evita que YouTube baje o suba el vídeo y deja la voz comparable entre Shorts.
