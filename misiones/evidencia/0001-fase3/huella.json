@@ -1,0 +1,144 @@
+{
+ "seed": 20261129,
+ "frames": 360,
+ "hash": "b764108aa97559fa2b7f93a57ec4aa558bba05c3e1f6b5dec15ea779c5701167",
+ "elements": [
+  {
+   "id": "mito",
+   "startMs": 1892,
+   "firstFrame": 57,
+   "firstFrameMs": 1900,
+   "endMs": 2832,
+   "strokes": 15,
+   "scale": 2.831
+  },
+  {
+   "id": "tache",
+   "startMs": 2912,
+   "firstFrame": 88,
+   "firstFrameMs": 2933,
+   "endMs": 3232,
+   "strokes": 2,
+   "scale": 2.487
+  },
+  {
+   "id": "verdad",
+   "startMs": 3312,
+   "firstFrame": 100,
+   "firstFrameMs": 3333,
+   "endMs": 4952,
+   "strokes": 16,
+   "scale": 1.631
+  },
+  {
+   "id": "arrastre",
+   "startMs": 5032,
+   "firstFrame": 151,
+   "firstFrameMs": 5033,
+   "endMs": 5737,
+   "strokes": 4,
+   "scale": 1
+  },
+  {
+   "id": "cargo",
+   "startMs": 6312,
+   "firstFrame": 190,
+   "firstFrameMs": 6333,
+   "endMs": 6772,
+   "strokes": 6,
+   "scale": 2.709
+  },
+  {
+   "id": "subraya",
+   "startMs": 6852,
+   "firstFrame": 206,
+   "firstFrameMs": 6867,
+   "endMs": 7089,
+   "strokes": 1,
+   "scale": 1
+  },
+  {
+   "id": "total",
+   "startMs": 7512,
+   "firstFrame": 226,
+   "firstFrameMs": 7533,
+   "endMs": 8928,
+   "strokes": 7,
+   "scale": 1
+  },
+  {
+   "id": "veces",
+   "startMs": 9992,
+   "firstFrame": 300,
+   "firstFrameMs": 10000,
+   "endMs": 10152,
+   "strokes": 3,
+   "scale": 2.385
+  },
+  {
+   "id": "compras",
+   "startMs": 10232,
+   "firstFrame": 307,
+   "firstFrameMs": 10233,
+   "endMs": 11980,
+   "strokes": 11,
+   "scale": 1
+  }
+ ],
+ "width": [
+  {
+   "id": "mito",
+   "wMin": 5.32,
+   "wMax": 10.34,
+   "ratio": 0.514
+  },
+  {
+   "id": "tache",
+   "wMin": 9.96,
+   "wMax": 11.56,
+   "ratio": 0.861
+  },
+  {
+   "id": "verdad",
+   "wMin": 5.65,
+   "wMax": 10.58,
+   "ratio": 0.534
+  },
+  {
+   "id": "arrastre",
+   "wMin": 8.52,
+   "wMax": 12.08,
+   "ratio": 0.705
+  },
+  {
+   "id": "cargo",
+   "wMin": 8.08,
+   "wMax": 12.02,
+   "ratio": 0.672
+  },
+  {
+   "id": "subraya",
+   "wMin": 11.32,
+   "wMax": 12.51,
+   "ratio": 0.905
+  },
+  {
+   "id": "total",
+   "wMin": 9.77,
+   "wMax": 14.23,
+   "ratio": 0.686
+  },
+  {
+   "id": "veces",
+   "wMin": 5.05,
+   "wMax": 7.65,
+   "ratio": 0.66
+  },
+  {
+   "id": "compras",
+   "wMin": 3.35,
+   "wMax": 7.8,
+   "ratio": 0.429
+  }
+ ]
+}
