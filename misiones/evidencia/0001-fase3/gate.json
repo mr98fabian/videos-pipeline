@@ -1,0 +1,173 @@
+{
+  "seed": 20261129,
+  "tramo_s": [
+    6.0,
+    18.0
+  ],
+  "determinismo": {
+    "hash_run1": "1fb5c81f6b4afb778f07e94e398a49d754bd03e3a04dd7c4b978eb81f069805e",
+    "hash_run2": "1fb5c81f6b4afb778f07e94e398a49d754bd03e3a04dd7c4b978eb81f069805e",
+    "hash_seed_plus_1": "a94d8a4d1094557b00f8ad0098226962cd5ed6ddd50694781ec32fbb9bd39aaa"
+  },
+  "sincronia": [
+    {
+      "id": "mito",
+      "word": "bloqueo",
+      "word_ms": 1892,
+      "first_stroke_ms": 1900,
+      "delta_ms": 8,
+      "ok": true
+    },
+    {
+      "id": "tache",
+      "word": "aprobo",
+      "word_ms": 2912,
+      "first_stroke_ms": 2933,
+      "delta_ms": 21,
+      "ok": true
+    },
+    {
+      "id": "verdad",
+      "word": "proposito",
+      "word_ms": 3312,
+      "first_stroke_ms": 3333,
+      "delta_ms": 21,
+      "ok": true
+    },
+    {
+      "id": "arrastre",
+      "word": "arrastre",
+      "word_ms": 5032,
+      "first_stroke_ms": 5033,
+      "delta_ms": 1,
+      "ok": true
+    },
+    {
+      "id": "cargo",
+      "word": "treinta",
+      "word_ms": 6312,
+      "first_stroke_ms": 6333,
+      "delta_ms": 21,
+      "ok": true
+    },
+    {
+      "id": "subraya",
+      "word": "dolares",
+      "word_ms": 6852,
+      "first_stroke_ms": 6867,
+      "delta_ms": 15,
+      "ok": true
+    },
+    {
+      "id": "total",
+      "word": "sobregiro",
+      "word_ms": 7512,
+      "first_stroke_ms": 7533,
+      "delta_ms": 21,
+      "ok": true
+    },
+    {
+      "id": "veces",
+      "word": "varias",
+      "word_ms": 9992,
+      "first_stroke_ms": 10000,
+      "delta_ms": 8,
+      "ok": true
+    },
+    {
+      "id": "compras",
+      "word": "compras",
+      "word_ms": 10232,
+      "first_stroke_ms": 10233,
+      "delta_ms": 1,
+      "ok": true
+    }
+  ],
+  "ancho": [
+    {
+      "id": "mito",
+      "wMin": 7.95,
+      "wMax": 10.83,
+      "ratio": 0.734
+    },
+    {
+      "id": "tache",
+      "wMin": 8.55,
+      "wMax": 10.38,
+      "ratio": 0.823
+    },
+    {
+      "id": "verdad",
+      "wMin": 7.7,
+      "wMax": 11.09,
+      "ratio": 0.694
+    },
+    {
+      "id": "arrastre",
+      "wMin": 10.25,
+      "wMax": 12.71,
+      "ratio": 0.806
+    },
+    {
+      "id": "cargo",
+      "wMin": 10.1,
+      "wMax": 12.77,
+      "ratio": 0.791
+    },
+    {
+      "id": "subraya",
+      "wMin": 10.19,
+      "wMax": 12.2,
+      "ratio": 0.835
+    },
+    {
+      "id": "total",
+      "wMin": 10.48,
+      "wMax": 14.9,
+      "ratio": 0.703
+    },
+    {
+      "id": "veces",
+      "wMin": 6.95,
+      "wMax": 8.2,
+      "ratio": 0.848
+    },
+    {
+      "id": "compras",
+      "wMin": 6.25,
+      "wMax": 8.18,
+      "ratio": 0.764
+    }
+  ],
+  "escala_mano": {
+    "mito": 2.835,
+    "tache": 2.483,
+    "verdad": 1.631,
+    "arrastre": 1,
+    "cargo": 2.705,
+    "subraya": 1,
+    "total": 1,
+    "veces": 2.372,
+    "compras": 1
+  },
+  "trazo_frames": {
+    "inicio": 69,
+    "mitad": 163,
+    "completo": 359
+  },
+  "palette_still": {
+    "off_palette": 2.6e-05,
+    "debt": 0.0067,
+    "char_color_fraction": 0.0
+  },
+  "palette": {
+    "frames": 72,
+    "off_palette_max": 0.000392,
+    "debt_max": 0.0077,
+    "char_color_fraction": 0.0
+  },
+  "safe_zone": {
+    "dark_outside_safe_max": 0.0
+  },
+  "fails": []
+}

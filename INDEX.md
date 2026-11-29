@@ -22,6 +22,7 @@ leer nunca.
 
 | Documento | Cuándo leerlo |
 |---|---|
+| [[STYLE]] | **Guía de estilo canónica de KOREX.** Cada misión la lee primero, antes que cualquier otro .md de estilo |
 | [[ESTADO_SESION]] | **Siempre, lo primero.** Qué se hizo, qué quedó a medias, qué sigue. Dos sesiones en paralelo escriben aquí |
 | [[CLAUDE]] | Las reglas del repo y del pipeline. Es el esquema del agente |
 | [[README]] | Qué es el proyecto y los comandos base |
