@@ -13,6 +13,7 @@ import { StoryVideo } from "./archivo/StoryVideo";
 import { KorexVideo } from "./korex/KorexVideo";
 import { KorexMotion } from "./korex/KorexMotion";
 import { KxNucleo } from "./kx/KxNucleo";
+import { KxPizarraPrueba } from "./kx/KxPizarra";
 import { KxTadeo, KxTadeoHoja, KxTadeoLaminaMolde, KxTadeoMolde } from "./kx/KxTadeo";
 
 const WIDTH = 1080;
@@ -127,6 +128,16 @@ const RemotionRoot = () => {
         height={HEIGHT}
         defaultProps={{ voice: null, pose: "", captions: [], heroMs: 0, charBox: { x: 48, y: 400, w: 420, h: 560 }, durationInFrames: FPS * 15 }}
         calculateMetadata={({ props }) => ({ durationInFrames: props.durationInFrames || FPS * 15 })}
+      />
+      <Composition
+        id="KxPizarra"
+        component={KxPizarraPrueba}
+        durationInFrames={FPS * 12}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{ voice: null, elements: [], seed: 1, captions: [], durationInFrames: FPS * 12 }}
+        calculateMetadata={({ props }) => ({ durationInFrames: props.durationInFrames || FPS * 12 })}
       />
       <Composition
         id="KxTadeo"
