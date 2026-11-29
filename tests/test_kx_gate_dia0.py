@@ -128,10 +128,17 @@ def _gate(nombre):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def test_evidencia_animatic_verde():
+def test_evidencia_animatic_solo_falla_por_la_tarjeta_estatica():
     g = _gate("animatic")
-    assert g["veredicto"]["ok"] and g["modo"]["animatic"]
-    assert g["sincronia"]["cobertura"] >= L.COBERTURA_MIN
+    assert g["modo"]["animatic"] and g["sincronia"]["ok"] and g["sonido"]["ok"] and g["color"]["ok"]
+    assert [x.split("]")[0] for x in g["veredicto"]["fallos"]] == ["[movimiento"]  # hallazgo real, no del gate
+
+
+def test_evidencia_f5_solo_falla_por_la_tarjeta_estatica():
+    g = _gate("f5")
+    assert g["sonido"]["ok"] and g["sincronia"]["ok"] and g["color"]["ok"] and g["bucle"]["ok"]
+    assert [x.split("]")[0] for x in g["veredicto"]["fallos"]] == ["[movimiento"]
+    assert g["movimiento"]["rachas_largas"][0]["desde_s"] == 22.0
 
 
 def test_evidencia_rojo_color_dice_su_motivo():

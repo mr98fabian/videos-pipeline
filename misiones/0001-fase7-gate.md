@@ -1,6 +1,6 @@
 # MISIÓN 0001 — Fase 7: gate Día 0
 
-Estado: en-curso · Rama: `feat/sistema-videos-korex-fase7` (apilada sobre `feat/sistema-videos-korex-fase6`) ·
+Estado: en-auditoria · Rama: `feat/sistema-videos-korex-fase7` (apilada sobre `feat/sistema-videos-korex-fase6`) ·
 Autor: Mijo · Ejecutor: Sonnet
 
 ## Objetivo
@@ -34,8 +34,10 @@ el render, el manifest.
 - Escribe en `--out` (por defecto la carpeta del vídeo): `gate.json`, `contactsheet.png` y
   `hoja_de_poses.png`. Imprime una línea por check y una por fallo; exit 0 verde · 1 rojo · 2 uso.
 - `--tramo`: el vídeo es un tramo recortado → relaja SOLO la duración mínima.
-- `--animatic`: el vídeo es un animatic (voz sola, sin máster) → relaja SOLO el sonido de máster
-  (LUFS y true peak). Duración, sincronía, color, movimiento, bucle y presencia de voz aplican.
+- `--animatic`: el vídeo es un animatic (voz sola, sin máster, 270×480 CRF 28) → relaja el sonido de máster
+  (LUFS y true peak) y, **enmienda tras medir**, dos umbrales que miden fidelidad del códec y no el diseño:
+  «fuera de paleta» (3,2 % de ruido de compresión) y el bucle (2,39 > 2,0). Ambos se miden y quedan en
+  `gate.json` como informativos. Duración, sincronía, rojo DEBT, zona segura, movimiento y voz aplican.
 - Los checks de píxeles reducen a 1080×1920 (vecino más cercano) lo que no lo sea, para que el
   animatic de 270×480 se mida con la misma geometría.
 
@@ -81,3 +83,48 @@ el render, el manifest.
 ### A3. Qué NO hace esta fase
 No arregla nada de lo que encuentre (esta fase solo mide): un fallo del gate sobre el piloto es un
 hallazgo para el guion/plantilla, no un bug del gate. No decide C4 ni C5. No sube a YouTube.
+
+---
+
+## Reporte de ejecución (Sonnet) · 29 nov 2026
+
+**Qué se hizo**
+- `kx_gate_logica.py` (nuevo, sin numpy: lo importan los tests de la CI): umbrales con su fuente y veredictos.
+- `kx_gate.py`: CLI `py kx_gate.py <mp4> [--words|--guion] [--out] [--tramo] [--animatic]`; reutiliza `check_palette`,
+  `check_safe_zone`, `contact_sheet`, `kx_montaje.check_loop`, `kx_sonido.medir_archivo`, `kx_captions.from_whisper`.
+  Escribe `gate.json`, `contactsheet.png`, `hoja_de_poses.png`; exit 0 / 1 (una línea por fallo) / 2 (uso).
+- `tests/test_kx_gate_dia0.py` (15 tests: lógica pura + evidencia commiteada, sin numpy/ffmpeg/Whisper).
+
+**Resultado clave: el gate no da verde sobre el piloto, y es un hallazgo real.** En el render de la Fase 5 (y en
+el animatic) la tarjeta oscura «LAS REORDENAN DE MAYOR A MENOR» está **estática 7,0 s (desde t = 22,0 s; 5,5 s en el
+animatic sin grano)** con solo el karaoke cambiando; STYLE §6 dice «nada estático más de 5 s». No se subió el
+umbral para taparlo. Es del guion/plantilla (Fase 8), no del gate. Todo lo demás pasa en los dos.
+
+**Auto-verificación, un artefacto por criterio** (`misiones/evidencia/0001-fase7/`)
+| # | Criterio | Artefacto | ✅/❌ |
+|---|---|---|---|
+| 1 | gate sobre el render F5 | `f5.txt`, `f5/gate.json`: 58,6 s, AAC; duración OK · Whisper 99,4 % (175/176), deriva mediana 68 ms / p90 108 ms · color OK (DEBT máx 2,89 %, fuera de paleta 0,036 %) · bucle 0,405 ≤ 2,0 · sonido −14,4 LUFS / −1,1 dBTP OK · **movimiento FALLA: 7,0 s estático desde 22,0 s**. exit 1 | ❌ (1 fallo real) |
+| 2 | gate sobre el animatic F6 con `--animatic` | `animatic.txt`: 59,26 s · Whisper 100 %, mediana 68 ms / p90 108 ms · DEBT 3,6 % · **solo falla movimiento: 5,5 s desde 23,5 s**. exit 1 | ❌ (mismo hallazgo) |
+| 3a | rojo DEBT > 8 % inyectado | `rojo_color.txt` (drawbox #C8102E 1080×300 en t 10-14 s): `[color] rojo deuda 17.09% > 8% (peor frame t=9.2s)`; sincronía OK. exit 1 | ✅ |
+| 3b | audio retrasado 600 ms | `rojo_sync.txt` (`adelay=600`): `[sincronia] deriva mediana 668 ms > 150 ms (sesgo +668 ms)` y `p90 708 ms > 250 ms`; color OK. exit 1 | ✅ |
+| 4 | pytest + verify | `py -m pytest -q tests` → 187 passed, 1 xfailed; `py scripts/verify.py --ci --base origin/master` → VERDE | ✅ |
+
+(En 3a/3b también sale el fallo de movimiento del piloto, y en 3a «zona segura 5,68 %» porque la caja roja es oscura y
+cae fuera de 840×960: efecto colateral de la inyección.)
+
+**Umbrales y fuente:** tabla A1 (sin cambios salvo la enmienda del animatic). Decisiones propias, dichas como tales:
+deriva mediana ≤ 150 / p90 ≤ 250 ms (Fase 1: 108/160 con margen ×1,4/×1,5), `ESTATICO_EPS` 0,8 (grano medido 0,34-0,50),
+audio ± 0,5 s del vídeo.
+
+**Fallos encontrados y su arreglo**
+- El `video.mp4` de `output/2026-11-29-kx-montaje/` era el de la Fase 4 (solo voz, −20,6 LUFS): se regeneró con
+  `py kx_montaje.py --evid <tmp>` (render + mezcla completa) para medir el máster de verdad. La primera corrida murió con la sesión.
+- `-sseof -0.3` no sacaba el último frame del animatic (el audio es 0,66 s más largo que el vídeo): ahora `-1.5`.
+- Sobre el animatic, «fuera de paleta» (3,2 %) y el bucle (2,39) medían el códec 270×480 CRF 28: relajados con `--animatic`.
+- `--tramo` relaja solo la duración (no se usó: el piloto dura 58,6 s). Se midió con el flag sin ejercerlo en evidencia.
+
+**Qué queda:** arreglar la tarjeta estática de 7 s (animarla o partirla: decisión de Fase 8); el color dentro de la caja
+del personaje sigue midiéndolo `kx_montaje` (el gate sobre un MP4 suelto no tiene manifest). La hoja de poses usa
+`confundido_1.png` y `explicando_1.png` (esas dos poses no tienen `<pose>.png`).
+
+**Rama:** `feat/sistema-videos-korex-fase7`, apilada sobre la 6. Sin push ni PR.

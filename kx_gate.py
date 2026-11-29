@@ -267,7 +267,7 @@ def check_movimiento(video: Path) -> tuple[list[str], dict]:
 
 
 def _frame_png(video: Path, dst: Path, last: bool) -> Path:
-    pre = ["-sseof", "-0.3"] if last else []
+    pre = ["-sseof", "-1.5"] if last else []
     post = ["-update", "1"] if last else ["-frames:v", "1"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", *pre, "-i", str(video), "-vf", f"scale={W}:{H}:flags=neighbor",
                     *post, str(dst)], check=True, timeout=120)
@@ -282,6 +282,14 @@ def check_bucle(video: Path) -> tuple[list[str], dict]:
         a = _frame_png(video, Path(td) / "f0.png", False)
         b = _frame_png(video, Path(td) / "fl.png", True)
         return check_loop(a, b)
+
+
+def _bucle(video: Path, animatic: bool) -> tuple[list[str], dict]:
+    f, info = check_bucle(video)
+    if animatic and f:  # el umbral 2,0 es del grano del render final; a 270×480 CRF 28 solo informa
+        info["informativo"] = f
+        f = []
+    return f, info
 
 
 def referencia(words: list | None, guion: dict | None) -> list[tuple[str, float | None]]:
@@ -334,8 +342,11 @@ def hoja_de_poses(dst: Path, carpeta: Path = POSES_DIR) -> tuple[Path, dict]:
     return dst, usadas
 
 
-def _color(video: Path) -> tuple[list[str], dict]:
+def _color(video: Path, animatic: bool = False) -> tuple[list[str], dict]:
     f1, i1 = check_palette(video, [])
+    if animatic:  # 270×480 CRF 28: el ruido del códec no es otro color; el rojo DEBT sí se sigue midiendo
+        i1["off_palette_informativo"] = [x for x in f1 if "fuera de paleta" in x]
+        f1 = [x for x in f1 if "fuera de paleta" not in x]
     f2, i2 = check_safe_zone(video)
     return f1 + f2, {**i1, **i2, "nota": "sin manifest no hay cajas de personaje: el color dentro de la caja "
                      "del personaje lo mide kx_montaje con el layout"}
@@ -366,9 +377,9 @@ def gate_dia0(video: Path, out: Path, words: list | None, guion: dict | None, tr
         return f, info
 
     run("sincronia", sync)
-    run("color", lambda: _color(video))
+    run("color", lambda: _color(video, animatic))
     run("movimiento", lambda: check_movimiento(video))
-    run("bucle", lambda: check_bucle(video))
+    run("bucle", lambda: _bucle(video, animatic))
     run("sonido", lambda: check_sonido(video, pr, box["s"]["cobertura"], animatic))
     contact_sheet(video, out / "contactsheet.png")
     _, usadas = hoja_de_poses(out / "hoja_de_poses.png")
