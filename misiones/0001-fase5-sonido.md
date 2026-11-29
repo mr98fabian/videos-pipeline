@@ -74,7 +74,7 @@ la mano de la pizarra.
 
 ---
 
-## Reporte de ejecución (Opus) · 29 nov 2026
+## Reporte de ejecución (Sonnet; auditado por Opus) · 29 nov 2026
 
 **Qué se hizo**
 - `kx_sonido.py` (nuevo): cadena FFmpeg de un solo grafo (voz + música con `sidechaincompress`
@@ -92,7 +92,7 @@ la mano de la pizarra.
 | # | Criterio | Artefacto | ✅/❌ |
 |---|---|---|---|
 | 1 | render del tramo 6–18 con la mezcla de `kx_sonido` | `py kx_montaje.py --tramo 6 18 …` → MP4 de 12,000 s (360 frames), AAC 192k 48 kHz (ffprobe); `gate.json` (`fails: []`, paleta `off 0,036 %`, `debt_max 2,9 %`, zona segura 0,0), `contactsheet.png` | ✅ |
-| 2 | Whisper sobre el MP4 renderizado ≥ 90 % | `transcripcion.json`: 34/35 palabras = **97,1 %** (faltó «dólares»); en la primera corrida 94,3 % (faltaban «dólares» y «muchos», cortada por el borde del tramo) | ✅ |
+| 2 | Whisper sobre el MP4 renderizado ≥ 90 % | `transcripcion.json`: 34/35 palabras = **97,1 %** (faltó «muchos», cortada en el borde del tramo); en la primera corrida 94,3 % (faltaban «dólares» y «muchos») | ✅ |
 | 3 | LUFS −14 ± 1 y true peak | `sound_report.json → master`: **−14,4 LUFS**, true peak **−1,1 dBTP**, medidos con ebur128 sobre `video.mp4` (el AAC subía el pico a −0,9: la cadena baja el techo y repite) | ✅ |
 | 4 | ducking > 0 dB | `sound_report.json → ducking`: música baja **10,2 dB** (mediana) con voz; sin voz vs con voz **12,9 dB** (76 ventanas con voz, 22 sin) | ✅ |
 | 5 | SFX solo en beats, riser 0,1–0,3 s antes | `sound_report.json → sfx`: tramo = riser (termina a 0,15 s) + pop en 11,1 s (héroe). El giro (21,4 s) cae fuera del tramo: `beats_fuera_del_tramo`; `sound_report_completo.json` (audio del vídeo entero, sin render) lo muestra con riser 20,65 s + impact 21,4 s. SFX vs voz máx. −8,6 dB (completo) / −11,3 dB (tramo) | ✅ |
