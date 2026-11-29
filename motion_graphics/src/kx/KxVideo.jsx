@@ -25,7 +25,7 @@ const Escena = ({ s, m, fps }) => {
       return <EscenaPizarra elements={b.elements} seed={b.seed} offsetMs={(s.from / fps) * 1000} />;
     }
     case "heroe": return <Heroe text={s.hero.text} label={s.hero.label} labelTop={s.hero.label_top} />;
-    case "giro": return <Giro text={s.text} />;
+    case "giro": return <Giro text={s.text} dur={s.dur} />;
     case "cierre": return <Cierre text={m.hook.text} pose={s.pose} poseHook={m.hook.pose} dur={s.dur} />;
     default: throw new Error(`KxVideo: plantilla desconocida ${s.kind}`);
   }

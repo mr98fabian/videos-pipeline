@@ -911,3 +911,10 @@ vs. "es un problema real y persistente", no para confirmar el video largo.
 - **Dónde:** herramienta de QA de la ruta nueva; no toca el render, el manifest ni ningún vídeo publicado.
 - **Medido:** sobre el piloto de la Fase 5 (58,6 s): Whisper 99,4 % (mediana 68 ms, p90 108 ms), −14,4 LUFS, color y bucle OK, pero **tarjeta estática de 7,0 s desde t = 22 s** (> 5 s, STYLE §6): gate rojo por ese solo motivo, igual en el animatic. Fallos inyectados: rojo 17,1 % > 8 % y audio +600 ms (mediana 668 ms) detectados, cada uno con su motivo. Detalle en `misiones/0001-fase7-gate.md`.
 - **Hipótesis:** una puerta que dice «7 s sin cambio visual en t = 22 s» convierte la regla de ritmo en algo que se arregla en el guion, no en una opinión.
+
+## 2026-11-29 — KoreX, Misión 0001 Fase 8: piloto del sobregiro con gate Día 0 en verde
+- **Investigación/origen:** guion aprobado por Fabian (PR #24, «apruebo el guion polito»), hallazgo de la Fase 7 (tarjeta del giro quieta 7 s) y medición de la mano de la pizarra (4 elementos a >×3).
+- **Cambio:** voz `qw_korex` nueva del guion de 58 s; `kx_pizarra.SPEC` con palabras cortas y cues movidos; plantilla `Giro` con empuje continuo y pulso cada 2 s.
+- **Dónde:** piloto `output/2026-11-29-kx-piloto-sobregiro/final/video.mp4` (ruta nueva `kx_montaje.py`). No está subido: el OAuth de KoreX da `invalid_grant`.
+- **Medido:** gate Día 0 en verde: 59,5 s, Whisper 100 %, −14,6 LUFS, racha estática máx 4,5 s (antes 7,0), mano de pizarra sin aceleración (antes hasta ×2035).
+- **Hipótesis:** un giro que sigue empujando sostiene el pico de la frase clave y la pizarra legible a ritmo de voz explica sin cortar la retención; se mide con la curva del piloto cuando se suba.

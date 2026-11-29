@@ -5,96 +5,88 @@
     18.0
   ],
   "determinismo": {
-    "hash_run1": "c527298dd424b01c1d0e560309c50f59b9d3074f16d22e37d45d10792d82669a",
-    "hash_run2": "c527298dd424b01c1d0e560309c50f59b9d3074f16d22e37d45d10792d82669a",
-    "hash_seed_plus_1": "c6f9277ceff8ba300890edd013ff3ff985ef394c31a52173e2984dc2a15e76c2"
+    "hash_run1": "9163e98b71362d9a9a443e4dec53595b3d04897b3c8929145454840f524ddd55",
+    "hash_run2": "9163e98b71362d9a9a443e4dec53595b3d04897b3c8929145454840f524ddd55",
+    "hash_seed_plus_1": "e6693556c7d67003d4cc539dd191a82a950eb94bbd1c686bdffc2a09b9a96522"
   },
   "sincronia": [
     {
       "id": "mito",
       "word": "bloqueo",
-      "word_ms": 1892,
-      "first_stroke_ms": 1900,
-      "delta_ms": 8,
+      "word_ms": 1790,
+      "first_stroke_ms": 1800,
+      "delta_ms": 10,
       "ok": true
     },
     {
       "id": "tache",
       "word": "aprobo",
-      "word_ms": 2912,
-      "first_stroke_ms": 2933,
-      "delta_ms": 21,
+      "word_ms": 3810,
+      "first_stroke_ms": 3833,
+      "delta_ms": 23,
       "ok": true
     },
     {
       "id": "verdad",
       "word": "proposito",
-      "word_ms": 3312,
-      "first_stroke_ms": 3333,
-      "delta_ms": 21,
+      "word_ms": 4250,
+      "first_stroke_ms": 4267,
+      "delta_ms": 17,
       "ok": true
     },
     {
       "id": "arrastre",
       "word": "arrastre",
-      "word_ms": 5032,
-      "first_stroke_ms": 5033,
-      "delta_ms": 1,
+      "word_ms": 5890,
+      "first_stroke_ms": 5900,
+      "delta_ms": 10,
       "ok": true
     },
     {
       "id": "cargo",
       "word": "treinta",
-      "word_ms": 6312,
-      "first_stroke_ms": 6333,
-      "delta_ms": 21,
+      "word_ms": 7250,
+      "first_stroke_ms": 7267,
+      "delta_ms": 17,
       "ok": true
     },
     {
       "id": "subraya",
-      "word": "dolares",
-      "word_ms": 6852,
-      "first_stroke_ms": 6867,
-      "delta_ms": 15,
+      "word": "sobregiro",
+      "word_ms": 8490,
+      "first_stroke_ms": 8500,
+      "delta_ms": 10,
       "ok": true
     },
     {
       "id": "total",
-      "word": "sobregiro",
-      "word_ms": 7512,
-      "first_stroke_ms": 7533,
-      "delta_ms": 21,
+      "word": "si",
+      "word_ms": 9750,
+      "first_stroke_ms": 9767,
+      "delta_ms": 17,
       "ok": true
     },
     {
       "id": "veces",
-      "word": "varias",
-      "word_ms": 9992,
-      "first_stroke_ms": 10000,
-      "delta_ms": 8,
-      "ok": true
-    },
-    {
-      "id": "compras",
-      "word": "compras",
-      "word_ms": 10232,
-      "first_stroke_ms": 10233,
-      "delta_ms": 1,
+      "word": "chiquitas",
+      "word_ms": 11330,
+      "first_stroke_ms": 11333,
+      "delta_ms": 3,
       "ok": true
     }
   ],
   "ancho": [
     {
       "id": "mito",
-      "wMin": 7.95,
+      "wMin": 8.09,
       "wMax": 10.83,
-      "ratio": 0.734
+      "ratio": 0.747
     },
     {
       "id": "tache",
-      "wMin": 8.55,
-      "wMax": 10.38,
-      "ratio": 0.823
+      "wMin": 8.71,
+      "wMax": 11.31,
+      "ratio": 0.77
     },
     {
       "id": "verdad",
@@ -131,39 +123,32 @@
       "wMin": 6.95,
       "wMax": 8.2,
       "ratio": 0.848
-    },
-    {
-      "id": "compras",
-      "wMin": 6.25,
-      "wMax": 8.18,
-      "ratio": 0.764
     }
   ],
   "escala_mano": {
-    "mito": 2034.704,
-    "tache": 3.123,
-    "verdad": 2.632,
+    "mito": 1.183,
+    "tache": 2.263,
+    "verdad": 2.941,
     "arrastre": 1,
-    "cargo": 16.985,
+    "cargo": 1.341,
     "subraya": 1,
-    "total": 1,
-    "veces": 289.495,
-    "compras": 1
+    "total": 1.125,
+    "veces": 1
   },
   "trazo_frames": {
-    "inicio": 69,
-    "mitad": 163,
+    "inicio": 66,
+    "mitad": 189,
     "completo": 359
   },
   "palette_still": {
-    "off_palette": 2.6e-05,
-    "debt": 0.0067,
+    "off_palette": 2.5e-05,
+    "debt": 0.0054,
     "char_color_fraction": 0.0
   },
   "palette": {
     "frames": 72,
-    "off_palette_max": 0.000384,
-    "debt_max": 0.0077,
+    "off_palette_max": 0.000378,
+    "debt_max": 0.0062,
     "char_color_fraction": 0.0
   },
   "safe_zone": {

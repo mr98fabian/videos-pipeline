@@ -1,138 +1,122 @@
 {
  "seed": 20261129,
  "frames": 360,
- "hash": "c527298dd424b01c1d0e560309c50f59b9d3074f16d22e37d45d10792d82669a",
- "marker_hash": "12d6ffbfbd194dc7b430deeef03ef9664e667db49cfa28775aa1a42b9faef3fd",
+ "hash": "9163e98b71362d9a9a443e4dec53595b3d04897b3c8929145454840f524ddd55",
+ "marker_hash": "3cff5f91e8938673d50b7de7096c976bd497186bcbb4332c43e90bfbf219d4c8",
  "marker_frames": {
-  "down": 126,
-  "air": 186,
-  "off": 48
+  "down": 154,
+  "air": 161,
+  "off": 45
  },
  "lift_ms": {
   "config": 80,
-  "n": 48,
+  "n": 36,
   "min": 80,
   "max": 80
  },
- "mano_rapida": [
-  "mito",
-  "tache",
-  "cargo",
-  "veces"
- ],
+ "mano_rapida": [],
  "elements": [
   {
    "id": "mito",
-   "startMs": 1892,
-   "firstFrame": 57,
-   "firstFrameMs": 1900,
-   "endMs": 2853,
-   "strokes": 15,
-   "scale": 2034.704,
-   "natural_ms": 2995,
-   "budget_ms": 940
+   "startMs": 1790,
+   "firstFrame": 54,
+   "firstFrameMs": 1800,
+   "endMs": 3730,
+   "strokes": 11,
+   "scale": 1.183,
+   "natural_ms": 2178,
+   "budget_ms": 1940
   },
   {
    "id": "tache",
-   "startMs": 2912,
-   "firstFrame": 88,
-   "firstFrameMs": 2933,
-   "endMs": 3232,
+   "startMs": 3810,
+   "firstFrame": 115,
+   "firstFrameMs": 3833,
+   "endMs": 4170,
    "strokes": 2,
-   "scale": 3.123,
-   "natural_ms": 830,
-   "budget_ms": 320
+   "scale": 2.263,
+   "natural_ms": 714,
+   "budget_ms": 360
   },
   {
    "id": "verdad",
-   "startMs": 3312,
-   "firstFrame": 100,
-   "firstFrameMs": 3333,
-   "endMs": 4952,
+   "startMs": 4250,
+   "firstFrame": 128,
+   "firstFrameMs": 4267,
+   "endMs": 5810,
    "strokes": 16,
-   "scale": 2.632,
+   "scale": 2.941,
    "natural_ms": 2880,
-   "budget_ms": 1640
+   "budget_ms": 1560
   },
   {
    "id": "arrastre",
-   "startMs": 5032,
-   "firstFrame": 151,
-   "firstFrameMs": 5033,
-   "endMs": 5843,
+   "startMs": 5890,
+   "firstFrame": 177,
+   "firstFrameMs": 5900,
+   "endMs": 6701,
    "strokes": 4,
    "scale": 1,
    "natural_ms": 811,
-   "budget_ms": 1200
+   "budget_ms": 1280
   },
   {
    "id": "cargo",
-   "startMs": 6312,
-   "firstFrame": 190,
-   "firstFrameMs": 6333,
-   "endMs": 6772,
+   "startMs": 7250,
+   "firstFrame": 218,
+   "firstFrameMs": 7267,
+   "endMs": 8410,
    "strokes": 6,
-   "scale": 16.985,
+   "scale": 1.341,
    "natural_ms": 1419,
-   "budget_ms": 460
+   "budget_ms": 1160
   },
   {
    "id": "subraya",
-   "startMs": 6852,
-   "firstFrame": 206,
-   "firstFrameMs": 6867,
-   "endMs": 7089,
+   "startMs": 8490,
+   "firstFrame": 255,
+   "firstFrameMs": 8500,
+   "endMs": 8727,
    "strokes": 1,
    "scale": 1,
    "natural_ms": 237,
-   "budget_ms": 580
+   "budget_ms": 1180
   },
   {
    "id": "total",
-   "startMs": 7512,
-   "firstFrame": 226,
-   "firstFrameMs": 7533,
-   "endMs": 9140,
+   "startMs": 9750,
+   "firstFrame": 293,
+   "firstFrameMs": 9767,
+   "endMs": 11250,
    "strokes": 7,
-   "scale": 1,
+   "scale": 1.125,
    "natural_ms": 1628,
-   "budget_ms": 2400
+   "budget_ms": 1500
   },
   {
    "id": "veces",
-   "startMs": 9992,
-   "firstFrame": 300,
-   "firstFrameMs": 10000,
-   "endMs": 10153,
+   "startMs": 11330,
+   "firstFrame": 340,
+   "firstFrameMs": 11333,
+   "endMs": 11779,
    "strokes": 3,
-   "scale": 289.495,
-   "natural_ms": 449,
-   "budget_ms": 160
-  },
-  {
-   "id": "compras",
-   "startMs": 10232,
-   "firstFrame": 307,
-   "firstFrameMs": 10233,
-   "endMs": 12168,
-   "strokes": 11,
    "scale": 1,
-   "natural_ms": 1936,
+   "natural_ms": 449,
    "budget_ms": null
   }
  ],
  "width": [
   {
    "id": "mito",
-   "wMin": 7.95,
+   "wMin": 8.09,
    "wMax": 10.83,
-   "ratio": 0.734
+   "ratio": 0.747
   },
   {
    "id": "tache",
-   "wMin": 8.55,
-   "wMax": 10.38,
-   "ratio": 0.823
+   "wMin": 8.71,
+   "wMax": 11.31,
+   "ratio": 0.77
   },
   {
    "id": "verdad",
@@ -169,12 +153,6 @@
    "wMin": 6.95,
    "wMax": 8.2,
    "ratio": 0.848
-  },
-  {
-   "id": "compras",
-   "wMin": 6.25,
-   "wMax": 8.18,
-   "ratio": 0.764
   }
  ]
 }

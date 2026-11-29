@@ -88,7 +88,7 @@ def test_los_beats_salen_del_guion(data, manifest):
     assert bs["giro"]["scene"] == next(i for i, t in enumerate(data["character_terms"]) if t.startswith("*"))
     h = data["motion"]["hero"]["scene"]
     assert bs["heroe"]["scene"] == h
-    assert bs["heroe"]["momento"] == pytest.approx((manifest["scenes"][h]["from"] + ks.HERO_COUNT) / manifest["fps"])
+    assert bs["heroe"]["momento"] == pytest.approx((manifest["scenes"][h]["from"] + ks.HERO_COUNT) / manifest["fps"], abs=1e-3)  # beats() redondea a 4 decimales
 
 
 def test_sin_beats_no_suena_ningun_sfx(manifest):

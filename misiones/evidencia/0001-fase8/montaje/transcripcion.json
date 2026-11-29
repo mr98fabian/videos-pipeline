@@ -1,0 +1,16 @@
+{
+  "modelo": "faster-whisper small",
+  "fuente": "video.mp4",
+  "tramo": [
+    0.0,
+    59.5
+  ],
+  "referencia": "Traes cinco dólares en la cuenta, y compras un café de seis. El banco te lo deja pasar. Y ahí está la trampa: no te lo bloqueó, ni dudó, te lo aprobó a propósito. Ese pequeño arrastre te acaba de costar treinta y cinco dólares de sobregiro. Y si ese día hiciste varias compras chiquitas, muchos bancos no las cobran en el orden en que las hiciste. Las reordenan de mayor a menor, para que la cuenta se vacíe más rápido y caigas en sobregiro varias veces, no solo una. A eso se le llama sobregiro de cortesía, y por ley tienes que haber dicho que sí. Si nunca lo aceptaste, no deberían cobrártelo. La mayoría de los bancos tienen la opción de apagarlo: se llama declinar automáticamente. Con eso activado, la tarjeta se rechaza si no hay fondos. Eso sí, revisa qué pagos automáticos tienes activos, porque esos pueden rebotar. La próxima vez que veas sobregiro en tu estado de cuenta, no es mala suerte. Es un botón que nunca apagaste.",
+  "escuchado": "Traes cinco dólares en la cuenta y compras un café de seis. El banco te lo deja pasar y ahí está la trampa. No te lo bloqueó, ni dudó, te lo aprobó a propósito. Ese pequeño arrastre te acaba de costar treinta y cinco dólares de sobregiro. Y si ese día hiciste varias compras chiquitas, muchos bancos no las cobran en el orden en que las hiciste. Las reordenan de mayor a menor para que la cuenta se vacíe más rápido y caigas en sobregiro varias veces, no solo una. A eso se le llama sobregiro de cortesía y por ley tienes que haber dicho que sí. Si nunca lo aceptaste, no deberían cobrártelo. La mayoría de los bancos tienen la opción de apagarlo. Se llama declinar automáticamente. Con eso activado, la tarjeta se rechaza si no hay fondos. Eso sí, revisa qué pagos automáticos tienes activos porque esos pueden rebotar. La próxima vez que veas sobregiro en tu estado de cuenta, no es mala suerte. Es un botón que nunca apagaste.",
+  "palabras_referencia": 172,
+  "palabras_coinciden": 172,
+  "coincidencia": 1.0,
+  "minimo": 0.9,
+  "ok": true,
+  "no_escuchadas": []
+}

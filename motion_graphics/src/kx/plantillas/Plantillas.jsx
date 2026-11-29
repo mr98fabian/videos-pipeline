@@ -94,10 +94,16 @@ export const Heroe = ({ text, label, labelTop }) => {
 };
 
 // 5. GIRO — negativo (tarjeta INK = zona segura) y golpe en el texto.
-export const Giro = ({ text }) => {
+// Fase 8: después del golpe la tarjeta seguía quieta hasta el corte (7 s en el piloto; el gate
+// Día 0 la paró: STYLE §6, nada estático más de 5 s). Ahora el texto sigue empujando despacio
+// (×1 → ×1,10 en toda la escena) y cada 2 s da un pulso corto: lee como un golpe sostenido.
+export const Giro = ({ text, dur = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const k = 1 + 0.25 * (1 - spring({ frame, fps, config: SPRING.ACENTO }));
+  const push = dur > 0 ? interpolate(frame, [0, dur], [0, 0.1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const t = frame % (2 * fps);
+  const pulso = frame >= 2 * fps ? 0.03 * Math.max(0, 1 - t / 8) : 0;
+  const k = 1 + 0.25 * (1 - spring({ frame, fps, config: SPRING.ACENTO })) + push + pulso;
   const shake = frame < 6 ? Math.round(Math.sin(frame * 2.7) * 8 * (1 - frame / 6)) : 0;
   return (
     <AbsoluteFill style={{ background: PAPER }}>

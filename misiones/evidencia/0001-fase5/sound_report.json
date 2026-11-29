@@ -19,16 +19,16 @@
     "objetivo_tp_dbtp": -1.0,
     "tolerancia_lufs": 1.0,
     "pasada1": {
-      "input_i": "-20.46",
-      "input_tp": "-4.78",
-      "input_lra": "2.30",
-      "input_thresh": "-31.15",
-      "target_offset": "0.84"
+      "input_i": "-20.14",
+      "input_tp": "-5.15",
+      "input_lra": "1.50",
+      "input_thresh": "-30.76",
+      "target_offset": "0.55"
     },
     "techo_aplicado_dbtp": -1.2,
     "intentos": 2,
     "medido_en": "video.mp4 (ebur128)",
-    "lufs_integrado": -14.4,
+    "lufs_integrado": -14.3,
     "true_peak_dbtp": -1.1,
     "lra": 2.4,
     "ok_lufs": true,
@@ -36,12 +36,12 @@
   },
   "ducking": {
     "musica_cruda_rms_db": -44.8,
-    "ventanas_con_voz": 76,
-    "ventanas_sin_voz": 22,
-    "atenuacion_db_mediana": 10.2,
-    "musica_con_voz_db": -57.4,
-    "musica_sin_voz_db": -44.5,
-    "musica_sin_menos_con_db": 12.9,
+    "ventanas_con_voz": 83,
+    "ventanas_sin_voz": 20,
+    "atenuacion_db_mediana": 10.5,
+    "musica_con_voz_db": -57.8,
+    "musica_sin_voz_db": -47.4,
+    "musica_sin_menos_con_db": 10.4,
     "params": {
       "threshold": 0.03,
       "ratio": 8,
@@ -53,15 +53,15 @@
     {
       "beat": "heroe",
       "escena": 3,
-      "momento_tramo_s": 5.1,
-      "momento_video_s": 11.1
+      "momento_tramo_s": 6.0667,
+      "momento_video_s": 12.0667
     }
   ],
   "beats_fuera_del_tramo": [
     {
       "beat": "giro",
       "escena": 5,
-      "momento_video_s": 21.4
+      "momento_video_s": 22.0
     }
   ],
   "sfx": [
@@ -70,10 +70,10 @@
       "rol": "anticipo",
       "beat": "heroe",
       "escena": 3,
-      "t_tramo_s": 4.35,
-      "t_video_s": 10.35,
-      "fin_tramo_s": 4.95,
-      "momento_tramo_s": 5.1,
+      "t_tramo_s": 5.3167,
+      "t_video_s": 11.3167,
+      "fin_tramo_s": 5.9167,
+      "momento_tramo_s": 6.0667,
       "gain": 0.4
     },
     {
@@ -81,17 +81,17 @@
       "rol": "golpe",
       "beat": "heroe",
       "escena": 3,
-      "t_tramo_s": 5.1,
-      "t_video_s": 11.1,
-      "fin_tramo_s": 5.24,
-      "momento_tramo_s": 5.1,
+      "t_tramo_s": 6.0667,
+      "t_video_s": 12.0667,
+      "fin_tramo_s": 6.2067,
+      "momento_tramo_s": 6.0667,
       "gain": 0.6
     }
   ],
   "sfx_vs_voz": {
-    "windows_with_both": 6,
-    "sfx_vs_voice_db_max": -11.8,
-    "sfx_vs_voice_db_median": -18.3,
-    "sfx_peak_dbfs": -20.6
+    "windows_with_both": 7,
+    "sfx_vs_voice_db_max": -15.6,
+    "sfx_vs_voice_db_median": -20.7,
+    "sfx_peak_dbfs": -22.2
   }
 }

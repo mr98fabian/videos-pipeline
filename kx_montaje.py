@@ -35,7 +35,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parent
 MG = ROOT / "motion_graphics"
 KX = MG / "src" / "kx"
-PILOT = ROOT / "output" / "2026-11-21-el-banco-no-te-bloque-la-compra-por-erro"
+PILOT = ROOT / "output" / "2026-11-29-kx-piloto-sobregiro"  # voz del guion aprobado (Fase 8)
 GUION = ROOT / "scripts" / "korex-sobregiro-cortesia.json"
 EVID = ROOT / "misiones" / "evidencia" / "0001-fase4"
 EVID_ANIMATIC = ROOT / "misiones" / "evidencia" / "0001-fase6"

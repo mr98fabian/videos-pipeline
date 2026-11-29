@@ -1,0 +1,119 @@
+{
+  "tramo": [
+    0.0,
+    59.5
+  ],
+  "duracion_s": 59.5,
+  "musica": "Barroom Ballet.mp3",
+  "cadena": {
+    "musica_vol": 0.06,
+    "musica_base": "pista normalizada a -14 LUFS antes de aplicar musica_vol (así 0,06 no depende de lo fuerte que venga el mp3)",
+    "sfx_bus_vol": 1.0,
+    "formato": "AAC 192k 48 kHz",
+    "ducking_musica": "sidechaincompress thr 0.03 ratio 8 atk 50 ms rel 300 ms",
+    "ducking_sfx": "sidechaincompress thr 0.03 ratio 4 atk 5 ms rel 200 ms",
+    "master": "loudnorm 2 pasadas I=-14.0 TP=-1.0 LRA=11.0"
+  },
+  "master": {
+    "objetivo_lufs": -14.0,
+    "objetivo_tp_dbtp": -1.0,
+    "tolerancia_lufs": 1.0,
+    "pasada1": {
+      "input_i": "-20.93",
+      "input_tp": "-4.84",
+      "input_lra": "3.40",
+      "input_thresh": "-31.63",
+      "target_offset": "0.71"
+    },
+    "techo_aplicado_dbtp": -1.4,
+    "intentos": 2,
+    "medido_en": "video.mp4 (ebur128)",
+    "lufs_integrado": -14.6,
+    "true_peak_dbtp": -1.1,
+    "lra": 3.3,
+    "ok_lufs": true,
+    "ok_true_peak": true
+  },
+  "ducking": {
+    "musica_cruda_rms_db": -43.1,
+    "ventanas_con_voz": 386,
+    "ventanas_sin_voz": 119,
+    "atenuacion_db_mediana": 10.0,
+    "musica_con_voz_db": -54.1,
+    "musica_sin_voz_db": -43.4,
+    "musica_sin_menos_con_db": 10.7,
+    "params": {
+      "threshold": 0.03,
+      "ratio": 8,
+      "attack_ms": 50,
+      "release_ms": 300
+    }
+  },
+  "beats": [
+    {
+      "beat": "heroe",
+      "escena": 3,
+      "momento_tramo_s": 12.0667,
+      "momento_video_s": 12.0667
+    },
+    {
+      "beat": "giro",
+      "escena": 5,
+      "momento_tramo_s": 22.0,
+      "momento_video_s": 22.0
+    }
+  ],
+  "beats_fuera_del_tramo": [],
+  "sfx": [
+    {
+      "sfx": "riser",
+      "rol": "anticipo",
+      "beat": "heroe",
+      "escena": 3,
+      "t_tramo_s": 11.3167,
+      "t_video_s": 11.3167,
+      "fin_tramo_s": 11.9167,
+      "momento_tramo_s": 12.0667,
+      "gain": 0.4
+    },
+    {
+      "sfx": "pop",
+      "rol": "golpe",
+      "beat": "heroe",
+      "escena": 3,
+      "t_tramo_s": 12.0667,
+      "t_video_s": 12.0667,
+      "fin_tramo_s": 12.2067,
+      "momento_tramo_s": 12.0667,
+      "gain": 0.6
+    },
+    {
+      "sfx": "riser",
+      "rol": "anticipo",
+      "beat": "giro",
+      "escena": 5,
+      "t_tramo_s": 21.25,
+      "t_video_s": 21.25,
+      "fin_tramo_s": 21.85,
+      "momento_tramo_s": 22.0,
+      "gain": 0.4
+    },
+    {
+      "sfx": "impact",
+      "rol": "golpe",
+      "beat": "giro",
+      "escena": 5,
+      "t_tramo_s": 22.0,
+      "t_video_s": 22.0,
+      "fin_tramo_s": 22.7,
+      "momento_tramo_s": 22.0,
+      "gain": 0.2
+    }
+  ],
+  "sfx_vs_voz": {
+    "windows_with_both": 12,
+    "sfx_vs_voice_db_max": 0.1,
+    "sfx_vs_voice_db_median": -21.4,
+    "sfx_peak_dbfs": -12.9
+  }
+}

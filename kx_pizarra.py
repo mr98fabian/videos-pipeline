@@ -28,7 +28,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parent
 MG = ROOT / "motion_graphics"
 HUELLA_JS = MG / "src" / "kx" / "pizarra" / "huella.mjs"
-PILOT = ROOT / "output" / "2026-11-21-el-banco-no-te-bloque-la-compra-por-erro"
+PILOT = ROOT / "output" / "2026-11-29-kx-piloto-sobregiro"  # voz del guion aprobado (Fase 8)
 EVID = ROOT / "misiones" / "evidencia" / "0001-fase3"
 T0, T1 = 6.0, 18.0
 FPS = 30
@@ -39,16 +39,17 @@ SYNC_TOL_MS = 120
 # elemento y su aparición dentro del tramo. Nada se dibuja antes de ser nombrado.
 # idea 0: el gesto de la casa, mito → X → verdad. idea 1: la cuenta del cargo.
 # idea 2: la escalada (varias compras).
+# Fase 8: palabras cortas y cues movidos para dar aire a la mano (misiones/guion-piloto-58s.md):
+# BLOQUEO en vez de BLOQUEADO (APROBADO se queda: con «ni dudó» ya cabe; «OK» no tiene esqueleto, no hay K), la raya de +$35 en «sobregiro», =-$36 en «si», ×3 en «chiquitas», sin COMPRAS.
 SPEC = [
-    {"id": "mito", "kind": "text", "text": "BLOQUEADO", "cue": ["bloqueo", 1], "x": 110, "y": 330, "cap": 80, "ink": "ink", "idea": 0},
+    {"id": "mito", "kind": "text", "text": "BLOQUEO", "cue": ["bloqueo", 1], "x": 110, "y": 330, "cap": 80, "ink": "ink", "idea": 0},
     {"id": "tache", "kind": "x", "ref": "mito", "cue": ["aprobo", 1], "ink": "debt", "idea": 0},
     {"id": "verdad", "kind": "text", "text": "APROBADO", "cue": ["proposito", 1], "x": 110, "y": 470, "cap": 80, "ink": "ink", "idea": 0},
     {"id": "arrastre", "kind": "text", "text": "-$1", "cue": ["arrastre", 1], "x": 110, "y": 620, "cap": 96, "ink": "ink", "idea": 1},
     {"id": "cargo", "kind": "text", "text": "+$35", "cue": ["treinta", 1], "x": 380, "y": 620, "cap": 96, "ink": "ink", "idea": 1},
-    {"id": "subraya", "kind": "line", "ref": "cargo", "cue": ["dolares", 1], "ink": "ink", "idea": 1},
-    {"id": "total", "kind": "text", "text": "=-$36", "cue": ["sobregiro", 1], "x": 110, "y": 775, "cap": 110, "ink": "ink", "idea": 1},
-    {"id": "veces", "kind": "text", "text": "×3", "cue": ["varias", 1], "x": 110, "y": 925, "cap": 60, "ink": "ink", "idea": 2},
-    {"id": "compras", "kind": "text", "text": "COMPRAS", "cue": ["compras", 1], "x": 260, "y": 925, "cap": 60, "ink": "ink", "idea": 2},
+    {"id": "subraya", "kind": "line", "ref": "cargo", "cue": ["sobregiro", 1], "ink": "ink", "idea": 1},
+    {"id": "total", "kind": "text", "text": "=-$36", "cue": ["si", 1], "x": 110, "y": 775, "cap": 110, "ink": "ink", "idea": 1},
+    {"id": "veces", "kind": "text", "text": "×3", "cue": ["chiquitas", 1], "x": 110, "y": 925, "cap": 60, "ink": "ink", "idea": 2},
 ]
 
 
