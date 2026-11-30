@@ -10,8 +10,9 @@ Guion JSON + `words.json` de `qw_korex` → manifest → `npx remotion render Kx
     vía layout.js), no una caja fija para todo el vídeo;
   · bucle: el último frame es el frame 0 (stills sin pérdida, fuera del karaoke);
   · las 6 plantillas y el CTA aparecen.
-Audio: solo la voz (la cadena de sonido es la Fase 5). Sustituye, cuando la Fase 5
-tenga el sonido, a `korex_motion.py` → KorexMotion (LEGACY, queda de referencia).
+Audio (Fase 5): `kx_sonido.py` — voz + música con ducking + SFX solo en los beats + máster
+−14 LUFS; el MP4 final lleva esa pista (el render de Remotion sale mudo). `--tramo A B`
+renderiza solo ese tramo. Sustituye a `korex_motion.py` → KorexMotion (LEGACY, de referencia).
 """
 from __future__ import annotations
 
@@ -200,14 +201,14 @@ def char_boxes_at(manifest: dict, lay: dict) -> list[tuple[int, int, list[dict]]
     return out
 
 
-def check_palette_escenas(video: Path, manifest: dict, lay: dict, fps: float = 6) -> tuple[list[str], dict]:
+def check_palette_escenas(video: Path, manifest: dict, lay: dict, fps: float = 6, t_off: float = 0.0) -> tuple[list[str], dict]:
     import kx_gate
 
     spans = char_boxes_at(manifest, lay)
     worst_off = worst_debt = 0.0
     worst_t, cpx, carea, frames = 0.0, 0, 0, 0
     for t, img in kx_gate._frames(video, fps):
-        f = round(t * FPS)
+        f = round((t + t_off) * FPS)  # t_off: el tramo renderizado empieza en t_off s del vídeo
         boxes = next((b for a, z, b in spans if a <= f < z), [])
         # un corte pone la escena vecina: se excluyen los ±6 frames de cada corte
         near_cut = any(abs(f - a) <= 6 for a, _, _ in spans[1:])
@@ -247,15 +248,18 @@ def main() -> int:
     ap.add_argument("src", nargs="?", default=str(PILOT))
     ap.add_argument("--out", default=None)
     ap.add_argument("--evid", default=str(EVID))
+    ap.add_argument("--tramo", nargs=2, type=float, metavar=("A", "B"),
+                    help="renderiza solo el tramo A-B s (frames de remotion + audio recortado igual)")
     a = ap.parse_args()
     import kx_gate
+    import kx_sonido
 
     data = json.loads(Path(a.guion).read_text(encoding="utf-8"))
     src = Path(a.src)
     voice = next(p for p in (src / "voice.wav", src / "voice.mp3") if p.exists())
     words = json.loads((src / "words.json").read_text(encoding="utf-8"))
-    out = Path(a.out) if a.out else ROOT / "output" / f"{dt.date.today():%Y-%m-%d}-kx-montaje"
-    evid = Path(a.evid)
+    out = Path(a.out).resolve() if a.out else ROOT / "output" / f"{dt.date.today():%Y-%m-%d}-kx-montaje"
+    evid = Path(a.evid).resolve()
     out.mkdir(parents=True, exist_ok=True)
     evid.mkdir(parents=True, exist_ok=True)
     pub = MG / "public" / "kxm" / "montaje"  # ignorado por git
@@ -270,15 +274,50 @@ def main() -> int:
     (evid / "layout.json").write_text(json.dumps(lay, ensure_ascii=False, indent=1), encoding="utf-8")
 
     video = out / "video.mp4"
-    _log(f"render {m['durationInFrames']} frames → {video}")
+    mudo = out / "video_mudo.mp4"
+    tramo = tuple(a.tramo) if a.tramo else None
+    frames = ([f"--frames={round(tramo[0] * FPS)}-{round(tramo[1] * FPS) - 1}"] if tramo else [])
+    _log(f"render {m['durationInFrames']} frames{f' (tramo {tramo[0]}-{tramo[1]} s)' if tramo else ''} → {video}")
     import time
     t = time.time()
-    subprocess.run(["npx", "remotion", "render", "src/index.jsx", "KxVideo", str(video), f"--props={props}",
-                    "--crf=18", "--log=error"], cwd=MG, check=True, shell=True, timeout=3600)
+    subprocess.run(["npx", "remotion", "render", "src/index.jsx", "KxVideo", str(mudo), f"--props={props}",
+                    "--crf=18", "--muted", "--log=error", *frames], cwd=MG, check=True, shell=True, timeout=3600)
     render_s = round(time.time() - t, 1)
+    # Fase 5: el audio lo hace kx_sonido (voz + música con ducking + SFX en los beats + máster
+    # −14 LUFS); se sustituye la pista sin re-codificar el vídeo.
+    snd = kx_sonido.mezclar(data, m, voice, out / "sonido", tramo)
+    kx_sonido.mux(mudo, out / "sonido" / "audio.m4a", video)
+    snd = kx_sonido.medir_final(video, snd)
+    kx_gate.save_report(evid / "sound_report.json", snd)
+    t0, t1 = tramo or (0.0, m["durationInFrames"] / FPS)
+    tr = kx_sonido.transcribir_y_comparar(video, words, t0, t1)
+    kx_gate.save_report(evid / "transcripcion.json", tr)
 
     report: dict = {"render_s": render_s, "frames": m["durationInFrames"], "duracion_s": round(m["durationInFrames"] / FPS, 2)}
     fails: list[str] = []
+    if not snd["master"]["ok_lufs"]:
+        fails.append(f"máster: {snd['master']['lufs_integrado']} LUFS fuera de −14 ± 1")
+    if not snd["master"]["ok_true_peak"]:
+        fails.append(f"máster: true peak {snd['master']['true_peak_dbtp']} dBTP > −1,0 (+0,2)")
+    if not tr["ok"]:
+        fails.append(f"Whisper sobre el MP4: {tr['coincidencia']:.0%} < {tr['minimo']:.0%}")
+    report["sonido"] = {"lufs": snd["master"]["lufs_integrado"], "true_peak_dbtp": snd["master"]["true_peak_dbtp"],
+                        "ducking_db": (snd["ducking"] or {}).get("atenuacion_db_mediana"),
+                        "sfx": len(snd["sfx"]), "whisper": tr["coincidencia"]}
+    if tramo:
+        # el tramo no contiene las 6 plantillas ni el bucle: solo lo que se puede medir en él
+        report["tramo"] = list(tramo)
+        for name, fn in (("palette", lambda: check_palette_escenas(video, m, lay, t_off=tramo[0])),
+                         ("safe_zone", lambda: kx_gate.check_safe_zone(video))):
+            f, info = fn()
+            fails += f
+            report[name] = info
+        report["fails"] = fails
+        kx_gate.contact_sheet(video, evid / "contactsheet.png")
+        kx_gate.save_report(evid / "gate.json", report)
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+        print("OK" if not fails else "FALLA")
+        return 1 if fails else 0
     kinds = [s["kind"] for s in m["scenes"]]
     report["plantillas"] = {k: [s["i"] for s in m["scenes"] if s["kind"] == k] for k in PLANTILLAS}
     report["cta"] = m["cta"]
