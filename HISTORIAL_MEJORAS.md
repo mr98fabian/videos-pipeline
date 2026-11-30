@@ -898,3 +898,9 @@ vs. "es un problema real y persistente", no para confirmar el video largo.
 - **Dónde:** herramienta de previsualización de la ruta nueva; no cambia el render final ni ningún vídeo publicado (`KxVideo` solo gana la prop `animatic`, que por defecto es `false`).
 - **Medido:** piloto completo en 11,6 s contra 129,7 s del final (×11,2); audio Δ 0 ms en 176 palabras; karaoke Δ máx 95 ms; cortes Δ máx 33 ms; el desfase inyectado (200 ms / 4 frames) falla. Whisper no sirve de criterio: da hasta 208 ms sobre el mismo audio. Detalle en `misiones/0001-fase6-animatic.md`.
 - **Hipótesis:** con un animatic de 12 s, los pendientes de Fabian (transiciones, largo, velocidad de la mano) se deciden mirando el vídeo entero y no frames sueltos.
+## 2026-11-29 — El iris sale de la ruta legacy KorexVideo.jsx (decisión C4)
+- **Investigación/origen:** decisión C4 de Fabian (transiciones oficiales = barrido de tinta + flash-cut). La PR #23 la marcó resuelta diciendo que no había código que quitar; la auditoría mostró que el iris seguía en `KorexVideo.jsx` y se renderizaba cada 3.er corte.
+- **Cambio:** `motion_graphics/src/korex/KorexVideo.jsx`: fuera `"iris"` de `KX_TRANSITIONS`, su máscara SVG y su whoosh. El ciclo (`i % KX_TRANSITIONS.length`) pasa de 3 a 2 variantes. Comentarios de `korex_engine.py` alineados.
+- **Dónde:** solo la ruta legacy (`--korex-legacy` / composición `KorexVideo`): los vídeos legacy nuevos rotan 2 transiciones. La ruta por defecto (KorexMotion) no cambia; ningún vídeo ya subido se regenera.
+- **Medido:** el JSX compila con esbuild; sin render.
+- **Hipótesis:** ninguna de rendimiento; es coherencia con la guía de estilo.

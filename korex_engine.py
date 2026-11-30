@@ -22,7 +22,7 @@ los cortos de Duolingo/Titmouse -- ver skill `explainer-parallax`):
  2. PALETA CERRADA de 3 tonos + un acento por villano. El grade se aplica al
     video entero, para que cada imagen generada no traiga su propio balance.
  3. CAPTIONS ancladas siempre en la misma zona, resaltado en el acento vigente.
- 4. CORTES DUROS (iris / barrido de tinta / flash) sobre golpe de foley.
+ 4. CORTES DUROS (barrido de tinta / flash) sobre golpe de foley.
  5. MOVIMIENTO: push-in lento + squash-stretch del personaje sobre las silabas.
 
 Uso standalone (regenerar un video ya producido, costo API cero):
