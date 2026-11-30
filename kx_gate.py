@@ -14,7 +14,7 @@ Todas miran el MP4 renderizado, no lo que el generador dice que hizo:
 Fase 7 (umbrales y su fuente en kx_gate_logica.py): duración, sincronía con el TTS,
 movimiento, bucle, sonido y hoja de poses; `gate_dia0()` las reúne.
 Revisión cuadro por cuadro (29 nov, correcciones C1-C3 de la auditoría del piloto):
-  karaoke           en CADA cuadro con karaoke, la franja (y 1008-1248) y su texto no
+  karaoke           en CADA cuadro con karaoke, la franja (y 1240-1480) y su texto no
                     pueden ser del mismo tono (falla con el segundo y el cuadro).
   marcador          con --props: la punta del rotulador no salta entre cuadros
                     consecutivos más de lo que puede viajar, ni aparece opaca de golpe.
@@ -39,7 +39,7 @@ from kx_gate_logica import norm as _norm
 # Mismos valores que motion_graphics/src/kx/tokens.js
 INK, PAPER, DEBT = (17, 17, 17), (244, 241, 234), (200, 16, 46)
 DEBT_MAX = 0.08
-SAFE = (48, 288, 888, 1248)  # x0, y0, x1, y1
+SAFE = (48, 216, 936, 1480)  # x0, y0, x1, y1
 W, H = 1080, 1920
 OFF_TOL = 14.0     # más lejos que esto de la recta INK→PAPER = píxel con color
 CHAR_MAX = 0.0005  # tolerancia de color en caja de personaje (sangrado 4:2:0)
@@ -357,7 +357,7 @@ def save_report(path: Path, report: dict) -> None:
 # ---------------------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent
 POSES_DIR = ROOT / "assets" / "kx_cast" / "tadeo"
-CAPTION_BAND = (1008, 1248)  # y en 1080×1920; misma franja que kx_montaje.CAPTION_BAND
+CAPTION_BAND = (1240, 1480)  # y en 1080×1920; misma franja que kx_montaje.CAPTION_BAND
 
 
 def probe(video: Path) -> dict:

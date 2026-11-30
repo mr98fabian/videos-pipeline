@@ -25,13 +25,13 @@ export const poseAprobada = (pose) => {
 
 // Cabe el beat (×1,12) en todos los sitios: los tests lo comprueban con las
 // manos rebasando ×1,25 (ACENTO).
-// Los pies quedan en y = 1000, encima de la franja del karaoke (y 1008-1248):
+// Los pies quedan en y = 1220, encima de la franja del karaoke (y 1240-1480):
 // el karaoke nunca se lee sobre las piernas de Tadeo.
 export const SITIOS = {
-  hook: { x: 468, y: 1000, escala: 0.66, poses: POSES_APROBADAS },
-  tadeo: { x: 468, y: 1000, escala: 0.92, poses: POSES_APROBADAS },
-  heroe: { x: 700, y: 1000, escala: 0.36, poses: ["asombro"] },
-  cierre: { x: 468, y: 1000, escala: 0.66, poses: POSES_APROBADAS },
+  hook: { x: 492, y: 1220, escala: 1.0, poses: POSES_APROBADAS },
+  tadeo: { x: 492, y: 1220, escala: 1.1, poses: POSES_APROBADAS },
+  heroe: { x: 730, y: 1220, escala: 0.44, poses: ["asombro"] },
+  cierre: { x: 492, y: 1220, escala: 1.0, poses: POSES_APROBADAS },
 };
 
 // Texto de las plantillas (px). El hook y el cierre escriben la misma tarjeta.

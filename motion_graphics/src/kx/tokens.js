@@ -15,12 +15,14 @@ export const DEBT = "#C8102E";
 export const PALETTE = { INK, PAPER, DEBT };
 export const DEBT_MAX_FRACTION = 0.08;
 
-// Zona segura de Shorts: caja de 840×960. Fuera quedan la UI de YouTube
-// arriba (288), abajo (672: título, descripción, barra), y la columna de
-// botones a la derecha (192). Todo texto y todo número vive dentro.
-export const SAFE = { left: 48, top: 288, width: 840, height: 960 };
-SAFE.right = SAFE.left + SAFE.width; // 888
-SAFE.bottom = SAFE.top + SAFE.height; // 1248
+// Zona segura de Shorts: caja de 888×1264. Fuera quedan la UI de YouTube
+// arriba (216), abajo (440: título, descripción, barra), y la columna de
+// botones a la derecha (144). Todo texto y todo número vive dentro.
+// (29 nov 2026: era 840×960 con 672 px abajo y el tercio inferior del vídeo
+// salía vacío; Fabian: «no se ve en pantalla completo».)
+export const SAFE = { left: 48, top: 216, width: 888, height: 1264 };
+SAFE.right = SAFE.left + SAFE.width; // 936
+SAFE.bottom = SAFE.top + SAFE.height; // 1480
 
 // Tipografías: exactamente dos (las carga fonts.js).
 //  DISPLAY → números, títulos y karaoke. MARKER → la pizarra.

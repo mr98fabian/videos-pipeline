@@ -926,3 +926,10 @@ vs. "es un problema real y persistente", no para confirmar el video largo.
 - **Medido:** gate verde; karaoke 0 de 1.784 cuadros ilegibles (la v1 tenía 263); mano máx ×2,94 (la v1 llegaba a ×18 en el tablero 2); salto máx del marcador 211 px/cuadro (la v1, 600).
 - **Hipótesis:** el giro es el pico de retención; si su karaoke no se lee, la frase clave se pierde justo ahí. Se compara la curva de la v2 con la de la v1.
 
+
+## 2026-11-29 — KoreX: el vídeo llena la pantalla (zona segura real de Shorts)
+- **Investigación/origen:** Fabian: «no se ve en pantalla completo». El Short ya se reproduce a pantalla completa, pero todo vive en `SAFE` 840×960 (y 288-1248), así que los 672 px de abajo (35 % del cuadro) salían en papel vacío.
+- **Cambio:** `SAFE` = 888×1264 (x 48-936, y 216-1480); franja del karaoke (1240, 1480) en `kx_montaje`/`kx_gate`/`kx_animatic`. Tadeo baja a pies y=1220 y crece: tadeo ×1,1, hook y cierre ×1,0, héroe ×0,44. La pizarra no cambia (ya estaba centrada) ni cambian sus velocidades de mano.
+- **Dónde:** ruta nueva `KxVideo`; los mirrors en Python, los tests (`SAFE`) y `parecido.json` (huella del rig, que incluye `tokens.js`).
+- **Medido:** piloto re-renderizado: gate Día 0 VERDE (59,5 s); el contenido baja hasta y≈1480, contra 1248 antes. 200 tests verdes.
+- **Hipótesis:** con un tercio de cuadro vacío el vídeo se lee como «pequeño» en el feed; llenarlo hasta la UI debería subir la permanencia del segundo 1. Pendiente de medir.

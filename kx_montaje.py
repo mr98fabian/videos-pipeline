@@ -43,7 +43,7 @@ FPS = 30
 SEED = 20261129
 PLANTILLAS = ("hook", "tadeo", "pizarra", "heroe", "giro", "cierre")
 LOOP_MAX_DIFF = 2.0  # media de |Δ| (0-255) entre frame 0 y el último, fuera del karaoke: solo el grano
-CAPTION_BAND = (1008, 1248)
+CAPTION_BAND = (1240, 1480)
 
 # Plan de escenas del sobregiro (una por oración). La regla general está en
 # plan_auto(); este plan la fija para el piloto porque el guion actual se

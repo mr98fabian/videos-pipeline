@@ -19,7 +19,7 @@ import kx_tadeo  # noqa: E402
 
 LIB = kx_tadeo.cargar_biblioteca()
 CELDAS = json.loads((kx_tadeo.EVID / "hoja_celdas.json").read_text(encoding="utf-8"))
-SAFE = (48, 288, 888, 1248)
+SAFE = (48, 216, 936, 1480)
 
 
 def test_biblioteca_al_dia_con_poses_js():
