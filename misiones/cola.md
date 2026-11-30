@@ -14,8 +14,5 @@
 | 1·F4 | Misión 1, Fase 4: plantillas y montaje (`0001-fase4-plantillas.md`) | en-auditoria | `feat/sistema-videos-korex-fase4` |
 | 1·F5 | Misión 1, Fase 5: sonido (`0001-fase5-sonido.md`) | en-auditoria | `feat/sistema-videos-korex-fase5` |
 | 1·F6 | Misión 1, Fase 6: modo animatic (`0001-fase6-animatic.md`) | en-auditoria | `feat/sistema-videos-korex-fase6` |
-<<<<<<< HEAD
-| 1·F7 | Misión 1, Fase 7: gate Día 0 (`0001-fase7-gate.md`) | en-auditoria | `feat/sistema-videos-korex-fase7` |
-=======
 | 9 | C4: dos transiciones oficiales (decisión Fabian 29 nov) | en-auditoria | `docs/c4-dos-transiciones` |
->>>>>>> origin/master
+| 1·F7 | Misión 1, Fase 7: gate Día 0 (`0001-fase7-gate.md`) | en-auditoria | `feat/sistema-videos-korex-fase7` |
