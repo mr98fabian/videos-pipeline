@@ -15,7 +15,7 @@ Antes de producir, se valida el tema contra lo que ya funcionó en otros creador
 
 ## Mensaje 2: escribir el guion
 
-Elegir la pregunta más potente y escribir un guion de 30 s con gancho en la primera frase, explicación sencilla y pregunta final para los comentarios.
+Elegir la pregunta más potente y escribir un guion de 58 s (~165–185 palabras; el «30 s» original del método queda sustituido, ver abajo) con gancho en la primera frase, explicación sencilla y pregunta final para los comentarios.
 
 ## Sistema de ángulos
 
@@ -35,6 +35,6 @@ Cada sesgo o tema se trabaja en 7 videos: la misma temática con 7 ángulos dist
 
 - El guion completo se aprueba en el chat antes de producir (`misiones/INSTRUCCIONES.md`, regla 1).
 
-## Conflicto pendiente (decide Fabian)
+## Largo del guion (conflicto C5, resuelto)
 
-El método habla de un guion de «30 s», pero la regla 4 de `misiones/INSTRUCCIONES.md` fija un mínimo de 58 s por Short (guarda de `youtube_api.upload_video`). Este documento no lo resuelve: lo decide Fabian.
+**Resuelto el 2026-11-29 (decisión de Fabian, conflicto C5 de `STYLE.md`).** El largo oficial del guion es **58 s, ~165–185 palabras** (a 2,97 palabras/s con `qw_korex`). El «30 s» que citaba el método queda sustituido por este largo; el mínimo de 58 s de la regla 4 de `misiones/INSTRUCCIONES.md` (guarda de `youtube_api.upload_video`) ya no choca con el método. Medición y guion piloto en `misiones/guion-piloto-58s.md`.
