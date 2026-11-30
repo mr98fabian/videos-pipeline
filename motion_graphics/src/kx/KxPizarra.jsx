@@ -6,10 +6,10 @@
 // La geometría vive en pizarra/trazo.mjs (JS puro, determinista por semilla).
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { DEBT, PAPER, tone } from "./tokens";
+import { DEBT, INK, PAPER, tone } from "./tokens";
 import { BoilDefs, FilmGrain } from "./texture";
 import { KxCaptions } from "./KxCaptions";
-import { boardAt, prepareBoard } from "./pizarra/trazo.mjs";
+import { boardAt, markerAt, prepareBoard } from "./pizarra/trazo.mjs";
 
 // Lo ya explicado baja a este punto de la recta INK→PAPER (fracción de INK).
 export const PIZARRA_TONO_EXPLICADO = 0.4;
@@ -29,11 +29,34 @@ const colorOf = (it) => {
   return tone(1 - it.fade * (1 - PIZARRA_TONO_EXPLICADO));
 };
 
-export const Pizarra = ({ elements, seed }) => {
+// Sprite del rotulador (Fase 4, crítica F3 #2): la punta en (0,0) y el cuerpo
+// hacia abajo a la derecha (mano derecha), así nunca sale por arriba de la zona
+// segura. Levantado: se separa del papel y deja una sombra corta en la punta.
+export const MARCADOR_ANG = 52; // grados bajo la horizontal
+export const Marcador = ({ m }) => {
+  if (!m) return null;
+  const up = m.down ? 0 : 1;
+  return (
+    <g transform={`translate(${m.x} ${m.y})`}>
+      {up ? <ellipse cx={0} cy={2} rx={7} ry={3} fill={tone(0.25)} /> : null}
+      <g transform={`translate(${up * 8} ${up * -14}) rotate(${MARCADOR_ANG})`}>
+        <path d="M0 0 L16 -6 L16 6 Z" fill={INK} />
+        <rect x={16} y={-12} width={118} height={24} rx={5} fill={PAPER} stroke={INK} strokeWidth={4} />
+        <rect x={16} y={-12} width={30} height={24} rx={4} fill={INK} />
+        <line x1={60} y1={-4} x2={126} y2={-4} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};
+
+// offsetMs: dentro de un <Sequence> el frame es local; el tablero vive en tiempo global.
+export const Pizarra = ({ elements, seed, conMarcador = true, offsetMs = 0 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const board = useMemo(() => prepareBoard(elements, seed), [elements, seed]);
-  const items = boardAt(board, (frame / fps) * 1000);
+  const ms = (frame / fps) * 1000 + offsetMs;
+  const items = boardAt(board, ms);
+  const m = conMarcador ? markerAt(board, ms) : null;
   return (
     <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0 }}>
       <BoilDefs id="kx-pizarra-boil" scale={1.6} />
@@ -46,6 +69,7 @@ export const Pizarra = ({ elements, seed }) => {
           </g>
         ))}
       </g>
+      <Marcador m={m} />
     </svg>
   );
 };

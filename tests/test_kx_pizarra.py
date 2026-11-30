@@ -74,3 +74,51 @@ def test_gate_fase1_en_verde():
     assert gate["palette"]["debt_max"] <= 0.08
     assert gate["safe_zone"]["dark_outside_safe_max"] == 0.0
     assert all(r["ok"] for r in gate["sincronia"])
+
+
+# --- Fase 4: sprite del marcador (crítica F3 #2) ---------------------------
+@needs_node
+def test_marcador_determinista_y_es_el_renderizado():
+    a, b = kp.huella(PROPS), kp.huella(PROPS)
+    assert a["marker_hash"] == b["marker_hash"]
+    assert a["marker_hash"] == json.loads((EVID / "huella.json").read_text(encoding="utf-8"))["marker_hash"]
+
+
+@needs_node
+def test_aire_entre_trazos_80ms_sin_escalar():
+    h = kp.huella(PROPS)
+    assert h["lift_ms"]["config"] >= 80
+    # todo levantamiento dura exactamente liftMs, aunque la mano vaya acelerada
+    assert h["lift_ms"]["min"] >= 80 and h["lift_ms"]["max"] <= h["lift_ms"]["config"] + 0.01
+    assert h["marker_frames"]["down"] > 0 and h["marker_frames"]["air"] > 0
+
+
+@needs_node
+def test_marcador_en_la_cabeza_del_trazo():
+    """Apoyado, la punta está sobre el último punto dibujado del trazo activo."""
+    code = r'''
+import { readFileSync } from "node:fs";
+import { prepareBoard, markerAt, boardAt } from "./trazo.mjs";
+const props = JSON.parse(readFileSync(process.argv[2], "utf-8"));
+const board = prepareBoard(props.elements, props.seed);
+let n = 0, bad = 0;
+for (let f = 0; f < props.durationInFrames; f++) {
+  const ms = f / 30 * 1000, m = markerAt(board, ms);
+  if (!m || !m.down) continue;
+  n++;
+  // la cabeza: algún path visible pasa a < 12 px de la punta
+  const pts = boardAt(board, ms).flatMap((it) => it.paths).join(" ").match(/-?\d+\.\d/g).map(Number);
+  let best = 1e9;
+  for (let i = 0; i + 1 < pts.length; i += 2) best = Math.min(best, Math.hypot(pts[i] - m.x, pts[i + 1] - m.y));
+  if (best > 12) bad++;
+}
+process.stdout.write(JSON.stringify({ n, bad }));
+'''
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory() as td:
+        t = Path(td)
+        shutil.copy2(kp.HUELLA_JS.parent / "trazo.mjs", t / "trazo.mjs")
+        (t / "run.mjs").write_text(code, encoding="utf-8")
+        r = subprocess.run(["node", str(t / "run.mjs"), str(PROPS)], capture_output=True, text=True, timeout=120)
+    out = json.loads(r.stdout)
+    assert out["n"] > 0 and out["bad"] == 0, out

@@ -1,0 +1,58 @@
+// KxVideo — el montaje de KoreX (Misión 0001, Fase 4). Recibe el manifest de
+// kx_montaje.py: escenas por oración con su plantilla, los tableros de la
+// pizarra resueltos contra words.json, el karaoke (una sola instancia global)
+// y la voz. Cortes con las 2 transiciones oficiales. El último frame es el
+// frame 0 del hook congelado: el bucle no tiene costura.
+// Audio de esta fase: solo la voz (la cadena de sonido es la Fase 5).
+import React from "react";
+import { AbsoluteFill, Audio, Freeze, Sequence, staticFile } from "remotion";
+import { PAPER } from "./tokens";
+import { FilmGrain } from "./texture";
+import { KxCaptions } from "./KxCaptions";
+import {
+  BARRIDO_FRAMES, BarridoTinta, Cierre, CtaOverlay, EscenaPizarra, EscenaTadeo, FLASH_FRAMES, FlashPapel, Giro, Heroe, Hook,
+} from "./plantillas/Plantillas.jsx";
+
+const Escena = ({ s, m, fps }) => {
+  switch (s.kind) {
+    case "hook": return <Hook text={m.hook.text} pose={s.pose} />;
+    case "tadeo": return <EscenaTadeo pose={s.pose} desde={s.desde} beat={s.beat} uid={`t${s.i}`} />;
+    case "pizarra": {
+      const b = m.boards[s.board];
+      return <EscenaPizarra elements={b.elements} seed={b.seed} offsetMs={(s.from / fps) * 1000} />;
+    }
+    case "heroe": return <Heroe text={s.hero.text} label={s.hero.label} labelTop={s.hero.label_top} />;
+    case "giro": return <Giro text={s.text} />;
+    case "cierre": return <Cierre text={m.hook.text} pose={s.pose} poseHook={m.hook.pose} dur={s.dur} />;
+    default: throw new Error(`KxVideo: plantilla desconocida ${s.kind}`);
+  }
+};
+
+export const KxVideo = ({ manifest: m }) => {
+  const fps = m.fps;
+  const last = m.durationInFrames - 1;
+  return (
+    <AbsoluteFill style={{ background: PAPER }}>
+      {m.voice ? <Audio src={staticFile(m.voice)} /> : null}
+      {m.scenes.map((s) => (
+        <Sequence key={s.i} from={s.from} durationInFrames={s.kind === "cierre" ? s.dur - 1 : s.dur} layout="none">
+          <Escena s={s} m={m} fps={fps} />
+        </Sequence>
+      ))}
+      {m.scenes.slice(1).map((s) => (s.trans === "flash" ? (
+        <Sequence key={`tr${s.i}`} from={s.from} durationInFrames={FLASH_FRAMES} layout="none"><FlashPapel /></Sequence>
+      ) : s.trans === "barrido" ? (
+        <Sequence key={`tr${s.i}`} from={s.from - BARRIDO_FRAMES / 2} durationInFrames={BARRIDO_FRAMES} layout="none"><BarridoTinta /></Sequence>
+      ) : null))}
+      {m.cta ? (
+        <Sequence from={m.cta.from} durationInFrames={m.cta.dur} layout="none"><CtaOverlay text={m.cta.text} dur={m.cta.dur} /></Sequence>
+      ) : null}
+      <KxCaptions captions={m.captions} />
+      {/* bucle: el último frame es el frame 0 del hook */}
+      <Sequence from={last} durationInFrames={1} layout="none">
+        <Freeze frame={0}><Hook text={m.hook.text} pose={m.hook.pose} /></Freeze>
+      </Sequence>
+      <FilmGrain />
+    </AbsoluteFill>
+  );
+};
