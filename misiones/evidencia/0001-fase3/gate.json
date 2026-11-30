@@ -5,9 +5,9 @@
     18.0
   ],
   "determinismo": {
-    "hash_run1": "1fb5c81f6b4afb778f07e94e398a49d754bd03e3a04dd7c4b978eb81f069805e",
-    "hash_run2": "1fb5c81f6b4afb778f07e94e398a49d754bd03e3a04dd7c4b978eb81f069805e",
-    "hash_seed_plus_1": "a94d8a4d1094557b00f8ad0098226962cd5ed6ddd50694781ec32fbb9bd39aaa"
+    "hash_run1": "c527298dd424b01c1d0e560309c50f59b9d3074f16d22e37d45d10792d82669a",
+    "hash_run2": "c527298dd424b01c1d0e560309c50f59b9d3074f16d22e37d45d10792d82669a",
+    "hash_seed_plus_1": "c6f9277ceff8ba300890edd013ff3ff985ef394c31a52173e2984dc2a15e76c2"
   },
   "sincronia": [
     {
@@ -140,14 +140,14 @@
     }
   ],
   "escala_mano": {
-    "mito": 2.835,
-    "tache": 2.483,
-    "verdad": 1.631,
+    "mito": 2034.704,
+    "tache": 3.123,
+    "verdad": 2.632,
     "arrastre": 1,
-    "cargo": 2.705,
+    "cargo": 16.985,
     "subraya": 1,
     "total": 1,
-    "veces": 2.372,
+    "veces": 289.495,
     "compras": 1
   },
   "trazo_frames": {
@@ -162,7 +162,7 @@
   },
   "palette": {
     "frames": 72,
-    "off_palette_max": 0.000392,
+    "off_palette_max": 0.000384,
     "debt_max": 0.0077,
     "char_color_fraction": 0.0
   },

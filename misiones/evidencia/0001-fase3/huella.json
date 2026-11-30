@@ -1,16 +1,36 @@
 {
  "seed": 20261129,
  "frames": 360,
- "hash": "1fb5c81f6b4afb778f07e94e398a49d754bd03e3a04dd7c4b978eb81f069805e",
+ "hash": "c527298dd424b01c1d0e560309c50f59b9d3074f16d22e37d45d10792d82669a",
+ "marker_hash": "12d6ffbfbd194dc7b430deeef03ef9664e667db49cfa28775aa1a42b9faef3fd",
+ "marker_frames": {
+  "down": 126,
+  "air": 186,
+  "off": 48
+ },
+ "lift_ms": {
+  "config": 80,
+  "n": 48,
+  "min": 80,
+  "max": 80
+ },
+ "mano_rapida": [
+  "mito",
+  "tache",
+  "cargo",
+  "veces"
+ ],
  "elements": [
   {
    "id": "mito",
    "startMs": 1892,
    "firstFrame": 57,
    "firstFrameMs": 1900,
-   "endMs": 2832,
+   "endMs": 2853,
    "strokes": 15,
-   "scale": 2.835
+   "scale": 2034.704,
+   "natural_ms": 2995,
+   "budget_ms": 940
   },
   {
    "id": "tache",
@@ -19,7 +39,9 @@
    "firstFrameMs": 2933,
    "endMs": 3232,
    "strokes": 2,
-   "scale": 2.483
+   "scale": 3.123,
+   "natural_ms": 830,
+   "budget_ms": 320
   },
   {
    "id": "verdad",
@@ -28,16 +50,20 @@
    "firstFrameMs": 3333,
    "endMs": 4952,
    "strokes": 16,
-   "scale": 1.631
+   "scale": 2.632,
+   "natural_ms": 2880,
+   "budget_ms": 1640
   },
   {
    "id": "arrastre",
    "startMs": 5032,
    "firstFrame": 151,
    "firstFrameMs": 5033,
-   "endMs": 5738,
+   "endMs": 5843,
    "strokes": 4,
-   "scale": 1
+   "scale": 1,
+   "natural_ms": 811,
+   "budget_ms": 1200
   },
   {
    "id": "cargo",
@@ -46,7 +72,9 @@
    "firstFrameMs": 6333,
    "endMs": 6772,
    "strokes": 6,
-   "scale": 2.705
+   "scale": 16.985,
+   "natural_ms": 1419,
+   "budget_ms": 460
   },
   {
    "id": "subraya",
@@ -55,34 +83,42 @@
    "firstFrameMs": 6867,
    "endMs": 7089,
    "strokes": 1,
-   "scale": 1
+   "scale": 1,
+   "natural_ms": 237,
+   "budget_ms": 580
   },
   {
    "id": "total",
    "startMs": 7512,
    "firstFrame": 226,
    "firstFrameMs": 7533,
-   "endMs": 8930,
+   "endMs": 9140,
    "strokes": 7,
-   "scale": 1
+   "scale": 1,
+   "natural_ms": 1628,
+   "budget_ms": 2400
   },
   {
    "id": "veces",
    "startMs": 9992,
    "firstFrame": 300,
    "firstFrameMs": 10000,
-   "endMs": 10152,
+   "endMs": 10153,
    "strokes": 3,
-   "scale": 2.372
+   "scale": 289.495,
+   "natural_ms": 449,
+   "budget_ms": 160
   },
   {
    "id": "compras",
    "startMs": 10232,
    "firstFrame": 307,
    "firstFrameMs": 10233,
-   "endMs": 11978,
+   "endMs": 12168,
    "strokes": 11,
-   "scale": 1
+   "scale": 1,
+   "natural_ms": 1936,
+   "budget_ms": null
   }
  ],
  "width": [

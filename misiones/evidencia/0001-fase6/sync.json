@@ -1,0 +1,3017 @@
+{
+  "manifest_sha1": "aa08ce496397fa8e08e85320f8896fca2d3e07c5",
+  "audio": {
+    "metodo": "correlación cruzada voice.wav↔pista del MP4, 16000 Hz, ±0.25 s",
+    "n": 176,
+    "mediana_ms": 0.0,
+    "p90_ms": 0.0,
+    "max_ms": 0.0,
+    "umbral_ms": 120.0,
+    "fuera": 0,
+    "ok": true,
+    "corr_min": 0.989,
+    "palabras": [
+      {
+        "palabra": "Traes",
+        "start": 0.0,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "cinco",
+        "start": 0.3717000000000064,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "dólares",
+        "start": 0.6717000000000064,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "en",
+        "start": 0.9117000000000064,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "la",
+        "start": 1.1717000000000064,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "cuenta,",
+        "start": 1.2517000000000065,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "y",
+        "start": 1.5717000000000063,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "compras",
+        "start": 2.2317000000000062,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "un",
+        "start": 2.6117000000000066,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "café",
+        "start": 2.8117000000000063,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "de",
+        "start": 3.0117000000000065,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "seis.",
+        "start": 3.1717000000000066,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "El",
+        "start": 4.031700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "banco",
+        "start": 4.151700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "te",
+        "start": 4.371700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "lo",
+        "start": 4.611700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "deja",
+        "start": 4.731700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "pasar.",
+        "start": 4.911700000000007,
+        "delta_ms": 0.0,
+        "corr": 0.999
+      },
+      {
+        "palabra": "Y",
+        "start": 5.311700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "ahí",
+        "start": 6.031700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "está",
+        "start": 6.211700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "la",
+        "start": 6.491700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "trampa:",
+        "start": 6.611700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "no",
+        "start": 7.5517000000000065,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "te",
+        "start": 7.651700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "lo",
+        "start": 7.811700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "bloqueó,",
+        "start": 7.891700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "te",
+        "start": 8.671700000000007,
+        "delta_ms": 0.0,
+        "corr": 0.996
+      },
+      {
+        "palabra": "lo",
+        "start": 8.791700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "aprobó",
+        "start": 8.911700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "a",
+        "start": 9.211700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "propósito.",
+        "start": 9.311700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "Ese",
+        "start": 10.511700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "pequeño",
+        "start": 10.671700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "arrastre",
+        "start": 11.031700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "te",
+        "start": 11.491700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "acaba",
+        "start": 11.631700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "de",
+        "start": 11.831700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "costar",
+        "start": 12.011700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "treinta",
+        "start": 12.311700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "y",
+        "start": 12.491700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "cinco",
+        "start": 12.671700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "dólares",
+        "start": 12.851700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "de",
+        "start": 13.291700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "sobregiro.",
+        "start": 13.511700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "Y",
+        "start": 14.831700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "si",
+        "start": 15.051700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "ese",
+        "start": 15.171700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "día",
+        "start": 15.371700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "hiciste",
+        "start": 15.611700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "varias",
+        "start": 15.991700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "compras",
+        "start": 16.231700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "chiquitas,",
+        "start": 16.671700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "muchos",
+        "start": 17.771700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "bancos",
+        "start": 17.991700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "no",
+        "start": 18.511700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "las",
+        "start": 18.651700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "cobran",
+        "start": 18.811700000000005,
+        "delta_ms": 0.0,
+        "corr": 0.999
+      },
+      {
+        "palabra": "en",
+        "start": 19.151700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "el",
+        "start": 19.271700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "orden",
+        "start": 19.431700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "en",
+        "start": 19.631700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "que",
+        "start": 19.791700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "las",
+        "start": 19.911700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "hiciste.",
+        "start": 20.071700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "Las",
+        "start": 21.411700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "reordenan",
+        "start": 21.591700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "de",
+        "start": 22.111700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "mayor",
+        "start": 22.251700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "a",
+        "start": 22.491700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "menor,",
+        "start": 22.591700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "para",
+        "start": 23.371700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "que",
+        "start": 23.611700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "la",
+        "start": 23.731700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "cuenta",
+        "start": 23.831700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "se",
+        "start": 24.071700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "vacíe",
+        "start": 24.271700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "más",
+        "start": 24.671700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "rápido",
+        "start": 24.811700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "y",
+        "start": 25.151700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "caigas",
+        "start": 25.391700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "en",
+        "start": 25.731700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "sobregiro",
+        "start": 25.851700000000008,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "varias",
+        "start": 26.371700000000008,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "veces,",
+        "start": 26.651700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "no",
+        "start": 27.571700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "solo",
+        "start": 27.771700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "una.",
+        "start": 27.991700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "A",
+        "start": 28.891700000000007,
+        "delta_ms": 0.0,
+        "corr": 0.989
+      },
+      {
+        "palabra": "eso",
+        "start": 29.131700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "se",
+        "start": 29.331700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "le",
+        "start": 29.511700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "llama",
+        "start": 29.591700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "sobregiro",
+        "start": 29.811700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "de",
+        "start": 30.351700000000008,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "cortesía,",
+        "start": 30.491700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "y",
+        "start": 31.071700000000007,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "por",
+        "start": 31.431700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "ley",
+        "start": 31.631700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "tienes",
+        "start": 31.791700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "que",
+        "start": 32.011700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "haber",
+        "start": 32.17170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "dicho",
+        "start": 32.31170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "que",
+        "start": 32.53170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "sí",
+        "start": 32.71170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "tú",
+        "start": 32.85170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "mismo.",
+        "start": 32.971700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "Si",
+        "start": 33.81170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "nunca",
+        "start": 33.99170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "lo",
+        "start": 34.231700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "aceptaste,",
+        "start": 34.371700000000004,
+        "delta_ms": 0.0,
+        "corr": 0.999
+      },
+      {
+        "palabra": "no",
+        "start": 35.191700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "deberían",
+        "start": 35.4117,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "cobrártelo.",
+        "start": 35.831700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "La",
+        "start": 36.89170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "mayoría",
+        "start": 37.111700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "de",
+        "start": 37.371700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "los",
+        "start": 37.57170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "bancos",
+        "start": 37.731700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "grandes",
+        "start": 38.051700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "ya",
+        "start": 38.35170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "tienen",
+        "start": 38.53170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "la",
+        "start": 38.77170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "opción",
+        "start": 38.9117,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "de",
+        "start": 39.13170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "apagarlo:",
+        "start": 39.291700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "se",
+        "start": 40.151700000000005,
+        "delta_ms": 0.0,
+        "corr": 0.999
+      },
+      {
+        "palabra": "llama",
+        "start": 40.25170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "declinar",
+        "start": 40.49170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "automáticamente.",
+        "start": 41.011700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "Con",
+        "start": 42.871700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "eso",
+        "start": 43.111700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "activado,",
+        "start": 43.291700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "la",
+        "start": 43.871700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "tarjeta",
+        "start": 43.931700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "simplemente",
+        "start": 44.371700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "se",
+        "start": 44.831700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "rechaza",
+        "start": 45.13170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "si",
+        "start": 45.53170000000001,
+        "delta_ms": 0.0,
+        "corr": 0.998
+      },
+      {
+        "palabra": "no",
+        "start": 45.791700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "hay",
+        "start": 45.931700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "fondos.",
+        "start": 46.03170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "Eso",
+        "start": 47.03170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "sí,",
+        "start": 47.25170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "revisa",
+        "start": 47.9117,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "primero",
+        "start": 48.21170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "qué",
+        "start": 48.53170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "pagos",
+        "start": 48.75170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "automáticos",
+        "start": 49.13170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "tienes",
+        "start": 49.731700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "activos,",
+        "start": 50.011700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "porque",
+        "start": 50.89170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "esos",
+        "start": 51.25170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "pueden",
+        "start": 51.511700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "rebotar.",
+        "start": 51.871700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "La",
+        "start": 52.931700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "próxima",
+        "start": 53.151700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "vez",
+        "start": 53.45170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "que",
+        "start": 53.691700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "veas",
+        "start": 53.871700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "sobregiro",
+        "start": 54.231700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "en",
+        "start": 54.5917,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "tu",
+        "start": 54.71170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "estado",
+        "start": 54.791700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "de",
+        "start": 55.03170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "cuenta,",
+        "start": 55.231700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "no",
+        "start": 56.03170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "es",
+        "start": 56.151700000000005,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "mala",
+        "start": 56.291700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "suerte.",
+        "start": 56.471700000000006,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "Es",
+        "start": 56.9117,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "un",
+        "start": 57.63170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "botón",
+        "start": 57.75170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "que",
+        "start": 58.051700000000004,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "nunca",
+        "start": 58.25170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      },
+      {
+        "palabra": "apagaste.",
+        "start": 58.53170000000001,
+        "delta_ms": 0.0,
+        "corr": 1.0
+      }
+    ]
+  },
+  "final": {
+    "video": "C:\\Users\\Khine\\Desktop\\Workspace\\Proyectos_Software\\Videos\\.claude\\worktrees\\wonderful-merkle-5b44f3\\output\\2026-11-29-kx-animatic\\final_mudo.mp4",
+    "manifest_sha1": "aa08ce496397fa8e08e85320f8896fca2d3e07c5"
+  },
+  "imagen": {
+    "metodo": "alineación animatic (1/2 frames) ↔ final (270×480, gris), ventana ±4 frames, k∈[−6,6]",
+    "frames": {
+      "animatic": 879,
+      "final": 1758,
+      "nth": 2
+    },
+    "k_histograma": {
+      "-1": 17,
+      "0": 150,
+      "1": 21
+    },
+    "karaoke": {
+      "n": 176,
+      "mediana_ms": 35.0,
+      "p90_ms": 61.6,
+      "max_ms": 95.0,
+      "umbral_ms": 120.0,
+      "fuera": 0,
+      "ok": true,
+      "contraste_min": 5.612,
+      "contraste_mediana": 20.73,
+      "palabras": [
+        {
+          "palabra": "Traes",
+          "start": 0.0,
+          "frame": 0,
+          "k": -1,
+          "delta_ms": 33.3,
+          "coste": 4.445,
+          "margen": 0.003,
+          "contraste": 6.719
+        },
+        {
+          "palabra": "cinco",
+          "start": 0.3717000000000064,
+          "frame": 12,
+          "k": 1,
+          "delta_ms": 61.6,
+          "coste": 5.099,
+          "margen": 0.021,
+          "contraste": 20.636
+        },
+        {
+          "palabra": "dólares",
+          "start": 0.6717000000000064,
+          "frame": 21,
+          "k": -1,
+          "delta_ms": 95.0,
+          "coste": 6.078,
+          "margen": 0.024,
+          "contraste": 25.429
+        },
+        {
+          "palabra": "en",
+          "start": 0.9117000000000064,
+          "frame": 28,
+          "k": -1,
+          "delta_ms": 55.0,
+          "coste": 4.786,
+          "margen": 0.014,
+          "contraste": 26.409
+        },
+        {
+          "palabra": "la",
+          "start": 1.1717000000000064,
+          "frame": 36,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 3.947,
+          "margen": 1.797,
+          "contraste": 20.172
+        },
+        {
+          "palabra": "cuenta,",
+          "start": 1.2517000000000065,
+          "frame": 38,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 4.147,
+          "margen": 1.797,
+          "contraste": 15.681
+        },
+        {
+          "palabra": "y",
+          "start": 1.5717000000000063,
+          "frame": 48,
+          "k": -1,
+          "delta_ms": 61.6,
+          "coste": 3.747,
+          "margen": 0.022,
+          "contraste": 12.242
+        },
+        {
+          "palabra": "compras",
+          "start": 2.2317000000000062,
+          "frame": 67,
+          "k": -1,
+          "delta_ms": 68.3,
+          "coste": 3.966,
+          "margen": 0.016,
+          "contraste": 13.475
+        },
+        {
+          "palabra": "un",
+          "start": 2.6117000000000066,
+          "frame": 79,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 4.391,
+          "margen": 2.647,
+          "contraste": 19.658
+        },
+        {
+          "palabra": "café",
+          "start": 2.8117000000000063,
+          "frame": 85,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 4.17,
+          "margen": 3.793,
+          "contraste": 18.264
+        },
+        {
+          "palabra": "de",
+          "start": 3.0117000000000065,
+          "frame": 91,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 4.127,
+          "margen": 2.377,
+          "contraste": 17.148
+        },
+        {
+          "palabra": "seis.",
+          "start": 3.1717000000000066,
+          "frame": 96,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 4.328,
+          "margen": 2.376,
+          "contraste": 14.048
+        },
+        {
+          "palabra": "El",
+          "start": 4.031700000000006,
+          "frame": 121,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 3.357,
+          "margen": 22.442,
+          "contraste": 76.667
+        },
+        {
+          "palabra": "banco",
+          "start": 4.151700000000006,
+          "frame": 125,
+          "k": 0,
+          "delta_ms": 48.3,
+          "coste": 3.46,
+          "margen": 22.436,
+          "contraste": 76.509
+        },
+        {
+          "palabra": "te",
+          "start": 4.371700000000007,
+          "frame": 132,
+          "k": 1,
+          "delta_ms": 61.6,
+          "coste": 3.99,
+          "margen": 0.026,
+          "contraste": 47.171
+        },
+        {
+          "palabra": "lo",
+          "start": 4.611700000000006,
+          "frame": 139,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 3.863,
+          "margen": 3.624,
+          "contraste": 20.73
+        },
+        {
+          "palabra": "deja",
+          "start": 4.731700000000006,
+          "frame": 142,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 3.977,
+          "margen": 3.623,
+          "contraste": 18.496
+        },
+        {
+          "palabra": "pasar.",
+          "start": 4.911700000000007,
+          "frame": 148,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 4.502,
+          "margen": 2.256,
+          "contraste": 42.247
+        },
+        {
+          "palabra": "Y",
+          "start": 5.311700000000006,
+          "frame": 160,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 3.398,
+          "margen": 22.342,
+          "contraste": 75.211
+        },
+        {
+          "palabra": "ahí",
+          "start": 6.031700000000006,
+          "frame": 181,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 3.372,
+          "margen": 1.662,
+          "contraste": 10.834
+        },
+        {
+          "palabra": "está",
+          "start": 6.211700000000007,
+          "frame": 187,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 3.964,
+          "margen": 2.485,
+          "contraste": 16.254
+        },
+        {
+          "palabra": "la",
+          "start": 6.491700000000006,
+          "frame": 195,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 4.687,
+          "margen": 2.493,
+          "contraste": 17.104
+        },
+        {
+          "palabra": "trampa:",
+          "start": 6.611700000000006,
+          "frame": 199,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 5.038,
+          "margen": 2.495,
+          "contraste": 15.781
+        },
+        {
+          "palabra": "no",
+          "start": 7.5517000000000065,
+          "frame": 227,
+          "k": 0,
+          "delta_ms": 48.3,
+          "coste": 4.312,
+          "margen": 1.864,
+          "contraste": 18.103
+        },
+        {
+          "palabra": "te",
+          "start": 7.651700000000006,
+          "frame": 230,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 4.266,
+          "margen": 1.87,
+          "contraste": 19.63
+        },
+        {
+          "palabra": "lo",
+          "start": 7.811700000000006,
+          "frame": 235,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 4.858,
+          "margen": 1.796,
+          "contraste": 18.576
+        },
+        {
+          "palabra": "bloqueó,",
+          "start": 7.891700000000006,
+          "frame": 237,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 4.858,
+          "margen": 1.796,
+          "contraste": 18.576
+        },
+        {
+          "palabra": "te",
+          "start": 8.671700000000007,
+          "frame": 261,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 4.1,
+          "margen": 2.695,
+          "contraste": 16.885
+        },
+        {
+          "palabra": "lo",
+          "start": 8.791700000000006,
+          "frame": 264,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 4.228,
+          "margen": 2.696,
+          "contraste": 15.414
+        },
+        {
+          "palabra": "aprobó",
+          "start": 8.911700000000007,
+          "frame": 268,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 4.584,
+          "margen": 1.756,
+          "contraste": 20.298
+        },
+        {
+          "palabra": "a",
+          "start": 9.211700000000006,
+          "frame": 277,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 5.662,
+          "margen": 3.126,
+          "contraste": 20.504
+        },
+        {
+          "palabra": "propósito.",
+          "start": 9.311700000000007,
+          "frame": 280,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 5.943,
+          "margen": 3.12,
+          "contraste": 19.407
+        },
+        {
+          "palabra": "Ese",
+          "start": 10.511700000000006,
+          "frame": 316,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 5.775,
+          "margen": 2.917,
+          "contraste": 17.448
+        },
+        {
+          "palabra": "pequeño",
+          "start": 10.671700000000007,
+          "frame": 321,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 5.992,
+          "margen": 2.897,
+          "contraste": 17.422
+        },
+        {
+          "palabra": "arrastre",
+          "start": 11.031700000000006,
+          "frame": 331,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 7.163,
+          "margen": -0.001,
+          "contraste": 17.391
+        },
+        {
+          "palabra": "te",
+          "start": 11.491700000000007,
+          "frame": 345,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 6.342,
+          "margen": 2.603,
+          "contraste": 20.851
+        },
+        {
+          "palabra": "acaba",
+          "start": 11.631700000000006,
+          "frame": 349,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 5.693,
+          "margen": 2.589,
+          "contraste": 22.792
+        },
+        {
+          "palabra": "de",
+          "start": 11.831700000000007,
+          "frame": 355,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 5.656,
+          "margen": 3.22,
+          "contraste": 21.711
+        },
+        {
+          "palabra": "costar",
+          "start": 12.011700000000006,
+          "frame": 361,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 6.016,
+          "margen": 2.899,
+          "contraste": 21.303
+        },
+        {
+          "palabra": "treinta",
+          "start": 12.311700000000007,
+          "frame": 370,
+          "k": -1,
+          "delta_ms": 55.0,
+          "coste": 5.886,
+          "margen": 0.015,
+          "contraste": 26.275
+        },
+        {
+          "palabra": "y",
+          "start": 12.491700000000007,
+          "frame": 375,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 5.622,
+          "margen": 2.131,
+          "contraste": 26.769
+        },
+        {
+          "palabra": "cinco",
+          "start": 12.671700000000007,
+          "frame": 381,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 5.965,
+          "margen": 3.199,
+          "contraste": 23.93
+        },
+        {
+          "palabra": "dólares",
+          "start": 12.851700000000006,
+          "frame": 386,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 6.677,
+          "margen": 0.004,
+          "contraste": 21.489
+        },
+        {
+          "palabra": "de",
+          "start": 13.291700000000006,
+          "frame": 399,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 5.521,
+          "margen": 3.668,
+          "contraste": 24.921
+        },
+        {
+          "palabra": "sobregiro.",
+          "start": 13.511700000000006,
+          "frame": 406,
+          "k": 1,
+          "delta_ms": 55.0,
+          "coste": 4.956,
+          "margen": 0.023,
+          "contraste": 25.418
+        },
+        {
+          "palabra": "Y",
+          "start": 14.831700000000007,
+          "frame": 445,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 4.305,
+          "margen": 20.73,
+          "contraste": 75.701
+        },
+        {
+          "palabra": "si",
+          "start": 15.051700000000006,
+          "frame": 452,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 3.454,
+          "margen": 10.135,
+          "contraste": 64.139
+        },
+        {
+          "palabra": "ese",
+          "start": 15.171700000000007,
+          "frame": 456,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 3.88,
+          "margen": 0.009,
+          "contraste": 43.666
+        },
+        {
+          "palabra": "día",
+          "start": 15.371700000000006,
+          "frame": 462,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 4.577,
+          "margen": 0.013,
+          "contraste": 19.788
+        },
+        {
+          "palabra": "hiciste",
+          "start": 15.611700000000006,
+          "frame": 469,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 5.613,
+          "margen": 0.014,
+          "contraste": 18.672
+        },
+        {
+          "palabra": "varias",
+          "start": 15.991700000000005,
+          "frame": 480,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 7.376,
+          "margen": 4.05,
+          "contraste": 27.192
+        },
+        {
+          "palabra": "compras",
+          "start": 16.231700000000007,
+          "frame": 487,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 8.748,
+          "margen": 0.474,
+          "contraste": 21.454
+        },
+        {
+          "palabra": "chiquitas,",
+          "start": 16.671700000000005,
+          "frame": 501,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 9.854,
+          "margen": 0.502,
+          "contraste": 18.745
+        },
+        {
+          "palabra": "muchos",
+          "start": 17.771700000000006,
+          "frame": 534,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 7.438,
+          "margen": 5.497,
+          "contraste": 30.099
+        },
+        {
+          "palabra": "bancos",
+          "start": 17.991700000000005,
+          "frame": 540,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 6.145,
+          "margen": 0.707,
+          "contraste": 31.293
+        },
+        {
+          "palabra": "no",
+          "start": 18.511700000000005,
+          "frame": 556,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 6.831,
+          "margen": -0.003,
+          "contraste": 24.73
+        },
+        {
+          "palabra": "las",
+          "start": 18.651700000000005,
+          "frame": 560,
+          "k": 1,
+          "delta_ms": 48.3,
+          "coste": 6.406,
+          "margen": 0.012,
+          "contraste": 21.198
+        },
+        {
+          "palabra": "cobran",
+          "start": 18.811700000000005,
+          "frame": 565,
+          "k": 1,
+          "delta_ms": 88.3,
+          "coste": 5.899,
+          "margen": 0.018,
+          "contraste": 21.975
+        },
+        {
+          "palabra": "en",
+          "start": 19.151700000000005,
+          "frame": 575,
+          "k": 0,
+          "delta_ms": 48.3,
+          "coste": 5.381,
+          "margen": 1.738,
+          "contraste": 21.349
+        },
+        {
+          "palabra": "el",
+          "start": 19.271700000000006,
+          "frame": 579,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 5.854,
+          "margen": 1.734,
+          "contraste": 20.818
+        },
+        {
+          "palabra": "orden",
+          "start": 19.431700000000006,
+          "frame": 583,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 5.914,
+          "margen": 1.731,
+          "contraste": 20.986
+        },
+        {
+          "palabra": "en",
+          "start": 19.631700000000006,
+          "frame": 589,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 5.596,
+          "margen": 2.094,
+          "contraste": 21.064
+        },
+        {
+          "palabra": "que",
+          "start": 19.791700000000006,
+          "frame": 594,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 5.104,
+          "margen": 3.343,
+          "contraste": 20.836
+        },
+        {
+          "palabra": "las",
+          "start": 19.911700000000007,
+          "frame": 598,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 5.173,
+          "margen": 3.698,
+          "contraste": 20.418
+        },
+        {
+          "palabra": "hiciste.",
+          "start": 20.071700000000007,
+          "frame": 603,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 5.781,
+          "margen": 2.458,
+          "contraste": 17.885
+        },
+        {
+          "palabra": "Las",
+          "start": 21.411700000000007,
+          "frame": 643,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 3.325,
+          "margen": -0.002,
+          "contraste": 70.48
+        },
+        {
+          "palabra": "reordenan",
+          "start": 21.591700000000007,
+          "frame": 648,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 2.462,
+          "margen": -0.001,
+          "contraste": 72.635
+        },
+        {
+          "palabra": "de",
+          "start": 22.111700000000006,
+          "frame": 664,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 1.957,
+          "margen": 1.29,
+          "contraste": 9.886
+        },
+        {
+          "palabra": "mayor",
+          "start": 22.251700000000007,
+          "frame": 668,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 1.75,
+          "margen": 1.29,
+          "contraste": 8.835
+        },
+        {
+          "palabra": "a",
+          "start": 22.491700000000005,
+          "frame": 675,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 1.584,
+          "margen": 1.126,
+          "contraste": 8.702
+        },
+        {
+          "palabra": "menor,",
+          "start": 22.591700000000007,
+          "frame": 678,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 1.593,
+          "margen": 1.124,
+          "contraste": 8.659
+        },
+        {
+          "palabra": "para",
+          "start": 23.371700000000004,
+          "frame": 702,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 1.144,
+          "margen": 0.004,
+          "contraste": 5.615
+        },
+        {
+          "palabra": "que",
+          "start": 23.611700000000006,
+          "frame": 709,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 1.362,
+          "margen": 0.842,
+          "contraste": 7.65
+        },
+        {
+          "palabra": "la",
+          "start": 23.731700000000007,
+          "frame": 712,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 1.492,
+          "margen": 0.842,
+          "contraste": 7.755
+        },
+        {
+          "palabra": "cuenta",
+          "start": 23.831700000000005,
+          "frame": 715,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 1.631,
+          "margen": 0.838,
+          "contraste": 8.246
+        },
+        {
+          "palabra": "se",
+          "start": 24.071700000000007,
+          "frame": 723,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 1.628,
+          "margen": -0.002,
+          "contraste": 7.775
+        },
+        {
+          "palabra": "vacíe",
+          "start": 24.271700000000006,
+          "frame": 729,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 1.549,
+          "margen": -0.0,
+          "contraste": 7.421
+        },
+        {
+          "palabra": "más",
+          "start": 24.671700000000005,
+          "frame": 741,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 1.917,
+          "margen": 1.315,
+          "contraste": 8.802
+        },
+        {
+          "palabra": "rápido",
+          "start": 24.811700000000005,
+          "frame": 745,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 2.135,
+          "margen": 1.315,
+          "contraste": 8.534
+        },
+        {
+          "palabra": "y",
+          "start": 25.151700000000005,
+          "frame": 755,
+          "k": 0,
+          "delta_ms": 48.3,
+          "coste": 1.739,
+          "margen": 1.028,
+          "contraste": 6.389
+        },
+        {
+          "palabra": "caigas",
+          "start": 25.391700000000007,
+          "frame": 762,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 1.522,
+          "margen": -0.002,
+          "contraste": 6.649
+        },
+        {
+          "palabra": "en",
+          "start": 25.731700000000007,
+          "frame": 772,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 2.27,
+          "margen": -0.003,
+          "contraste": 9.32
+        },
+        {
+          "palabra": "sobregiro",
+          "start": 25.851700000000008,
+          "frame": 776,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 2.745,
+          "margen": -0.002,
+          "contraste": 8.79
+        },
+        {
+          "palabra": "varias",
+          "start": 26.371700000000008,
+          "frame": 792,
+          "k": 1,
+          "delta_ms": 61.6,
+          "coste": 2.674,
+          "margen": 0.005,
+          "contraste": 12.696
+        },
+        {
+          "palabra": "veces,",
+          "start": 26.651700000000005,
+          "frame": 800,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 1.905,
+          "margen": -0.002,
+          "contraste": 10.678
+        },
+        {
+          "palabra": "no",
+          "start": 27.571700000000007,
+          "frame": 828,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 1.024,
+          "margen": -0.005,
+          "contraste": 5.612
+        },
+        {
+          "palabra": "solo",
+          "start": 27.771700000000006,
+          "frame": 834,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 1.406,
+          "margen": 1.066,
+          "contraste": 6.832
+        },
+        {
+          "palabra": "una.",
+          "start": 27.991700000000005,
+          "frame": 840,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 1.491,
+          "margen": 0.0,
+          "contraste": 6.825
+        },
+        {
+          "palabra": "A",
+          "start": 28.891700000000007,
+          "frame": 867,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 1.905,
+          "margen": 12.061,
+          "contraste": 76.3
+        },
+        {
+          "palabra": "eso",
+          "start": 29.131700000000006,
+          "frame": 874,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 3.194,
+          "margen": 13.177,
+          "contraste": 75.725
+        },
+        {
+          "palabra": "se",
+          "start": 29.331700000000005,
+          "frame": 880,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 3.689,
+          "margen": 1.649,
+          "contraste": 29.412
+        },
+        {
+          "palabra": "le",
+          "start": 29.511700000000005,
+          "frame": 886,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 4.501,
+          "margen": 2.092,
+          "contraste": 23.527
+        },
+        {
+          "palabra": "llama",
+          "start": 29.591700000000007,
+          "frame": 888,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 4.74,
+          "margen": 5.069,
+          "contraste": 26.272
+        },
+        {
+          "palabra": "sobregiro",
+          "start": 29.811700000000005,
+          "frame": 895,
+          "k": -1,
+          "delta_ms": 88.3,
+          "coste": 6.258,
+          "margen": 0.011,
+          "contraste": 21.229
+        },
+        {
+          "palabra": "de",
+          "start": 30.351700000000008,
+          "frame": 911,
+          "k": -1,
+          "delta_ms": 81.6,
+          "coste": 7.23,
+          "margen": 0.019,
+          "contraste": 23.138
+        },
+        {
+          "palabra": "cortesía,",
+          "start": 30.491700000000005,
+          "frame": 915,
+          "k": -1,
+          "delta_ms": 75.0,
+          "coste": 7.517,
+          "margen": 0.015,
+          "contraste": 22.388
+        },
+        {
+          "palabra": "y",
+          "start": 31.071700000000007,
+          "frame": 933,
+          "k": 1,
+          "delta_ms": 95.0,
+          "coste": 5.012,
+          "margen": 0.014,
+          "contraste": 17.093
+        },
+        {
+          "palabra": "por",
+          "start": 31.431700000000006,
+          "frame": 943,
+          "k": -1,
+          "delta_ms": 68.3,
+          "coste": 3.188,
+          "margen": 0.012,
+          "contraste": 17.623
+        },
+        {
+          "palabra": "ley",
+          "start": 31.631700000000006,
+          "frame": 949,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 3.713,
+          "margen": 3.418,
+          "contraste": 17.611
+        },
+        {
+          "palabra": "tienes",
+          "start": 31.791700000000006,
+          "frame": 954,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 4.652,
+          "margen": 3.415,
+          "contraste": 21.785
+        },
+        {
+          "palabra": "que",
+          "start": 32.011700000000005,
+          "frame": 961,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 5.699,
+          "margen": 3.386,
+          "contraste": 21.974
+        },
+        {
+          "palabra": "haber",
+          "start": 32.17170000000001,
+          "frame": 966,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 6.471,
+          "margen": 3.393,
+          "contraste": 27.461
+        },
+        {
+          "palabra": "dicho",
+          "start": 32.31170000000001,
+          "frame": 970,
+          "k": 1,
+          "delta_ms": 55.0,
+          "coste": 6.452,
+          "margen": 0.012,
+          "contraste": 26.125
+        },
+        {
+          "palabra": "que",
+          "start": 32.53170000000001,
+          "frame": 976,
+          "k": 1,
+          "delta_ms": 35.0,
+          "coste": 5.286,
+          "margen": 0.011,
+          "contraste": 27.277
+        },
+        {
+          "palabra": "sí",
+          "start": 32.71170000000001,
+          "frame": 982,
+          "k": 1,
+          "delta_ms": 55.0,
+          "coste": 3.794,
+          "margen": 0.016,
+          "contraste": 22.203
+        },
+        {
+          "palabra": "tú",
+          "start": 32.85170000000001,
+          "frame": 986,
+          "k": 1,
+          "delta_ms": 48.3,
+          "coste": 4.141,
+          "margen": 0.019,
+          "contraste": 17.868
+        },
+        {
+          "palabra": "mismo.",
+          "start": 32.971700000000006,
+          "frame": 990,
+          "k": 1,
+          "delta_ms": 61.6,
+          "coste": 4.5,
+          "margen": 0.022,
+          "contraste": 13.764
+        },
+        {
+          "palabra": "Si",
+          "start": 33.81170000000001,
+          "frame": 1015,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 3.785,
+          "margen": 22.564,
+          "contraste": 80.706
+        },
+        {
+          "palabra": "nunca",
+          "start": 33.99170000000001,
+          "frame": 1020,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 4.149,
+          "margen": 15.973,
+          "contraste": 75.238
+        },
+        {
+          "palabra": "lo",
+          "start": 34.231700000000004,
+          "frame": 1027,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 5.433,
+          "margen": 0.014,
+          "contraste": 28.244
+        },
+        {
+          "palabra": "aceptaste,",
+          "start": 34.371700000000004,
+          "frame": 1032,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 5.821,
+          "margen": 0.013,
+          "contraste": 19.637
+        },
+        {
+          "palabra": "no",
+          "start": 35.191700000000004,
+          "frame": 1056,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 4.693,
+          "margen": 3.162,
+          "contraste": 19.842
+        },
+        {
+          "palabra": "deberían",
+          "start": 35.4117,
+          "frame": 1063,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 5.03,
+          "margen": 0.012,
+          "contraste": 17.743
+        },
+        {
+          "palabra": "cobrártelo.",
+          "start": 35.831700000000005,
+          "frame": 1075,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 6.455,
+          "margen": 0.016,
+          "contraste": 20.56
+        },
+        {
+          "palabra": "La",
+          "start": 36.89170000000001,
+          "frame": 1107,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 4.267,
+          "margen": 22.857,
+          "contraste": 76.441
+        },
+        {
+          "palabra": "mayoría",
+          "start": 37.111700000000006,
+          "frame": 1114,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 4.312,
+          "margen": 10.106,
+          "contraste": 66.976
+        },
+        {
+          "palabra": "de",
+          "start": 37.371700000000004,
+          "frame": 1122,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 4.963,
+          "margen": -0.002,
+          "contraste": 23.521
+        },
+        {
+          "palabra": "los",
+          "start": 37.57170000000001,
+          "frame": 1128,
+          "k": 1,
+          "delta_ms": 61.6,
+          "coste": 5.282,
+          "margen": 0.004,
+          "contraste": 23.391
+        },
+        {
+          "palabra": "bancos",
+          "start": 37.731700000000004,
+          "frame": 1132,
+          "k": 1,
+          "delta_ms": 35.0,
+          "coste": 5.594,
+          "margen": 0.003,
+          "contraste": 22.966
+        },
+        {
+          "palabra": "grandes",
+          "start": 38.051700000000004,
+          "frame": 1142,
+          "k": 1,
+          "delta_ms": 48.3,
+          "coste": 6.579,
+          "margen": 0.013,
+          "contraste": 22.918
+        },
+        {
+          "palabra": "ya",
+          "start": 38.35170000000001,
+          "frame": 1151,
+          "k": 0,
+          "delta_ms": 48.3,
+          "coste": 7.601,
+          "margen": 2.779,
+          "contraste": 22.756
+        },
+        {
+          "palabra": "tienen",
+          "start": 38.53170000000001,
+          "frame": 1156,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 7.971,
+          "margen": 2.785,
+          "contraste": 23.553
+        },
+        {
+          "palabra": "la",
+          "start": 38.77170000000001,
+          "frame": 1164,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 6.387,
+          "margen": 2.819,
+          "contraste": 24.907
+        },
+        {
+          "palabra": "opción",
+          "start": 38.9117,
+          "frame": 1168,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 5.597,
+          "margen": 3.836,
+          "contraste": 24.609
+        },
+        {
+          "palabra": "de",
+          "start": 39.13170000000001,
+          "frame": 1174,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 5.814,
+          "margen": 4.129,
+          "contraste": 24.316
+        },
+        {
+          "palabra": "apagarlo:",
+          "start": 39.291700000000006,
+          "frame": 1179,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 6.294,
+          "margen": 3.189,
+          "contraste": 21.251
+        },
+        {
+          "palabra": "se",
+          "start": 40.151700000000005,
+          "frame": 1205,
+          "k": 0,
+          "delta_ms": 48.3,
+          "coste": 6.214,
+          "margen": 2.485,
+          "contraste": 21.357
+        },
+        {
+          "palabra": "llama",
+          "start": 40.25170000000001,
+          "frame": 1208,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 6.286,
+          "margen": 2.478,
+          "contraste": 26.806
+        },
+        {
+          "palabra": "declinar",
+          "start": 40.49170000000001,
+          "frame": 1215,
+          "k": 1,
+          "delta_ms": 75.0,
+          "coste": 7.202,
+          "margen": 0.011,
+          "contraste": 20.491
+        },
+        {
+          "palabra": "automáticamente.",
+          "start": 41.011700000000005,
+          "frame": 1231,
+          "k": 0,
+          "delta_ms": 55.0,
+          "coste": 9.14,
+          "margen": 0.005,
+          "contraste": 25.24
+        },
+        {
+          "palabra": "Con",
+          "start": 42.871700000000004,
+          "frame": 1287,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 4.562,
+          "margen": 19.09,
+          "contraste": 80.095
+        },
+        {
+          "palabra": "eso",
+          "start": 43.111700000000006,
+          "frame": 1294,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 4.284,
+          "margen": 10.345,
+          "contraste": 63.247
+        },
+        {
+          "palabra": "activado,",
+          "start": 43.291700000000006,
+          "frame": 1299,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 5.092,
+          "margen": 2.527,
+          "contraste": 26.958
+        },
+        {
+          "palabra": "la",
+          "start": 43.871700000000004,
+          "frame": 1317,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 5.018,
+          "margen": 0.02,
+          "contraste": 20.181
+        },
+        {
+          "palabra": "tarjeta",
+          "start": 43.931700000000006,
+          "frame": 1318,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 4.922,
+          "margen": 0.017,
+          "contraste": 20.182
+        },
+        {
+          "palabra": "simplemente",
+          "start": 44.371700000000004,
+          "frame": 1332,
+          "k": 0,
+          "delta_ms": 28.3,
+          "coste": 5.788,
+          "margen": 0.018,
+          "contraste": 19.379
+        },
+        {
+          "palabra": "se",
+          "start": 44.831700000000005,
+          "frame": 1345,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 5.161,
+          "margen": 0.013,
+          "contraste": 20.054
+        },
+        {
+          "palabra": "rechaza",
+          "start": 45.13170000000001,
+          "frame": 1354,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 4.374,
+          "margen": 0.021,
+          "contraste": 19.227
+        },
+        {
+          "palabra": "si",
+          "start": 45.53170000000001,
+          "frame": 1366,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 4.664,
+          "margen": 0.022,
+          "contraste": 17.207
+        },
+        {
+          "palabra": "no",
+          "start": 45.791700000000006,
+          "frame": 1374,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 3.927,
+          "margen": 2.277,
+          "contraste": 20.37
+        },
+        {
+          "palabra": "hay",
+          "start": 45.931700000000006,
+          "frame": 1378,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 4.109,
+          "margen": 2.277,
+          "contraste": 16.339
+        },
+        {
+          "palabra": "fondos.",
+          "start": 46.03170000000001,
+          "frame": 1381,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 4.2,
+          "margen": 2.28,
+          "contraste": 19.838
+        },
+        {
+          "palabra": "Eso",
+          "start": 47.03170000000001,
+          "frame": 1411,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 3.286,
+          "margen": 22.314,
+          "contraste": 77.182
+        },
+        {
+          "palabra": "sí,",
+          "start": 47.25170000000001,
+          "frame": 1418,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 3.305,
+          "margen": 9.735,
+          "contraste": 64.284
+        },
+        {
+          "palabra": "revisa",
+          "start": 47.9117,
+          "frame": 1438,
+          "k": -1,
+          "delta_ms": 55.0,
+          "coste": 4.231,
+          "margen": 0.01,
+          "contraste": 23.148
+        },
+        {
+          "palabra": "primero",
+          "start": 48.21170000000001,
+          "frame": 1447,
+          "k": 1,
+          "delta_ms": 88.3,
+          "coste": 6.045,
+          "margen": 0.017,
+          "contraste": 21.209
+        },
+        {
+          "palabra": "qué",
+          "start": 48.53170000000001,
+          "frame": 1456,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 6.618,
+          "margen": 3.332,
+          "contraste": 22.053
+        },
+        {
+          "palabra": "pagos",
+          "start": 48.75170000000001,
+          "frame": 1463,
+          "k": -1,
+          "delta_ms": 81.6,
+          "coste": 6.962,
+          "margen": 0.016,
+          "contraste": 21.339
+        },
+        {
+          "palabra": "automáticos",
+          "start": 49.13170000000001,
+          "frame": 1474,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 6.593,
+          "margen": -0.007,
+          "contraste": 20.72
+        },
+        {
+          "palabra": "tienes",
+          "start": 49.731700000000004,
+          "frame": 1492,
+          "k": 1,
+          "delta_ms": 35.0,
+          "coste": 6.268,
+          "margen": 0.02,
+          "contraste": 28.771
+        },
+        {
+          "palabra": "activos,",
+          "start": 50.011700000000005,
+          "frame": 1501,
+          "k": -1,
+          "delta_ms": 88.3,
+          "coste": 6.638,
+          "margen": 0.012,
+          "contraste": 26.715
+        },
+        {
+          "palabra": "porque",
+          "start": 50.89170000000001,
+          "frame": 1527,
+          "k": -1,
+          "delta_ms": 75.0,
+          "coste": 5.831,
+          "margen": 0.016,
+          "contraste": 19.935
+        },
+        {
+          "palabra": "esos",
+          "start": 51.25170000000001,
+          "frame": 1538,
+          "k": 1,
+          "delta_ms": 48.3,
+          "coste": 5.803,
+          "margen": 0.018,
+          "contraste": 23.729
+        },
+        {
+          "palabra": "pueden",
+          "start": 51.511700000000005,
+          "frame": 1546,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 6.72,
+          "margen": -0.004,
+          "contraste": 18.604
+        },
+        {
+          "palabra": "rebotar.",
+          "start": 51.871700000000004,
+          "frame": 1557,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 7.315,
+          "margen": -0.007,
+          "contraste": 19.228
+        },
+        {
+          "palabra": "La",
+          "start": 52.931700000000006,
+          "frame": 1588,
+          "k": 0,
+          "delta_ms": 1.6,
+          "coste": 4.344,
+          "margen": 21.963,
+          "contraste": 79.949
+        },
+        {
+          "palabra": "próxima",
+          "start": 53.151700000000005,
+          "frame": 1595,
+          "k": 0,
+          "delta_ms": 48.3,
+          "coste": 4.59,
+          "margen": 9.512,
+          "contraste": 59.168
+        },
+        {
+          "palabra": "vez",
+          "start": 53.45170000000001,
+          "frame": 1604,
+          "k": 0,
+          "delta_ms": 15.0,
+          "coste": 5.518,
+          "margen": 2.585,
+          "contraste": 19.707
+        },
+        {
+          "palabra": "que",
+          "start": 53.691700000000004,
+          "frame": 1611,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 5.544,
+          "margen": 2.585,
+          "contraste": 19.385
+        },
+        {
+          "palabra": "veas",
+          "start": 53.871700000000004,
+          "frame": 1617,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 5.285,
+          "margen": 2.584,
+          "contraste": 15.174
+        },
+        {
+          "palabra": "sobregiro",
+          "start": 54.231700000000004,
+          "frame": 1627,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 5.845,
+          "margen": 0.021,
+          "contraste": 22.588
+        },
+        {
+          "palabra": "en",
+          "start": 54.5917,
+          "frame": 1638,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 6.165,
+          "margen": 2.875,
+          "contraste": 22.028
+        },
+        {
+          "palabra": "tu",
+          "start": 54.71170000000001,
+          "frame": 1642,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 5.787,
+          "margen": 2.868,
+          "contraste": 22.711
+        },
+        {
+          "palabra": "estado",
+          "start": 54.791700000000006,
+          "frame": 1644,
+          "k": 0,
+          "delta_ms": 8.3,
+          "coste": 5.599,
+          "margen": 6.079,
+          "contraste": 22.709
+        },
+        {
+          "palabra": "de",
+          "start": 55.03170000000001,
+          "frame": 1651,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 5.612,
+          "margen": 0.006,
+          "contraste": 19.933
+        },
+        {
+          "palabra": "cuenta,",
+          "start": 55.231700000000004,
+          "frame": 1657,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 5.922,
+          "margen": 0.008,
+          "contraste": 19.173
+        },
+        {
+          "palabra": "no",
+          "start": 56.03170000000001,
+          "frame": 1681,
+          "k": 0,
+          "delta_ms": 35.0,
+          "coste": 4.953,
+          "margen": 0.012,
+          "contraste": 14.311
+        },
+        {
+          "palabra": "es",
+          "start": 56.151700000000005,
+          "frame": 1685,
+          "k": 0,
+          "delta_ms": 48.3,
+          "coste": 4.675,
+          "margen": 0.009,
+          "contraste": 18.621
+        },
+        {
+          "palabra": "mala",
+          "start": 56.291700000000006,
+          "frame": 1689,
+          "k": 0,
+          "delta_ms": 41.6,
+          "coste": 4.514,
+          "margen": 0.009,
+          "contraste": 22.246
+        },
+        {
+          "palabra": "suerte.",
+          "start": 56.471700000000006,
+          "frame": 1695,
+          "k": 0,
+          "delta_ms": 61.6,
+          "coste": 5.543,
+          "margen": 0.022,
+          "contraste": 40.67
+        },
+        {
+          "palabra": "Es",
+          "start": 56.9117,
+          "frame": 1708,
+          "k": 0,
+          "delta_ms": 21.6,
+          "coste": 3.98,
+          "margen": 20.655,
+          "contraste": 72.432
+        },
+        {
+          "palabra": "un",
+          "start": 57.63170000000001,
+          "frame": 1729,
+          "k": -1,
+          "delta_ms": 68.3,
+          "coste": 3.829,
+          "margen": 0.026,
+          "contraste": 13.417
+        },
+        {
+          "palabra": "botón",
+          "start": 57.75170000000001,
+          "frame": 1733,
+          "k": -1,
+          "delta_ms": 81.6,
+          "coste": 4.355,
+          "margen": 0.019,
+          "contraste": 18.276
+        },
+        {
+          "palabra": "que",
+          "start": 58.051700000000004,
+          "frame": 1742,
+          "k": 1,
+          "delta_ms": 48.3,
+          "coste": 5.694,
+          "margen": 0.011,
+          "contraste": 20.05
+        },
+        {
+          "palabra": "nunca",
+          "start": 58.25170000000001,
+          "frame": 1748,
+          "k": 1,
+          "delta_ms": 48.3,
+          "coste": 6.301,
+          "margen": 0.012,
+          "contraste": 19.148
+        },
+        {
+          "palabra": "apagaste.",
+          "start": 58.53170000000001,
+          "frame": 1756,
+          "k": -1,
+          "delta_ms": 35.0,
+          "coste": 6.663,
+          "margen": 0.005,
+          "contraste": 10.925
+        }
+      ]
+    },
+    "cortes": {
+      "n": 12,
+      "mediana_ms": 33.3,
+      "p90_ms": 33.3,
+      "max_ms": 33.3,
+      "umbral_ms": 120.0,
+      "fuera": 0,
+      "ok": true,
+      "escenas": [
+        {
+          "escena": 1,
+          "kind": "tadeo",
+          "frame": 121,
+          "k": 0,
+          "delta_ms": 33.3,
+          "margen": 11.385,
+          "contraste": 36.707
+        },
+        {
+          "escena": 2,
+          "kind": "pizarra",
+          "frame": 159,
+          "k": 0,
+          "delta_ms": 33.3,
+          "margen": 11.176,
+          "contraste": 37.303
+        },
+        {
+          "escena": 3,
+          "kind": "heroe",
+          "frame": 315,
+          "k": 0,
+          "delta_ms": 33.3,
+          "margen": 1.336,
+          "contraste": 7.064
+        },
+        {
+          "escena": 4,
+          "kind": "pizarra",
+          "frame": 445,
+          "k": 0,
+          "delta_ms": 33.3,
+          "margen": 11.008,
+          "contraste": 36.615
+        },
+        {
+          "escena": 5,
+          "kind": "giro",
+          "frame": 642,
+          "k": 0,
+          "delta_ms": 0.0,
+          "margen": 1.835,
+          "contraste": 35.009
+        },
+        {
+          "escena": 6,
+          "kind": "tadeo",
+          "frame": 867,
+          "k": 0,
+          "delta_ms": 33.3,
+          "margen": 5.169,
+          "contraste": 34.324
+        },
+        {
+          "escena": 7,
+          "kind": "tadeo",
+          "frame": 1014,
+          "k": 0,
+          "delta_ms": 0.0,
+          "margen": 11.414,
+          "contraste": 39.061
+        },
+        {
+          "escena": 8,
+          "kind": "pizarra",
+          "frame": 1107,
+          "k": 0,
+          "delta_ms": 33.3,
+          "margen": 11.359,
+          "contraste": 37.535
+        },
+        {
+          "escena": 9,
+          "kind": "tadeo",
+          "frame": 1286,
+          "k": 0,
+          "delta_ms": 0.0,
+          "margen": 10.59,
+          "contraste": 37.878
+        },
+        {
+          "escena": 10,
+          "kind": "tadeo",
+          "frame": 1411,
+          "k": 0,
+          "delta_ms": 33.3,
+          "margen": 10.381,
+          "contraste": 34.115
+        },
+        {
+          "escena": 11,
+          "kind": "tadeo",
+          "frame": 1588,
+          "k": 0,
+          "delta_ms": 0.0,
+          "margen": 10.932,
+          "contraste": 38.172
+        },
+        {
+          "escena": 12,
+          "kind": "cierre",
+          "frame": 1707,
+          "k": 0,
+          "delta_ms": 33.3,
+          "margen": 10.934,
+          "contraste": 36.272
+        }
+      ]
+    }
+  },
+  "control_negativo": {
+    "inyectado": {
+      "audio_ms": 200,
+      "imagen_frames_30fps": 4
+    },
+    "audio": {
+      "mediana_ms": 200.0,
+      "max_ms": 200.0,
+      "fuera": 176,
+      "ok": false
+    },
+    "karaoke": {
+      "mediana_ms": 161.6,
+      "max_ms": 221.6,
+      "fuera": 173,
+      "ok": false
+    },
+    "cortes": {
+      "max_ms": 166.7,
+      "fuera": 12,
+      "ok": false
+    },
+    "detecta": true
+  },
+  "whisper": {
+    "modelo": "faster-whisper small",
+    "cobertura": 0.9773,
+    "n": 172,
+    "mediana_ms": 68.3,
+    "p90_ms": 108.3,
+    "max_ms": 208.3,
+    "umbral_ms": 120.0,
+    "fuera": 9,
+    "decide": false
+  },
+  "fails": []
+}

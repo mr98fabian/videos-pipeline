@@ -878,6 +878,26 @@ vs. "es un problema real y persistente", no para confirmar el video largo.
 - **Hipótesis:** un Tadeo idéntico entre escenas, con parpadeo y cara viva, se lee como personaje de serie y no como recortes de IA distintos; se mide con «Regular viewers» de los Shorts KOREX siguientes.
 - **Ajuste (27 nov, mismo día):** franja del cuello de `orgulloso` arreglada. Su cara es más larga que la del rig y el corte dejaba una banda de su mandíbula en el cuerpo. Ahora la cabeza se corta en la barbilla propia de la lámina y la del rig baja hasta apoyarse en ella (0,08 A en `orgulloso`, ≤ 0,02 A en las otras cuatro del rig), y el relleno del cuello continúa el tono del cuerpo. Medido: mismo gris encima y debajo del corte.
 
+## 2026-11-29 — KoreX, Misión 0001 Fase 4: las 6 plantillas del sistema y el marcador de la pizarra
+- **Investigación/origen:** biblia de la misión 0001 (6 plantillas + 2 transiciones oficiales; se descarta el blueprint, el whip y el parallax del prototipo) y hallazgo #2 de la crítica de la Fase 3 (no se veía la mano).
+- **Cambio:** `motion_graphics/src/kx/plantillas/` (hook, tadeo, pizarra, héroe, giro, cierre-bucle + CTA visual) y `KxVideo.jsx`, montados por `kx_montaje.py`. Transiciones: barrido de tinta y flash-cut de papel (el iris de BRANDING §6 queda fuera: C4). `layout.js` fija dónde va Tadeo y dónde puede haber rojo. En `trazo.mjs`, el sprite del rotulador y `liftMs` 45 → 80 ms sin escalar (con continuación sin levantar entre trazos unidos).
+- **Dónde:** composición de prueba `KxVideo` sobre el sobregiro y la pizarra de la Fase 3 (su evidencia se regeneró). La producción (`pipeline.py --voice qw_korex`) sigue en `KorexMotion` (LEGACY) hasta la Fase 5; ningún vídeo subido cambia.
+- **Medido:** ver `misiones/0001-fase4-plantillas.md` (gate, bucle, rebote).
+- **Hipótesis:** un solo lenguaje (papel, tinta, rojo solo en la cifra) con cortes duros lee como marca propia; el prototipo leía a plantilla genérica de explainer.
+
+## 2026-11-29 — KoreX, Misión 0001 Fase 5: cadena de voz, ducking y máster −14 LUFS
+- **Investigación/origen:** STYLE §8 y SOUND_DESIGN_RETENCION (ducking atk 50 / rel 300 ms, máster −14 LUFS / −1,0 dBTP en dos pasadas, SFX 0,1–0,3 s antes del momento clave). La ruta nueva (`KxVideo`) llevaba solo la voz; la mezcla completa vivía en la LEGACY.
+- **Cambio:** `kx_sonido.py` — voz `qw_korex` + música a 0,06 (pista normalizada a −14 LUFS) con `sidechaincompress` + bus de SFX duckeado + `loudnorm` en dos pasadas; los SFX suenan SOLO en los beats del guion (`*` de `character_terms` y el aterrizaje de la cifra del héroe), riser que termina 0,15 s antes, sin whoosh en cada corte. `kx_montaje.py` renderiza mudo y sustituye la pista; `--tramo A B`.
+- **Dónde:** ruta nueva `kx_montaje.py` → `KxVideo` (composición de prueba sobre el sobregiro). `pipeline.py --voice qw_korex` sigue en `korex_motion.py` (la ruta nueva aún solo monta el sobregiro): ningún vídeo subido cambia.
+- **Medido:** tramo 6–18 s del piloto, sobre el MP4: −14,4 LUFS, −1,1 dBTP, ducking de la música 10,2 dB, Whisper 97,1 % (34/35 palabras), SFX ≤ −8,6 dB bajo la voz. Detalle en `misiones/0001-fase5-sonido.md`.
+- **Hipótesis:** puntuar solo los beats (en vez de un whoosh por corte) hace que el giro y la cifra se noten; el −14 LUFS evita que YouTube baje o suba el vídeo y deja la voz comparable entre Shorts.
+
+## 2026-11-29 — KoreX, Misión 0001 Fase 6: modo animatic
+- **Investigación/origen:** plan de la misión 0001 (Fase 6, «modo animatic a baja resolución con la voz final»). Hace falta revisar ritmo y sincronía del montaje sin pagar el render de ~2 min cada vez.
+- **Cambio:** `kx_montaje.py --animatic` + `kx_animatic.py`: el mismo manifest y la misma `KxVideo` a 270×480, 1 de cada 2 frames (15 fps), sin grano, con la voz sola; mide la sincronía por palabra (correlación cruzada del audio + alineación de frames contra el final) con control negativo.
+- **Dónde:** herramienta de previsualización de la ruta nueva; no cambia el render final ni ningún vídeo publicado (`KxVideo` solo gana la prop `animatic`, que por defecto es `false`).
+- **Medido:** piloto completo en 11,6 s contra 129,7 s del final (×11,2); audio Δ 0 ms en 176 palabras; karaoke Δ máx 95 ms; cortes Δ máx 33 ms; el desfase inyectado (200 ms / 4 frames) falla. Whisper no sirve de criterio: da hasta 208 ms sobre el mismo audio. Detalle en `misiones/0001-fase6-animatic.md`.
+- **Hipótesis:** con un animatic de 12 s, los pendientes de Fabian (transiciones, largo, velocidad de la mano) se deciden mirando el vídeo entero y no frames sueltos.
 ## 2026-11-29 — El iris sale de la ruta legacy KorexVideo.jsx (decisión C4)
 - **Investigación/origen:** decisión C4 de Fabian (transiciones oficiales = barrido de tinta + flash-cut). La PR #23 la marcó resuelta diciendo que no había código que quitar; la auditoría mostró que el iris seguía en `KorexVideo.jsx` y se renderizaba cada 3.er corte.
 - **Cambio:** `motion_graphics/src/korex/KorexVideo.jsx`: fuera `"iris"` de `KX_TRANSITIONS`, su máscara SVG y su whoosh. El ciclo (`i % KX_TRANSITIONS.length`) pasa de 3 a 2 variantes. Comentarios de `korex_engine.py` alineados.
