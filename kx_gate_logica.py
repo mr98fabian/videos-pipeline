@@ -177,7 +177,7 @@ def check_sonido(tiene_audio: bool, dur_audio: float | None, dur_video: float, l
 # --- 7. Contraste del karaoke (corrección C2 de la auditoría del 29 nov) -------------------
 # Un cuadro con karaoke se lee si se ve TODA su página, no «algo»: en el Giro (karaoke INK
 # sobre tarjeta INK) la palabra activa seguía viéndose dentro de su chip y el resto no.
-# Un píxel de la franja (y 1008-1248) es «texto» si se aparta ≥ CONTRASTE_DELTA (0-255) del
+# Un píxel de la franja (y 1240-1480) es «texto» si se aparta ≥ CONTRASTE_DELTA (0-255) del
 # tono de fondo de su entorno (PAPER o INK según la media de una ventana de
 # 2·CONTRASTE_RADIO+1 px): INK sobre PAPER se aparta 223, una palabra pendiente (opacidad
 # 0,32) ~71, INK sobre INK 0. Se compara con lo que ocupa la página: sus letras × PX_LETRA.

@@ -40,7 +40,7 @@ AUDIO_SR = 16000
 AUDIO_BUSQUEDA_S = 0.25  # ± desfase buscado por palabra
 IMG_VENTANA = 4  # ± frames alrededor de la entrada de cada palabra
 IMG_K = 6  # desplazamientos probados: k ∈ [−6, 6]
-CAPTION_BAND = (1008, 1248)  # y en 1080×1920 (kx_montaje.CAPTION_BAND)
+CAPTION_BAND = (1240, 1480)  # y en 1080×1920 (kx_montaje.CAPTION_BAND)
 
 
 # ---------- piezas puras (sin numpy: las prueba la CI) ----------

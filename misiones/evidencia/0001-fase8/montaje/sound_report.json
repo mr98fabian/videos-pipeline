@@ -4,7 +4,7 @@
     59.5
   ],
   "duracion_s": 59.5,
-  "musica": "Barroom Ballet.mp3",
+  "musica": null,
   "cadena": {
     "musica_vol": 0.06,
     "musica_base": "pista normalizada a -14 LUFS antes de aplicar musica_vol (así 0,06 no depende de lo fuerte que venga el mp3)",
@@ -19,36 +19,22 @@
     "objetivo_tp_dbtp": -1.0,
     "tolerancia_lufs": 1.0,
     "pasada1": {
-      "input_i": "-20.93",
+      "input_i": "-20.94",
       "input_tp": "-4.84",
       "input_lra": "3.40",
-      "input_thresh": "-31.63",
-      "target_offset": "0.71"
+      "input_thresh": "-31.49",
+      "target_offset": "0.68"
     },
     "techo_aplicado_dbtp": -1.4,
     "intentos": 2,
     "medido_en": "video.mp4 (ebur128)",
     "lufs_integrado": -14.5,
-    "true_peak_dbtp": -1.1,
-    "lra": 3.3,
+    "true_peak_dbtp": -1.2,
+    "lra": 3.4,
     "ok_lufs": true,
     "ok_true_peak": true
   },
-  "ducking": {
-    "musica_cruda_rms_db": -43.1,
-    "ventanas_con_voz": 386,
-    "ventanas_sin_voz": 119,
-    "atenuacion_db_mediana": 10.0,
-    "musica_con_voz_db": -54.1,
-    "musica_sin_voz_db": -43.4,
-    "musica_sin_menos_con_db": 10.7,
-    "params": {
-      "threshold": 0.03,
-      "ratio": 8,
-      "attack_ms": 50,
-      "release_ms": 300
-    }
-  },
+  "ducking": null,
   "beats": [
     {
       "beat": "heroe",

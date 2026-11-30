@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 import kx_montaje as km  # noqa: E402
 
 EVID = ROOT / "misiones" / "evidencia" / "0001-fase4"
-SAFE = (48, 288, 888, 1248)
+SAFE = (48, 216, 936, 1480)
 PLANT = ROOT / "motion_graphics" / "src" / "kx" / "plantillas"
 needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="sin node")
 

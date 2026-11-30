@@ -72,7 +72,7 @@ const Page = ({ page, darkMs, plateMs }) => {
 };
 
 // `bandTop`/`bandHeight` ubican la franja dentro de la zona segura; por
-// defecto, el tercio inferior de la caja (y 1008-1248).
+// defecto, el tercio inferior de la caja (y 1240-1480).
 export const KxCaptions = ({ captions, darkMs = [], plateMs = [], bandTop = SAFE.bottom - 240, bandHeight = 240 }) => {
   const { fps } = useVideoConfig();
   const pages = useMemo(() => paginate(captions), [captions]);

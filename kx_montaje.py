@@ -43,7 +43,7 @@ FPS = 30
 SEED = 20261129
 PLANTILLAS = ("hook", "tadeo", "pizarra", "heroe", "giro", "cierre")
 LOOP_MAX_DIFF = 2.0  # media de |Δ| (0-255) entre frame 0 y el último, fuera del karaoke: solo el grano
-CAPTION_BAND = (1008, 1248)
+CAPTION_BAND = (1240, 1480)
 
 # Plan de escenas del sobregiro (una por oración). La regla general está en
 # plan_auto(); este plan la fija para el piloto porque el guion actual se
@@ -331,7 +331,7 @@ def main() -> int:
         # el tramo no contiene las 6 plantillas ni el bucle: solo lo que se puede medir en él
         report["tramo"] = list(tramo)
         for name, fn in (("palette", lambda: check_palette_escenas(video, m, lay, t_off=tramo[0])),
-                         ("safe_zone", lambda: kx_gate.check_safe_zone(video))):
+                         ("safe_zone", lambda: kx_gate.check_safe_zone(video, manifest=m))):
             f, info = fn()
             fails += f
             report[name] = info
@@ -367,7 +367,7 @@ def main() -> int:
     sheet.append(still(props, cs, out / "plantilla_cta.png"))
     for name, fn in (("palette_still", lambda: kx_gate.check_palette_image(sheet[3], [])),
                      ("palette", lambda: check_palette_escenas(video, m, lay)),
-                     ("safe_zone", lambda: kx_gate.check_safe_zone(video))):
+                     ("safe_zone", lambda: kx_gate.check_safe_zone(video, manifest=m))):
         f, info = fn()
         fails += f
         report[name] = info
