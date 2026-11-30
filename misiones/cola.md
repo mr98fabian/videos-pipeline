@@ -16,3 +16,4 @@
 | 1·F6 | Misión 1, Fase 6: modo animatic (`0001-fase6-animatic.md`) | en-auditoria | `feat/sistema-videos-korex-fase6` |
 | 9 | C4: dos transiciones oficiales (decisión Fabian 29 nov) | en-auditoria | `docs/c4-dos-transiciones` |
 | 10 | Guion piloto 58 s + pizarra corta (decisiones C5 y mano) | en-auditoria | `docs/guion-piloto-58s` |
+| 11 | Re-medición del tono del trazador (decisión ≈0,70) | en-auditoria | `fix/tono-oscuro-trazador` |
