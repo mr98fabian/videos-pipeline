@@ -56,6 +56,7 @@ def _words_del_manifest() -> list[list]:
 
 
 def test_la_cuenta_corre_antes_de_renderizar_en_el_montaje(monkeypatch):
+    pytest.importorskip("numpy")  # kx_montaje → korex_motion; la CI solo instala pytest
     import kx_montaje
     words = _words_del_manifest()
     kx_montaje.build_manifest(GUION, words, "v.wav", kx_montaje.PLAN_SOBREGIRO)  # la buena pasa
@@ -106,6 +107,7 @@ def test_marcador_que_entra_fundido_pasa():
 @needs_node
 def test_el_motor_nunca_teletransporta_el_marcador():
     """markerAt real, cuadro a cuadro, sobre los tableros del piloto re-renderizado."""
+    pytest.importorskip("numpy")  # kx_gate mide vídeo con numpy; la CI solo instala pytest
     import kx_gate
     if not (ROOT / "motion_graphics" / "src" / "kx" / "pizarra" / "trazo.mjs").exists():
         pytest.skip("sin el motor")
