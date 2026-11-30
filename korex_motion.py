@@ -1,4 +1,11 @@
-"""KOREX motion: camino unico de produccion de KOREX desde nov 2026.
+"""KOREX motion (LEGACY desde la Fase 4 de la Misión 0001, 29 nov 2026).
+
+La ruta nueva es `kx_montaje.py` → `KxVideo` (6 plantillas del sistema KoreX).
+Este puente y `KorexMotion.jsx` se quedan como referencia y siguen siendo lo que
+llama `pipeline.py --voice qw_korex` hasta que la Fase 5 lleve el sonido (voz,
+ducking, SFX, máster) a la ruta nueva; su síntesis de SFX (`sfx()`) se reutiliza allí.
+
+Historia: camino unico de produccion de KOREX desde nov 2026.
 
 Guion JSON + voz qw_korex (con marcas por palabra) -> manifest -> composicion
 Remotion `KorexMotion` (motion_graphics/src/korex/KorexMotion.jsx) -> mezcla

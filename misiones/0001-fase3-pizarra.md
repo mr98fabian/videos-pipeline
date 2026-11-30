@@ -125,3 +125,8 @@ Según el crítico, con el 1 y el 2 resueltos el trazo pasa a leerse como mano. 
 3 a 6 solo quitan el aire de fuente.
 
 **Rama / PR:** `feat/sistema-videos-korex-fase3` → PR contra `master`, en-auditoria, sin fusionar.
+
+> **Nota de la Fase 4 (29 nov 2026):** la evidencia de esta fase se regeneró con el
+> sprite del marcador y `liftMs` 80 ms sin escalar. Hash nuevo `c527298d…82669a`
+> (antes `1fb5c81f…f069805e`): cambia el horario de los trazos internos, no la
+> geometría ni la sincronía (9/9 a ≤ 21 ms). Detalle en `0001-fase4-plantillas.md`.

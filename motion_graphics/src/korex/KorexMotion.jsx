@@ -1,3 +1,8 @@
+// LEGACY (Misión 0001, Fase 4, 29 nov 2026): prototipo del 21 nov. Se conserva
+// como REFERENCIA, no se borra: hoy `pipeline.py --voice qw_korex` → korex_motion.py
+// todavía lo usa y es la única ruta con música + SFX hasta la Fase 5. Su lenguaje
+// (blueprint, whip, parallax de doodles, grises) está descartado por la biblia.
+// La ruta nueva es kx_montaje.py → kx/KxVideo.jsx (6 plantillas en kx/plantillas/).
 import React from "react";
 import {
   AbsoluteFill,

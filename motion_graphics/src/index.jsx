@@ -14,6 +14,7 @@ import { KorexVideo } from "./korex/KorexVideo";
 import { KorexMotion } from "./korex/KorexMotion";
 import { KxNucleo } from "./kx/KxNucleo";
 import { KxPizarraPrueba } from "./kx/KxPizarra";
+import { KxVideo } from "./kx/KxVideo";
 import { KxTadeo, KxTadeoHoja, KxTadeoLaminaMolde, KxTadeoMolde } from "./kx/KxTadeo";
 
 const WIDTH = 1080;
@@ -128,6 +129,18 @@ const RemotionRoot = () => {
         height={HEIGHT}
         defaultProps={{ voice: null, pose: "", captions: [], heroMs: 0, charBox: { x: 48, y: 400, w: 420, h: 560 }, durationInFrames: FPS * 15 }}
         calculateMetadata={({ props }) => ({ durationInFrames: props.durationInFrames || FPS * 15 })}
+      />
+      {/* KxVideo (Fase 4): el montaje del sistema KoreX con las 6 plantillas.
+          Reemplaza a KorexMotion (LEGACY, queda como referencia). */}
+      <Composition
+        id="KxVideo"
+        component={KxVideo}
+        durationInFrames={FPS * 60}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{ manifest: { fps: FPS, durationInFrames: FPS * 60, scenes: [], boards: [], captions: [], hook: { text: "", pose: "confundido" } } }}
+        calculateMetadata={({ props }) => ({ durationInFrames: props.manifest?.durationInFrames || FPS * 60 })}
       />
       <Composition
         id="KxPizarra"

@@ -120,7 +120,7 @@ misiones/0001-sistema-videos-korex.md (Fase 1)
 - **Cortes duros, nunca fundidos lentos**, cada transición con su propio golpe de
   foley (un solo sonido repetido se lee como tic). Máximo 1-2 silencios dramáticos
   totales por Short, justo antes del giro. — fuente: BRANDING_KOREX.md §6,
-  SOUND_DESIGN_RETENCION.md §4 (transiciones oficiales: ver conflicto C4)
+  SOUND_DESIGN_RETENCION.md §4 (transiciones oficiales: barrido de tinta y flash-cut de papel; conflicto C4 resuelto)
 - **Frame 0 se mueve** (empuje de cámara) y el hook se escribe completo desde el
   frame 0. — fuente: CLAUDE.md («The opening 2 seconds»)
 - El giro cae en el 25-75 % del guion; `target_emotion` de alta activación y un solo
@@ -188,8 +188,8 @@ archivos sueltos. — fuente: misiones/INSTRUCCIONES.md (regla 5), BRANDING_KORE
 | C1 | «Blanco y negro estricto» (BRANDING_KOREX.md §3, regla vigente del canal) frente al rojo DEBT ≤8 % de la biblia nueva | Rojo DEBT permitido solo en pizarra y número héroe, ≤8 %, nunca sobre Tadeo (`tokens.js`; Fase 1 lo aplicó «tal cual») | Fabian |
 | C2 | Paleta de BRANDING_KOREX.md §3 (`#141414`, crema `#EFE7D6`, tres acentos por villano) frente a la paleta cerrada INK/PAPER/DEBT | `tokens.js` (INK/PAPER/DEBT) | Fabian |
 | C3 | Tipografía: BRANDING_KOREX.md §4 dice Arial Black 900 en mayúsculas, `y=1500` | `tokens.js` y `fonts.js`: Archivo 800/900 + Permanent Marker; karaoke dentro de la zona segura | Fabian |
-| C4 | Transiciones: BRANDING_KOREX.md §6 lista tres cortes (iris, barrido de tinta, flash-cut); la biblia de la misión 0001 dice «solo dos transiciones oficiales» | Fase 4 de la misión 0001 (aún por construir); `KorexVideo.jsx` es LEGACY | Fabian |
-| C5 | Longitud del guion: 140-155 palabras (spec del prompt maestro) frente a 165-185 (propuesta tras medir `qw_korex` a 2,97 palabras/s para llegar a 58 s) | Abierto en misiones/0001 («conflicto 2»); el mínimo de 58 s sí está en `upload_video` | Fabian |
+| C4 | **RESUELTA.** Transiciones: BRANDING_KOREX.md §6 lista tres cortes (iris, barrido de tinta, flash-cut); la biblia de la misión 0001 dice «solo dos transiciones oficiales» | Oficiales: las 2 de la biblia (**barrido de tinta** y **flash-cut**), decidido por Fabian el 2026-11-29. La biblia (misiones/0001, líneas 34 y 100) fija el número (2); los nombres salen de BRANDING_KOREX.md §6 menos el iris. La Fase 4 (PR #19, rama `feat/sistema-videos-korex-fase4`) implementa solo esas 2 (`Plantillas.jsx` ~148-175: `BarridoTinta`, `FlashPapel`). El iris seguía implementado en el legacy `motion_graphics/src/korex/KorexVideo.jsx` (rotaba cada 3.er corte) y se quita en esta PR (#23), el 2026-11-29. | Fabian |
+| C5 | Longitud del guion: 140-155 palabras (spec del prompt maestro) frente a 165-185 (propuesta tras medir `qw_korex` a 2,97 palabras/s para llegar a 58 s) | El mínimo de 58 s está en `upload_video`; propuesta medida en `misiones/guion-piloto-58s.md` | **RESUELTA — 58 s, ~165–185 palabras, decidido por Fabian el 2026-11-29** |
 | C6 | Música: SOUND_DESIGN_RETENCION.md fija parámetros de ducking; PALANCAS_2026.md no ve efecto medido en retención | Es marca, no palanca (`INDEX.md`); no se gasta tiempo optimizándola | — |
 
 ---
