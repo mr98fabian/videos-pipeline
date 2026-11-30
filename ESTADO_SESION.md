@@ -13,23 +13,23 @@ lo que quedó a medias, y qué sigue. Se lee al empezar y se actualiza al termin
 
 ---
 
-## Actualizado: 27 nov 2026 — trazador de láminas de Tadeo construido (misión 0006)
+## Actualizado: 29 nov 2026 — cola de vídeos KoreX: Fases 4 y 5 en auditoría, relevo antes de la 6
 
-**Fusionado en `master`** (PR #12, 27 nov 2026, orden de Fabian). Reporte completo en `misiones/0006-trazador-laminas.md`.
+**Cola (orden de Fabian): Fases 4→8 + piloto del sobregiro, ramas apiladas.** Nada fusionado.
 
-- `kx_lamina.py` traza las 9 láminas + `pointing`: el cuerpo copia su lámina con IoU 0,994–0,998 y
-  tinta ~100 %. La cabeza la pone el rig, anclada por el antifaz.
-- **Pasan 5 de 9** (`decidido`, `confundido`, `orgulloso`, `explicando`, `asombro`) tras dos decisiones de Fabian del
-  27 nov (proporción solo con `pie` + `panza` + anillos; `T_OSCURO: 0.69` en `TADEO_TONE`) y la regeneración (12
-  llamadas, 0,432 USD; solo `asombro` mejoró). No pasan: `estafado`, `grito` y `codicia` (el peto queda tapado, `panza`
-  no medible), `triunfo` (8 anillos por la pierna). Siguiente: decidir si `panza` tapada bloquea o se integra.
-- **Integradas en el rig** las 5 que pasan: `<Tadeo cuerpo="lamina" />` (opcional; por defecto sigue el cuerpo
-  por piezas, así que ningún vídeo cambia). Medido sobre el render real de Remotion (`py kx_lamina.py --rig`):
-  cuerpo IoU ≥ 0,992, cabeza a ≤ 0,1 % de A de su sitio.
-- **Por defecto en KOREX:** `RubberTadeo` (KorexMotion) dibuja la lámina vectorial cuando la pose la tiene; el
-  resto sigue en PNG. Cambia la salida de todo vídeo KOREX nuevo (entrada en `HISTORIAL_MEJORAS.md`).
-- Siguiente: revisar la franja en el cuello de `orgulloso` (`misiones/evidencia/0006/rig_contacto.png`) y qué hacer
-  con `estafado`, `grito`, `codicia` y `triunfo`.
+- **Fase 4 — plantillas y montaje: PR #19, CI verde, en-auditoria** (`feat/sistema-videos-korex-fase4`).
+  6 plantillas + CTA en `motion_graphics/src/kx/plantillas/`, composición `KxVideo`, driver `kx_montaje.py`.
+  Gate verde por escena, bucle verde, rebote verde; crítica Opus: «se lee como el sistema KoreX».
+  `KorexMotion.jsx` queda LEGACY de referencia. Sprite del marcador con `liftMs` 80 sin escalar.
+- **Fase 5 — sonido: PR #20 (apilada sobre #19), CI verde, en-auditoria** (`feat/sistema-videos-korex-fase5`).
+  `kx_sonido.py`: tramo 6-18 s a −14,4 LUFS / −1,1 dBTP, ducking 10,2 dB, Whisper 97 %, SFX solo en beats.
+  `pipeline.py` sigue en `korex_motion.py`: la ruta nueva solo sabe montar el sobregiro.
+- **Siguiente: Fase 6 (animatic, Opus)**, rama desde `feat/sistema-videos-korex-fase5`; luego 7 (gate, Sonnet)
+  y 8 (piloto: **puerta dura**, el guion reescrito lo aprueba Fabian completo en el chat antes de producir).
+- **Datos para el relevo:** en un worktree hacen falta junctions a `motion_graphics/node_modules` y `output/`
+  del checkout principal; `py` (no `python`) para verify; render completo de `KxVideo` ≈ 140 s.
+- **Esperando a Fabian:** C4 (2 o 3 transiciones), C5 (largo del guion / 58 s), tono del trazador y velocidad
+  de la mano (con 80 ms de aire, `mito`, `tache`, `cargo` y `veces` no caben: lo tiene que resolver el guion).
 
 ---
 
