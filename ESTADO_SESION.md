@@ -13,23 +13,23 @@ lo que quedó a medias, y qué sigue. Se lee al empezar y se actualiza al termin
 
 ---
 
-## Actualizado: 27 nov 2026 — trazador de láminas de Tadeo construido (misión 0006)
+## Actualizado: 29 nov 2026: cola de 4 tareas cerrada (misión 0006, Fase 3, STYLE.md, Tonyshev)
 
-**Fusionado en `master`** (PR #12, 27 nov 2026, orden de Fabian). Reporte completo en `misiones/0006-trazador-laminas.md`.
-
-- `kx_lamina.py` traza las 9 láminas + `pointing`: el cuerpo copia su lámina con IoU 0,994–0,998 y
-  tinta ~100 %. La cabeza la pone el rig, anclada por el antifaz.
-- **Pasan 5 de 9** (`decidido`, `confundido`, `orgulloso`, `explicando`, `asombro`) tras dos decisiones de Fabian del
-  27 nov (proporción solo con `pie` + `panza` + anillos; `T_OSCURO: 0.69` en `TADEO_TONE`) y la regeneración (12
-  llamadas, 0,432 USD; solo `asombro` mejoró). No pasan: `estafado`, `grito` y `codicia` (el peto queda tapado, `panza`
-  no medible), `triunfo` (8 anillos por la pierna). Siguiente: decidir si `panza` tapada bloquea o se integra.
-- **Integradas en el rig** las 5 que pasan: `<Tadeo cuerpo="lamina" />` (opcional; por defecto sigue el cuerpo
-  por piezas, así que ningún vídeo cambia). Medido sobre el render real de Remotion (`py kx_lamina.py --rig`):
-  cuerpo IoU ≥ 0,992, cabeza a ≤ 0,1 % de A de su sitio.
-- **Por defecto en KOREX:** `RubberTadeo` (KorexMotion) dibuja la lámina vectorial cuando la pose la tiene; el
-  resto sigue en PNG. Cambia la salida de todo vídeo KOREX nuevo (entrada en `HISTORIAL_MEJORAS.md`).
-- Siguiente: revisar la franja en el cuello de `orgulloso` (`misiones/evidencia/0006/rig_contacto.png`) y qué hacer
-  con `estafado`, `grito`, `codicia` y `triunfo`.
+- **Tarea 1, trazador:** ya estaba en `master` (PR #12). La franja del cuello de `orgulloso` se arregló en la PR #14.
+  Sigue abierto qué hacer con `estafado`, `grito`, `codicia` y `triunfo`, las 4 láminas que no pasan.
+- **Tarea 2, Fase 3 pizarra:** FUSIONADA (PR #15). `motion_graphics/src/kx/pizarra/trazo.mjs` es un motor en JS puro:
+  determinista por semilla, ancho variable como contorno relleno y draw-on por palabra desde `words.json`.
+  `<Pizarra>` está en `KxPizarra.jsx`, la prueba se corre con `py kx_pizarra.py` y el reporte está en
+  `misiones/0001-fase3-pizarra.md`. Todavía no entra en `KorexMotion`, así que ningún vídeo cambia.
+  La crítica independiente dio «mixto, tira a plotter». Pendientes: velocidad de mano ×2,8 en el mito (es de guion:
+  palabras de pizarra más cortas) y un sprite de marcador que viaje entre trazos.
+- **Tarea 3, `STYLE.md`:** FUSIONADA (PR #16). Cada misión lo lee primero (`CLAUDE.md`). Deja 6 conflictos de fuentes
+  para Fabian; los principales son B/N estricto vs rojo DEBT y 140-155 vs 165-185 palabras.
+- **Tarea 4, método Tonyshev:** PR #17 ABIERTA y en-auditoria. Ya trae master y no tiene conflictos.
+  El archivo es `misiones/metodo-guiones-tonyshev.md`. Conflicto para Fabian: guion de 30 s vs mínimo de 58 s.
+- **Siguiente:** auditoría de Mijo + merge de la #17. Después vienen las Fases 4-8 (Mijo escribe los prompts) y el
+  piloto del sobregiro UNLISTED.
+- **Ojo:** en local, `python` no tiene pytest y `verify.py` sale rojo «sin salida». Usar `py scripts/verify.py`.
 
 ---
 
