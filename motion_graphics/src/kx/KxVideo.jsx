@@ -3,7 +3,10 @@
 // pizarra resueltos contra words.json, el karaoke (una sola instancia global)
 // y la voz. Cortes con las 2 transiciones oficiales. El último frame es el
 // frame 0 del hook congelado: el bucle no tiene costura.
-// Audio de esta fase: solo la voz (la cadena de sonido es la Fase 5).
+// Audio: el render sale mudo y la mezcla la pone kx_sonido (Fase 5).
+// `animatic` (Fase 6) es una prop APARTE del manifest, para que el manifest del
+// animatic y el del render final sean el mismo: quita solo lo que cuesta y no
+// mueve ningún instante (el grano por frame y la pista de audio, que muxea FFmpeg).
 import React from "react";
 import { AbsoluteFill, Audio, Freeze, Sequence, staticFile } from "remotion";
 import { PAPER } from "./tokens";
@@ -28,12 +31,12 @@ const Escena = ({ s, m, fps }) => {
   }
 };
 
-export const KxVideo = ({ manifest: m }) => {
+export const KxVideo = ({ manifest: m, animatic = false }) => {
   const fps = m.fps;
   const last = m.durationInFrames - 1;
   return (
     <AbsoluteFill style={{ background: PAPER }}>
-      {m.voice ? <Audio src={staticFile(m.voice)} /> : null}
+      {m.voice && !animatic ? <Audio src={staticFile(m.voice)} /> : null}
       {m.scenes.map((s) => (
         <Sequence key={s.i} from={s.from} durationInFrames={s.kind === "cierre" ? s.dur - 1 : s.dur} layout="none">
           <Escena s={s} m={m} fps={fps} />
@@ -52,7 +55,7 @@ export const KxVideo = ({ manifest: m }) => {
       <Sequence from={last} durationInFrames={1} layout="none">
         <Freeze frame={0}><Hook text={m.hook.text} pose={m.hook.pose} /></Freeze>
       </Sequence>
-      <FilmGrain />
+      {animatic ? null : <FilmGrain />}
     </AbsoluteFill>
   );
 };
