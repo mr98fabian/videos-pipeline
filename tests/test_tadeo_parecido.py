@@ -127,8 +127,10 @@ def test_pesos_de_linea_y_strokes():
         for w in re.findall(r"strokeWidth=\{([^}]*)\}", f.read_text(encoding="utf-8")):
             w = w.strip()
             # los únicos strokes que quedan son de primitivas (bolsillos, lágrima,
-            # párpado) y los rellenos «cap» de los guantes construidos (forma, no línea)
-            assert w in ("L.interior", "L.fina") or w.startswith("f.w"), f"{f.name}: strokeWidth={{{w}}}"
+            # párpado) y los rellenos «cap» de los guantes construidos (forma, no línea).
+            # BORDE_CREMA / CIERRE_PELAJE pintan del tono del pelaje, no son línea:
+            # tapan el filo crema del pecho y el hilo entre rellenos (29 nov 2026).
+            assert w in ("L.interior", "L.fina", "BORDE_CREMA") or w.startswith("f.w"), f"{f.name}: strokeWidth={{{w}}}"
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="sin node")

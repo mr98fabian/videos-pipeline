@@ -1,5 +1,5 @@
 {
-  "video": "C:\\Users\\Khine\\AppData\\Local\\Temp\\claude\\9e37357b8f851eb5\\bf45d8fb-61b6-48fa-8c47-f98d580a33a7\\scratchpad\\wt8\\output\\2026-11-29-kx-piloto-sobregiro\\final_v5\\video.mp4",
+  "video": "C:\\Users\\Khine\\AppData\\Local\\Temp\\claude\\9e37357b8f851eb5\\bf45d8fb-61b6-48fa-8c47-f98d580a33a7\\scratchpad\\wt8\\output\\2026-11-29-kx-piloto-sobregiro\\final_v6\\video.mp4",
   "modo": {
     "tramo": false,
     "animatic": false
@@ -47,7 +47,7 @@
   },
   "bucle": {
     "ok": true,
-    "mean_abs_diff": 0.562,
+    "mean_abs_diff": 0.576,
     "max": 2.0,
     "excluye_franja_karaoke": [
       1240,
@@ -75,7 +75,7 @@
     "peor": {
       "cuadro": 1342,
       "t": 44.733,
-      "visible": 0.611
+      "visible": 0.61
     }
   },
   "marcador": {

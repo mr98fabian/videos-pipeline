@@ -1,5 +1,5 @@
 {
- "huella": "19aee43fc310d52f",
+ "huella": "824cccb6ca9949c8",
  "iou": 0.9898,
  "iou_min": 0.98,
  "tolerancia_marcas": 0.03,
@@ -11,13 +11,13 @@
   },
   "oreja_alto": {
    "madre": 79.0,
-   "rig": 78.0,
-   "desviacion": -0.0127
+   "rig": 79.0,
+   "desviacion": 0.0
   },
   "oreja_ancho": {
    "madre": 129.0,
-   "rig": 127.0,
-   "desviacion": -0.0155
+   "rig": 128.0,
+   "desviacion": -0.0078
   },
   "ojos_distancia": {
    "madre": 267.1388,

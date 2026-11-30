@@ -32,11 +32,13 @@ const caja = (polys) => {
 
 // R1: relleno del tono base, sombras planas medidas y la tinta de la madre.
 const Tinta = ({ polys, color = C.ink }) => (polys && polys.length ? <path d={cerrado(polys)} fill={color} fillRule="evenodd" /> : null);
-const Pieza = ({ p, tono = C.fur, children = null }) => (
+const Pieza = ({ p, tono = C.fur, children = null, clipRelleno = null }) => (
   <g>
-    <path d={cerrado(p.forma)} fill={tono} />
-    {children}
-    {(p.sombras || []).map((s, i) => <path key={i} d={cerrado(s.forma)} fill={TONO[s.tono]} />)}
+    <g clipPath={clipRelleno ? `url(#${clipRelleno})` : undefined}>
+      <path d={cerrado(p.forma)} fill={tono} />
+      {children}
+      {(p.sombras || []).map((s, i) => <path key={i} d={cerrado(s.forma)} fill={TONO[s.tono]} />)}
+    </g>
     <Tinta polys={p.halo} color={TONO.T_FUR_SOMBRA} />
     <Tinta polys={p.tinta} />
   </g>
@@ -486,6 +488,11 @@ const Ojo = ({ lado, uid, ancho, escala, pupila, mirada, parpado, cerrado: estaC
 const FUENTE_CERRADO = { risa: "risa", ladeada: "guino" };
 
 // Cabeza trazada, en la posición del dibujo neutro (barbilla en RIG.cuelloLocal).
+// Extremos en x de la tinta de cada oreja (+4 u de holgura) y altura desde la que
+// se recorta su relleno (justo bajo el borde superior del cráneo).
+const extX = (q) => { let a = Infinity, b = -Infinity; const w = (x) => { if (typeof x[0] === "number") { a = Math.min(a, x[0]); b = Math.max(b, x[0]); } else x.forEach(w); }; w(q); return [a, b]; };
+const OREJA_BORDE = Object.fromEntries(["I", "D"].map((l) => { const [a, b] = extX(TRAZA.orejas[l].tinta); return [l, [a - 4, b + 4]]; }));
+const OREJA_CORTE = 930;
 export const CabezaPartes = ({ cabeza, cara, mirada, orejas, mechon = 0, uid = "t" }) => {
   const G = cabeza.gira * 100; // falso 3/4: desplazamiento de paralaje en u
   const lejos = 1 - Math.min(0.2, (Math.abs(cabeza.gira) * 0.2) / 0.6);
@@ -502,9 +509,18 @@ export const CabezaPartes = ({ cabeza, cara, mirada, orejas, mechon = 0, uid = "
     const o = TRAZA.orejas[lado];
     const ang = lado === "I" ? orejas.i : -orejas.d;
     const [px, py] = o.pivote;
+    const cid = `${uid}-oreja-${lado}`;
+    const [x0, x1] = OREJA_BORDE[lado];
     return (
       <g key={lado} transform={`translate(${-0.3 * G} 0) rotate(${ang} ${px} ${py})`}>
-        <Pieza p={o} />
+        {/* el relleno de la oreja sale más allá de su línea hacia el centro de la cabeza y,
+            por encima del cráneo, se veía como una mancha gris junto al mechón (Fabian,
+            29 nov 2026): se recorta a su tinta por encima de OREJA_CORTE; debajo lo tapa el cráneo */}
+        <clipPath id={cid}>
+          <rect x={x0} y={OREJA_CORTE} width={x1 - x0} height={2000} />
+          <rect x={-5000} y={-5000} width={10000} height={5000 + OREJA_CORTE} />
+        </clipPath>
+        <Pieza p={o} clipRelleno={cid} />
       </g>
     );
   };
@@ -597,9 +613,30 @@ export const TadeoPartes = ({ est, uid = "t" }) => {
 // del rig, con sus expresiones, llevada del antifaz de la madre al de la lámina.
 // Unidades del rig con el origen en el punto medio de los pies.
 // Orden (sección 8 del diseño): cola · tapón · cuerpo · cabeza · manos que la pisan.
-const PiezaLamina = ({ p }) => (p ? (
+export const CIERRE_PELAJE = 4; // unidades: cierra el hilo entre rellenos de pelaje vecinos
+export const BORDE_CREMA = 10; // unidades del rig: 2 × el filo medido (≈4 u)
+// y más alta de un relleno (el borde de corte del pecho, bajo la barbilla)
+const techo = (caminos) => {
+  let m = -Infinity;
+  const walk = (q) => { if (typeof q[0] === "number") { if (q[1] > m) m = q[1]; } else q.forEach(walk); };
+  walk(caminos);
+  return m;
+};
+const PiezaLamina = ({ p, uid = "t" }) => (p ? (
   <g>
-    {p.rellenos.map((r, i) => <path key={i} d={cerrado(r.caminos)} fill={TONO[r.tono]} fillRule="evenodd" />)}
+    {/* El pelaje lleva un trazo de su mismo tono: el cuerpo y el tapón del cuello son
+        rellenos vecinos y su borde común salía como un hilo claro bajo la barbilla. */}
+    {p.rellenos.map((r, i) => <path key={i} d={cerrado(r.caminos)} fill={TONO[r.tono]} fillRule="evenodd"
+      {...(r.tono === "T_FUR" ? { stroke: TONO.T_FUR, strokeWidth: CIERRE_PELAJE, strokeLinejoin: "round" } : {})} />)}
+    {/* El crema del pecho del trazador sale ~4 u más ancho que su línea de tinta: a tamaño
+        de Short quedaba un filo crema entre el pelaje y la línea (Fabian, 29 nov 2026).
+        Un borde de pelaje sobre su contorno lo tapa; la tinta va encima. */}
+    {p.rellenos.filter((r) => r.tono === "T_CREAM").map((r, i) => (
+      <g key={`b${i}`}>
+        {/* solo los lados: el borde de arriba es el corte de la cabeza y no lleva línea */}
+        <clipPath id={`${uid}-crema-${i}`}><rect x={-5000} y={-5000} width={10000} height={5000 + techo(r.caminos) - 2.5 * BORDE_CREMA} /></clipPath>
+        <path d={cerrado(r.caminos)} fill="none" stroke={TONO.T_FUR} strokeWidth={BORDE_CREMA} strokeLinejoin="round" clipPath={`url(#${uid}-crema-${i})`} />
+      </g>))}
     <Tinta polys={p.tinta} />
   </g>
 ) : null);
@@ -624,7 +661,7 @@ export const CuerpoLamina = ({ t, est, baseInclina = 0, baseSy = 1, uid = "t" })
       <g transform={`scale(${sx} ${sy})`}>
         <PiezaLamina p={t.cola} />
         <PiezaLamina p={t.tapon} />
-        <PiezaLamina p={t.cuerpo} />
+        <PiezaLamina p={t.cuerpo} uid={uid} />
       </g>
       <g transform={cab}>
         <CabezaPartes cabeza={est.cabeza} cara={est.cara} mirada={est.mirada} orejas={est.orejas} mechon={est.mechon} uid={uid} />
