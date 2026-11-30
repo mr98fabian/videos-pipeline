@@ -13,23 +13,23 @@ lo que quedó a medias, y qué sigue. Se lee al empezar y se actualiza al termin
 
 ---
 
-## Actualizado: 29 nov 2026: cola de 4 tareas cerrada (misión 0006, Fase 3, STYLE.md, Tonyshev)
+## Actualizado: 29 nov 2026 — cola de vídeos KoreX: Fases 4 y 5 en auditoría, relevo antes de la 6
 
-- **Tarea 1, trazador:** ya estaba en `master` (PR #12). La franja del cuello de `orgulloso` se arregló en la PR #14.
-  Sigue abierto qué hacer con `estafado`, `grito`, `codicia` y `triunfo`, las 4 láminas que no pasan.
-- **Tarea 2, Fase 3 pizarra:** FUSIONADA (PR #15). `motion_graphics/src/kx/pizarra/trazo.mjs` es un motor en JS puro:
-  determinista por semilla, ancho variable como contorno relleno y draw-on por palabra desde `words.json`.
-  `<Pizarra>` está en `KxPizarra.jsx`, la prueba se corre con `py kx_pizarra.py` y el reporte está en
-  `misiones/0001-fase3-pizarra.md`. Todavía no entra en `KorexMotion`, así que ningún vídeo cambia.
-  La crítica independiente dio «mixto, tira a plotter». Pendientes: velocidad de mano ×2,8 en el mito (es de guion:
-  palabras de pizarra más cortas) y un sprite de marcador que viaje entre trazos.
-- **Tarea 3, `STYLE.md`:** FUSIONADA (PR #16). Cada misión lo lee primero (`CLAUDE.md`). Deja 6 conflictos de fuentes
-  para Fabian; los principales son B/N estricto vs rojo DEBT y 140-155 vs 165-185 palabras.
-- **Tarea 4, método Tonyshev:** PR #17 ABIERTA y en-auditoria. Ya trae master y no tiene conflictos.
-  El archivo es `misiones/metodo-guiones-tonyshev.md`. Conflicto para Fabian: guion de 30 s vs mínimo de 58 s.
-- **Siguiente:** auditoría de Mijo + merge de la #17. Después vienen las Fases 4-8 (Mijo escribe los prompts) y el
-  piloto del sobregiro UNLISTED.
-- **Ojo:** en local, `python` no tiene pytest y `verify.py` sale rojo «sin salida». Usar `py scripts/verify.py`.
+**Cola (orden de Fabian): Fases 4→8 + piloto del sobregiro, ramas apiladas.** Nada fusionado.
+
+- **Fase 4 — plantillas y montaje: PR #19, CI verde, en-auditoria** (`feat/sistema-videos-korex-fase4`).
+  6 plantillas + CTA en `motion_graphics/src/kx/plantillas/`, composición `KxVideo`, driver `kx_montaje.py`.
+  Gate verde por escena, bucle verde, rebote verde; crítica Opus: «se lee como el sistema KoreX».
+  `KorexMotion.jsx` queda LEGACY de referencia. Sprite del marcador con `liftMs` 80 sin escalar.
+- **Fase 5 — sonido: PR #20 (apilada sobre #19), CI verde, en-auditoria** (`feat/sistema-videos-korex-fase5`).
+  `kx_sonido.py`: tramo 6-18 s a −14,4 LUFS / −1,1 dBTP, ducking 10,2 dB, Whisper 97 %, SFX solo en beats.
+  `pipeline.py` sigue en `korex_motion.py`: la ruta nueva solo sabe montar el sobregiro.
+- **Siguiente: Fase 6 (animatic, Opus)**, rama desde `feat/sistema-videos-korex-fase5`; luego 7 (gate, Sonnet)
+  y 8 (piloto: **puerta dura**, el guion reescrito lo aprueba Fabian completo en el chat antes de producir).
+- **Datos para el relevo:** en un worktree hacen falta junctions a `motion_graphics/node_modules` y `output/`
+  del checkout principal; `py` (no `python`) para verify; render completo de `KxVideo` ≈ 140 s.
+- **Esperando a Fabian:** C4 (2 o 3 transiciones), C5 (largo del guion / 58 s), tono del trazador y velocidad
+  de la mano (con 80 ms de aire, `mito`, `tache`, `cargo` y `veces` no caben: lo tiene que resolver el guion).
 
 ---
 
