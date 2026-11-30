@@ -73,6 +73,7 @@ leer nunca.
 | [[giros_ganadores]] | Catálogo de ESTRUCTURAS de giro (G1-G6), no de temas |
 | [[PROMPT_MAESTRO]] | Cómo y por qué HiddenFacts escribe sus guiones |
 | [[FORMATOS_A_PROBAR]] | Los 20 formatos pendientes de probar |
+| [[metodo-guiones-tonyshev]] | Método de guiones de las misiones: buscar 10 problemas, guion de 30 s, 7 ángulos por pecado capital (conflicto 30 s vs 58 s pendiente) |
 
 ## 4. Audio
 

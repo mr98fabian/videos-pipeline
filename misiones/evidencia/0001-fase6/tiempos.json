@@ -1,0 +1,22 @@
+{
+  "bundle_s": 3.8,
+  "animatic": {
+    "render_s": 10.6,
+    "mux_s": 1.0,
+    "total_s": 11.6,
+    "escala": 0.25,
+    "fps": 15.0,
+    "nth": 2,
+    "crf": 28,
+    "grano": false
+  },
+  "final": {
+    "render_s": 129.7,
+    "escala": 1,
+    "fps": 30,
+    "crf": 18,
+    "grano": true
+  },
+  "razon": 11.18,
+  "ok": true
+}

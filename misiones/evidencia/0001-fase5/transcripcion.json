@@ -1,0 +1,16 @@
+{
+  "modelo": "faster-whisper small",
+  "fuente": "video.mp4",
+  "tramo": [
+    6.0,
+    18.0
+  ],
+  "referencia": "está la trampa: no te lo bloqueó, ni dudó, te lo aprobó a propósito. Ese pequeño arrastre te acaba de costar treinta y cinco dólares de sobregiro. Y si ese día hiciste varias compras chiquitas,",
+  "escuchado": "y ahí está la trampa. No te lo bloqueó, ni dudó, te lo aprobó a propósito. Ese pequeño arrastre te acaba de costar treinta y cinco dólares de sobregiro. Y si ese día hiciste varias compras chiquitas...",
+  "palabras_referencia": 35,
+  "palabras_coinciden": 35,
+  "coincidencia": 1.0,
+  "minimo": 0.9,
+  "ok": true,
+  "no_escuchadas": []
+}
