@@ -24,12 +24,23 @@ const Titulo = ({ text, color = INK, size = TYPE.titleSize, top, height, style }
   }}>{text}</div>
 );
 
+// Movimiento continuo del personaje ENTERO (no del rig): vaivén desde los pies,
+// flote suave y asentamiento al entrar y en cada cambio de dibujo. Una pose = un
+// dibujo hace que entre poses Tadeo quede quieto y el cambio se lea a saltos
+// («como a 2 fps», Fabian 29 nov 2026); esto le da un movimiento fluido a 30 fps.
+export const VIDA = { vaivenGrados: 0.8, vaivenPeriodo: 96, flotepx: 6, flotePeriodo: 54, asienta: 0.06, asientaFrames: 8 };
+const asentar = (f) => (f < 0 || f > VIDA.asientaFrames ? 0 : VIDA.asienta * (1 - f / VIDA.asientaFrames) ** 2);
 const TadeoEn = ({ sitio, pose, desde, t0 = 0, beat = false, escalaExtra = 1, uid }) => {
+  const frame = useCurrentFrame();
   const s = SITIOS[sitio];
   const p = poseAprobada(pose);
   const d = desde ? poseAprobada(desde) : null;
+  const rot = VIDA.vaivenGrados * Math.sin((2 * Math.PI * frame) / VIDA.vaivenPeriodo);
+  const dy = -VIDA.flotepx * (0.5 - 0.5 * Math.cos((2 * Math.PI * frame) / VIDA.flotePeriodo));
+  const sq = Math.max(asentar(frame), d && d !== p ? asentar(frame - t0 - 3) : 0); // 3 = CAMBIO_LAMINA
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ transformOrigin: `${s.x}px ${s.y}px`,
+      transform: `translateY(${dy.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${(1 + sq * 0.6).toFixed(4)}, ${(1 - sq).toFixed(4)})` }}>
       <Tadeo cuerpo="lamina" uid={uid} semilla={uid.length * 7}
         {...(d && d !== p ? { desde: d, hacia: p, t0 } : { pose: p })}
         x={s.x} y={s.y} escala={s.escala * escalaExtra} beat={beat} />

@@ -53,7 +53,7 @@ export const GRAIN = { opacity: 0.07, baseFrequency: 0.85 };
 // Boiling line: el contorno "hierve" como animación dibujada a mano.
 // Cambia de dibujo cada `step` frames y cicla entre `variants` dibujos
 // (en vez de un ruido nuevo por frame, que se ve digital).
-export const BOIL = { step: 3, variants: 3, scale: 2.6, baseFrequency: 0.018 };
+export const BOIL = { step: 2, variants: 3, scale: 2.6, baseFrequency: 0.018 };
 
 // Tonos de Tadeo (Misión 0001, Fase 2, A1): fracción de INK sobre PAPER.
 // No son colores nuevos: son puntos de la recta INK→PAPER, que el gate

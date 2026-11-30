@@ -29,7 +29,7 @@ export const poseAprobada = (pose) => {
 // el karaoke nunca se lee sobre las piernas de Tadeo.
 export const SITIOS = {
   hook: { x: 492, y: 1225, escala: 1.08, poses: POSES_APROBADAS },
-  tadeo: { x: 504, y: 1225, escala: 1.3, poses: POSES_APROBADAS },
+  tadeo: { x: 504, y: 1225, escala: 1.24, poses: POSES_APROBADAS },
   heroe: { x: 730, y: 1220, escala: 0.44, poses: ["asombro"] },
   cierre: { x: 492, y: 1225, escala: 1.08, poses: POSES_APROBADAS },
 };
