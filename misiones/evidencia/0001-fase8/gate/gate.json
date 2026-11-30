@@ -1,0 +1,118 @@
+{
+  "video": "C:\\Users\\Khine\\Desktop\\Workspace\\Proyectos_Software\\Videos\\output\\2026-11-29-kx-piloto-sobregiro\\final-v4\\video.mp4",
+  "modo": {
+    "tramo": false,
+    "animatic": false
+  },
+  "duracion_s": 59.5,
+  "timing_source": "words.json",
+  "duracion": {
+    "ok": true,
+    "segundos": 59.5,
+    "minimo": 58.0,
+    "relajado_por_tramo": false
+  },
+  "sincronia": {
+    "ok": true,
+    "cobertura": 1.0,
+    "palabras_referencia": 172,
+    "palabras_coinciden": 172,
+    "minimo_cobertura": 0.9,
+    "no_escuchadas": [],
+    "deriva_ms_mediana": 130,
+    "deriva_ms_p90": 170,
+    "deriva_ms_max": 570,
+    "sesgo_ms": 130,
+    "maximo_mediana": 150.0,
+    "maximo_p90": 250.0,
+    "modelo": "faster-whisper small",
+    "escuchado": "Traes cinco dólares en la cuenta y compras un café de seis. El banco te lo deja pasar y ahí está la trampa. No te lo bloqueó, ni dudó, te lo aprobó a propósito. Ese pequeño arrastre te acaba de costar treinta y cinco dólares de sobregiro. Y si ese día hiciste varias compras chiquitas, muchos bancos no las cobran en el orden en que las hiciste. Las reordenan de mayor a menor para que la cuenta se vacíe más rápido y caigas en sobregiro varias veces, no solo una. A eso se le llama sobregiro de cortesía y por ley tienes que haber dicho que sí. Si nunca lo aceptaste, no deberían cobrártelo. La mayoría de los bancos tienen la opción de apagarlo. Se llama declinar automáticamente. Con eso activado, la tarjeta se rechaza si no hay fondos. Eso sí, revisa qué pagos automáticos tienes activos porque esos pueden rebotar. La próxima vez que veas sobregiro en tu estado de cuenta, no es mala suerte. Es un botón que nunca apagaste."
+  },
+  "color": {
+    "ok": true,
+    "frames": 357,
+    "off_palette_max": 0.000367,
+    "debt_max": 0.0365,
+    "char_color_fraction": 0.0,
+    "dark_outside_safe_max": 0.0,
+    "nota": "sin manifest no hay cajas de personaje: el color dentro de la caja del personaje lo mide kx_montaje con el layout"
+  },
+  "movimiento": {
+    "ok": true,
+    "racha_max_s": 4.0,
+    "maximo_s": 5.0,
+    "eps": 0.8,
+    "rachas_largas": [],
+    "muestras": 119
+  },
+  "bucle": {
+    "ok": true,
+    "mean_abs_diff": 0.411,
+    "max": 2.0,
+    "excluye_franja_karaoke": [
+      1008,
+      1248
+    ]
+  },
+  "sonido": {
+    "ok": true,
+    "tiene_audio": true,
+    "relajado_por_animatic": false,
+    "objetivo_lufs": -14.0,
+    "tolerancia_lufs": 1.0,
+    "true_peak_max": -0.8,
+    "duracion_audio_s": 59.5,
+    "lufs_integrado": -14.5,
+    "true_peak_dbtp": -1.1
+  },
+  "karaoke": {
+    "ok": true,
+    "cuadros": 1784,
+    "cuadros_ilegibles": 0,
+    "legible_min": 0.6,
+    "px_letra": 1804.0,
+    "delta": 60,
+    "peor": {
+      "cuadro": 1342,
+      "t": 44.733,
+      "visible": 0.611
+    }
+  },
+  "marcador": {
+    "ok": true,
+    "escenas": 3,
+    "max_px_cuadro": 240,
+    "peor_salto_px": 210.7,
+    "pop_max_a": 0.35,
+    "mano_max": 2.94
+  },
+  "cuenta": {
+    "ok": true,
+    "tableros": 2,
+    "cuenta": {
+      "saldo": 5,
+      "compra": 6,
+      "cargo": 35
+    },
+    "cifras": [
+      "-$1",
+      "-$35",
+      "=-$36"
+    ]
+  },
+  "hoja_de_poses": {
+    "decide": false,
+    "laminas": {
+      "decidido": "decidido.png",
+      "confundido": "confundido_1.png",
+      "orgulloso": "orgulloso.png",
+      "explicando": "explicando_1.png",
+      "asombro": "asombro.png"
+    }
+  },
+  "veredicto": {
+    "ok": true,
+    "exit": 0,
+    "fallos": []
+  }
+}

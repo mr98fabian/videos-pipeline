@@ -37,7 +37,7 @@ export const Marcador = ({ m }) => {
   if (!m) return null;
   const up = m.down ? 0 : 1;
   return (
-    <g transform={`translate(${m.x} ${m.y})`}>
+    <g transform={`translate(${m.x} ${m.y})`} opacity={m.a ?? 1}>
       {up ? <ellipse cx={0} cy={2} rx={7} ry={3} fill={tone(0.25)} /> : null}
       <g transform={`translate(${up * 8} ${up * -14}) rotate(${MARCADOR_ANG})`}>
         <path d="M0 0 L16 -6 L16 6 Z" fill={INK} />

@@ -1,13 +1,13 @@
 {
-  "render_s": 28.0,
-  "frames": 1758,
-  "duracion_s": 58.6,
+  "render_s": 33.1,
+  "frames": 1785,
+  "duracion_s": 59.5,
   "sonido": {
-    "lufs": -14.4,
+    "lufs": -14.3,
     "true_peak_dbtp": -1.1,
-    "ducking_db": 10.2,
+    "ducking_db": 10.5,
     "sfx": 2,
-    "whisper": 0.9714
+    "whisper": 1.0
   },
   "tramo": [
     6.0,
@@ -15,10 +15,10 @@
   ],
   "palette": {
     "frames": 72,
-    "off_palette_max": 0.000355,
-    "debt_max": 0.0289,
+    "off_palette_max": 0.000314,
+    "debt_max": 0.0366,
     "char_color_fraction": 0.0,
-    "char_box_area_px": 893826
+    "char_box_area_px": 854964
   },
   "safe_zone": {
     "dark_outside_safe_max": 0.0

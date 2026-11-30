@@ -42,6 +42,8 @@ Ventana = tiempo desde la palabra hablada que nombra el elemento hasta la palabr
 
 Lectura honesta: tres filas quedan bajo ~200 ms/letra con los tiempos reales del piloto (mito 113, cargo 135, veces 120). El cambio de guion arregla mito (113 → 241) y verdad. **Cargo** solo mejora si la voz real se parece al modelo 2,97 (252); el piloto dijo «treinta y cinco dólares» en 0,54 s, es decir, a ritmo de habla rápida, y ahí hay 135 ms/letra. Lo seguro para cargo es mover el cue de la raya de subrayado de «dólares» a «sobregiro» (ver propuesta), con lo que la ventana de «+$35» pasa a ~1,7 s = ~420 ms/letra. Falta confirmarlo con el audio nuevo.
 
+> **Corrección (29 nov 2026, auditoría de Mijo, C1):** en esta tabla y en la propuesta de abajo el cargo aparece como «+$35». Es un error de signo: la cuenta del guion es $5 − $6 = −$1 y −$1 − $35 = −$36, así que el cargo se escribe **«-$35»**. Ya está corregido en el `SPEC` de `kx_pizarra.py`. El guion aprobado (172 palabras) no cambia; las filas 38, 43 y 53 se dejan como estaban para que la auditoría sea trazable.
+
 ## Propuesta de cambio en `SPEC` de `kx_pizarra.py` (NO aplicada)
 
 Cambiar el `SPEC` es código y esta misión es solo documentación; queda como propuesta para la siguiente tanda de código:

@@ -1,0 +1,82 @@
+{
+  "render_s": 182.5,
+  "frames": 1785,
+  "duracion_s": 59.5,
+  "sonido": {
+    "lufs": -14.5,
+    "true_peak_dbtp": -1.1,
+    "ducking_db": 10.0,
+    "sfx": 4,
+    "whisper": 1.0
+  },
+  "plantillas": {
+    "hook": [
+      0
+    ],
+    "tadeo": [
+      1,
+      6,
+      7,
+      9,
+      10,
+      11
+    ],
+    "pizarra": [
+      2,
+      4,
+      8
+    ],
+    "heroe": [
+      3
+    ],
+    "giro": [
+      5
+    ],
+    "cierre": [
+      12
+    ]
+  },
+  "cta": {
+    "from": 1250,
+    "dur": 356,
+    "text": "SIGUE A TADEO"
+  },
+  "transiciones": {
+    "1": "barrido",
+    "2": "barrido",
+    "3": "flash",
+    "4": "barrido",
+    "5": "flash",
+    "6": "barrido",
+    "7": "barrido",
+    "8": "barrido",
+    "9": "barrido",
+    "10": "barrido",
+    "11": "barrido",
+    "12": "barrido"
+  },
+  "bucle": {
+    "mean_abs_diff": 0.829,
+    "max": 2.0,
+    "excluye_franja_karaoke": [
+      1008,
+      1248
+    ]
+  },
+  "palette_still": {
+    "off_palette": 0.000458,
+    "debt": 0.0277,
+    "char_color_fraction": 0.0
+  },
+  "palette": {
+    "frames": 357,
+    "off_palette_max": 0.000367,
+    "debt_max": 0.0365,
+    "char_color_fraction": 0.0,
+    "char_box_area_px": 53318483
+  },
+  "safe_zone": {
+    "dark_outside_safe_max": 0.0
+  },
+  "fails": []
+}

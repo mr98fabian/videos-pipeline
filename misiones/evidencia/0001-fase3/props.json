@@ -11,7 +11,7 @@
   {
    "id": "mito",
    "kind": "text",
-   "text": "BLOQUEADO",
+   "text": "BLOQUEO",
    "x": 110,
    "y": 330,
    "cap": 80,
@@ -21,7 +21,7 @@
     "bloqueo",
     1
    ],
-   "startMs": 1892
+   "startMs": 1790
   },
   {
    "id": "tache",
@@ -33,7 +33,7 @@
     "aprobo",
     1
    ],
-   "startMs": 2912
+   "startMs": 3810
   },
   {
    "id": "verdad",
@@ -48,7 +48,7 @@
     "proposito",
     1
    ],
-   "startMs": 3312
+   "startMs": 4250
   },
   {
    "id": "arrastre",
@@ -63,12 +63,12 @@
     "arrastre",
     1
    ],
-   "startMs": 5032
+   "startMs": 5890
   },
   {
    "id": "cargo",
    "kind": "text",
-   "text": "+$35",
+   "text": "-$35",
    "x": 380,
    "y": 620,
    "cap": 96,
@@ -78,7 +78,7 @@
     "treinta",
     1
    ],
-   "startMs": 6312
+   "startMs": 7250
   },
   {
    "id": "subraya",
@@ -87,10 +87,10 @@
    "ink": "ink",
    "idea": 1,
    "cue": [
-    "dolares",
+    "sobregiro",
     1
    ],
-   "startMs": 6852
+   "startMs": 8490
   },
   {
    "id": "total",
@@ -102,469 +102,449 @@
    "ink": "ink",
    "idea": 1,
    "cue": [
-    "sobregiro",
+    "si",
     1
    ],
-   "startMs": 7512
+   "startMs": 9750
   },
   {
    "id": "veces",
    "kind": "text",
    "text": "×3",
-   "x": 110,
-   "y": 925,
+   "x": 560,
+   "y": 805,
    "cap": 60,
    "ink": "ink",
    "idea": 2,
    "cue": [
-    "varias",
+    "chiquitas",
     1
    ],
-   "startMs": 9992
-  },
-  {
-   "id": "compras",
-   "kind": "text",
-   "text": "COMPRAS",
-   "x": 260,
-   "y": 925,
-   "cap": 60,
-   "ink": "ink",
-   "idea": 2,
-   "cue": [
-    "compras",
-    1
-   ],
-   "startMs": 10232
+   "startMs": 11330
   }
  ],
  "captions": [
   {
-   "text": "ahí",
-   "startMs": 32,
-   "endMs": 212,
-   "timestampMs": 32,
-   "confidence": 1.0
-  },
-  {
-   "text": " está",
-   "startMs": 212,
-   "endMs": 492,
-   "timestampMs": 212,
+   "text": "está",
+   "startMs": 110,
+   "endMs": 370,
+   "timestampMs": 110,
    "confidence": 1.0
   },
   {
    "text": " la",
-   "startMs": 492,
-   "endMs": 612,
-   "timestampMs": 492,
+   "startMs": 370,
+   "endMs": 510,
+   "timestampMs": 370,
    "confidence": 1.0
   },
   {
    "text": " trampa:",
-   "startMs": 612,
-   "endMs": 932,
-   "timestampMs": 612,
+   "startMs": 510,
+   "endMs": 790,
+   "timestampMs": 510,
    "confidence": 1.0
   },
   {
    "text": " no",
-   "startMs": 1552,
-   "endMs": 1652,
-   "timestampMs": 1552,
+   "startMs": 1510,
+   "endMs": 1590,
+   "timestampMs": 1510,
    "confidence": 1.0
   },
   {
    "text": " te",
-   "startMs": 1652,
-   "endMs": 1812,
-   "timestampMs": 1652,
+   "startMs": 1590,
+   "endMs": 1710,
+   "timestampMs": 1590,
    "confidence": 1.0
   },
   {
    "text": " lo",
-   "startMs": 1812,
-   "endMs": 1892,
-   "timestampMs": 1812,
+   "startMs": 1710,
+   "endMs": 1790,
+   "timestampMs": 1710,
    "confidence": 1.0
   },
   {
    "text": " bloqueó,",
-   "startMs": 1892,
-   "endMs": 2372,
-   "timestampMs": 1892,
+   "startMs": 1790,
+   "endMs": 2230,
+   "timestampMs": 1790,
+   "confidence": 1.0
+  },
+  {
+   "text": " ni",
+   "startMs": 2710,
+   "endMs": 2790,
+   "timestampMs": 2710,
+   "confidence": 1.0
+  },
+  {
+   "text": " dudó,",
+   "startMs": 2790,
+   "endMs": 3110,
+   "timestampMs": 2790,
    "confidence": 1.0
   },
   {
    "text": " te",
-   "startMs": 2672,
-   "endMs": 2792,
-   "timestampMs": 2672,
+   "startMs": 3530,
+   "endMs": 3710,
+   "timestampMs": 3530,
    "confidence": 1.0
   },
   {
    "text": " lo",
-   "startMs": 2792,
-   "endMs": 2912,
-   "timestampMs": 2792,
+   "startMs": 3710,
+   "endMs": 3810,
+   "timestampMs": 3710,
    "confidence": 1.0
   },
   {
    "text": " aprobó",
-   "startMs": 2912,
-   "endMs": 3212,
-   "timestampMs": 2912,
+   "startMs": 3810,
+   "endMs": 4150,
+   "timestampMs": 3810,
    "confidence": 1.0
   },
   {
    "text": " a",
-   "startMs": 3212,
-   "endMs": 3312,
-   "timestampMs": 3212,
+   "startMs": 4150,
+   "endMs": 4250,
+   "timestampMs": 4150,
    "confidence": 1.0
   },
   {
    "text": " propósito.",
-   "startMs": 3312,
-   "endMs": 3912,
-   "timestampMs": 3312,
+   "startMs": 4250,
+   "endMs": 4830,
+   "timestampMs": 4250,
    "confidence": 1.0
   },
   {
    "text": " Ese",
-   "startMs": 4512,
-   "endMs": 4672,
-   "timestampMs": 4512,
+   "startMs": 5470,
+   "endMs": 5590,
+   "timestampMs": 5470,
    "confidence": 1.0
   },
   {
    "text": " pequeño",
-   "startMs": 4672,
-   "endMs": 5032,
-   "timestampMs": 4672,
+   "startMs": 5590,
+   "endMs": 5890,
+   "timestampMs": 5590,
    "confidence": 1.0
   },
   {
    "text": " arrastre",
-   "startMs": 5032,
-   "endMs": 5492,
-   "timestampMs": 5032,
+   "startMs": 5890,
+   "endMs": 6410,
+   "timestampMs": 5890,
    "confidence": 1.0
   },
   {
    "text": " te",
-   "startMs": 5492,
-   "endMs": 5632,
-   "timestampMs": 5492,
+   "startMs": 6410,
+   "endMs": 6570,
+   "timestampMs": 6410,
    "confidence": 1.0
   },
   {
    "text": " acaba",
-   "startMs": 5632,
-   "endMs": 5832,
-   "timestampMs": 5632,
+   "startMs": 6570,
+   "endMs": 6770,
+   "timestampMs": 6570,
    "confidence": 1.0
   },
   {
    "text": " de",
-   "startMs": 5832,
-   "endMs": 6012,
-   "timestampMs": 5832,
+   "startMs": 6770,
+   "endMs": 6950,
+   "timestampMs": 6770,
    "confidence": 1.0
   },
   {
    "text": " costar",
-   "startMs": 6012,
-   "endMs": 6312,
-   "timestampMs": 6012,
+   "startMs": 6950,
+   "endMs": 7250,
+   "timestampMs": 6950,
    "confidence": 1.0
   },
   {
    "text": " treinta",
-   "startMs": 6312,
-   "endMs": 6492,
-   "timestampMs": 6312,
+   "startMs": 7250,
+   "endMs": 7396,
+   "timestampMs": 7250,
    "confidence": 1.0
   },
   {
    "text": " y",
-   "startMs": 6492,
-   "endMs": 6672,
-   "timestampMs": 6492,
+   "startMs": 7396,
+   "endMs": 7543,
+   "timestampMs": 7396,
    "confidence": 1.0
   },
   {
    "text": " cinco",
-   "startMs": 6672,
-   "endMs": 6852,
-   "timestampMs": 6672,
+   "startMs": 7543,
+   "endMs": 7690,
+   "timestampMs": 7543,
    "confidence": 1.0
   },
   {
    "text": " dólares",
-   "startMs": 6852,
-   "endMs": 7292,
-   "timestampMs": 6852,
+   "startMs": 7690,
+   "endMs": 8270,
+   "timestampMs": 7690,
    "confidence": 1.0
   },
   {
    "text": " de",
-   "startMs": 7292,
-   "endMs": 7512,
-   "timestampMs": 7292,
+   "startMs": 8270,
+   "endMs": 8490,
+   "timestampMs": 8270,
    "confidence": 1.0
   },
   {
    "text": " sobregiro.",
-   "startMs": 7512,
-   "endMs": 8832,
-   "timestampMs": 7512,
+   "startMs": 8490,
+   "endMs": 9590,
+   "timestampMs": 8490,
    "confidence": 1.0
   },
   {
    "text": " Y",
-   "startMs": 8832,
-   "endMs": 9052,
-   "timestampMs": 8832,
+   "startMs": 9590,
+   "endMs": 9750,
+   "timestampMs": 9590,
    "confidence": 1.0
   },
   {
    "text": " si",
-   "startMs": 9052,
-   "endMs": 9172,
-   "timestampMs": 9052,
+   "startMs": 9750,
+   "endMs": 9870,
+   "timestampMs": 9750,
    "confidence": 1.0
   },
   {
    "text": " ese",
-   "startMs": 9172,
-   "endMs": 9372,
-   "timestampMs": 9172,
+   "startMs": 9870,
+   "endMs": 10050,
+   "timestampMs": 9870,
    "confidence": 1.0
   },
   {
    "text": " día",
-   "startMs": 9372,
-   "endMs": 9612,
-   "timestampMs": 9372,
+   "startMs": 10050,
+   "endMs": 10210,
+   "timestampMs": 10050,
    "confidence": 1.0
   },
   {
    "text": " hiciste",
-   "startMs": 9612,
-   "endMs": 9992,
-   "timestampMs": 9612,
+   "startMs": 10210,
+   "endMs": 10630,
+   "timestampMs": 10210,
    "confidence": 1.0
   },
   {
    "text": " varias",
-   "startMs": 9992,
-   "endMs": 10232,
-   "timestampMs": 9992,
+   "startMs": 10630,
+   "endMs": 10830,
+   "timestampMs": 10630,
    "confidence": 1.0
   },
   {
    "text": " compras",
-   "startMs": 10232,
-   "endMs": 10672,
-   "timestampMs": 10232,
+   "startMs": 10830,
+   "endMs": 11330,
+   "timestampMs": 10830,
    "confidence": 1.0
   },
   {
    "text": " chiquitas,",
-   "startMs": 10672,
-   "endMs": 11172,
-   "timestampMs": 10672,
-   "confidence": 1.0
-  },
-  {
-   "text": " muchos",
-   "startMs": 11772,
-   "endMs": 11992,
-   "timestampMs": 11772,
+   "startMs": 11330,
+   "endMs": 11890,
+   "timestampMs": 11330,
    "confidence": 1.0
   }
  ],
  "words": [
   [
-   0.0317,
-   0.2117,
-   "ahí"
-  ],
-  [
-   0.2117,
-   0.4917,
+   0.1098,
+   0.3698,
    "está"
   ],
   [
-   0.4917,
-   0.6117,
+   0.3698,
+   0.5098,
    "la"
   ],
   [
-   0.6117,
-   0.9317,
+   0.5098,
+   0.7898,
    "trampa:"
   ],
   [
-   1.5517,
-   1.6517,
+   1.5098,
+   1.5898,
    "no"
   ],
   [
-   1.6517,
-   1.8117,
+   1.5898,
+   1.7098,
    "te"
   ],
   [
-   1.8117,
-   1.8917,
+   1.7098,
+   1.7898,
    "lo"
   ],
   [
-   1.8917,
-   2.3717,
+   1.7898,
+   2.2298,
    "bloqueó,"
   ],
   [
-   2.6717,
-   2.7917,
+   2.7098,
+   2.7898,
+   "ni"
+  ],
+  [
+   2.7898,
+   3.1098,
+   "dudó,"
+  ],
+  [
+   3.5298,
+   3.7098,
    "te"
   ],
   [
-   2.7917,
-   2.9117,
+   3.7098,
+   3.8098,
    "lo"
   ],
   [
-   2.9117,
-   3.2117,
+   3.8098,
+   4.1498,
    "aprobó"
   ],
   [
-   3.2117,
-   3.3117,
+   4.1498,
+   4.2498,
    "a"
   ],
   [
-   3.3117,
-   3.9117,
+   4.2498,
+   4.8298,
    "propósito."
   ],
   [
-   4.5117,
-   4.6717,
+   5.4698,
+   5.5898,
    "Ese"
   ],
   [
-   4.6717,
-   5.0317,
+   5.5898,
+   5.8898,
    "pequeño"
   ],
   [
-   5.0317,
-   5.4917,
+   5.8898,
+   6.4098,
    "arrastre"
   ],
   [
-   5.4917,
-   5.6317,
+   6.4098,
+   6.5698,
    "te"
   ],
   [
-   5.6317,
-   5.8317,
+   6.5698,
+   6.7698,
    "acaba"
   ],
   [
-   5.8317,
-   6.0117,
+   6.7698,
+   6.9498,
    "de"
   ],
   [
-   6.0117,
-   6.3117,
+   6.9498,
+   7.2498,
    "costar"
   ],
   [
-   6.3117,
-   6.4917,
+   7.2498,
+   7.3965,
    "treinta"
   ],
   [
-   6.4917,
-   6.6717,
+   7.3965,
+   7.5431,
    "y"
   ],
   [
-   6.6717,
-   6.8517,
+   7.5431,
+   7.6898,
    "cinco"
   ],
   [
-   6.8517,
-   7.2917,
+   7.6898,
+   8.2698,
    "dólares"
   ],
   [
-   7.2917,
-   7.5117,
+   8.2698,
+   8.4898,
    "de"
   ],
   [
-   7.5117,
-   8.8317,
+   8.4898,
+   9.5898,
    "sobregiro."
   ],
   [
-   8.8317,
-   9.0517,
+   9.5898,
+   9.7498,
    "Y"
   ],
   [
-   9.0517,
-   9.1717,
+   9.7498,
+   9.8698,
    "si"
   ],
   [
-   9.1717,
-   9.3717,
+   9.8698,
+   10.0498,
    "ese"
   ],
   [
-   9.3717,
-   9.6117,
+   10.0498,
+   10.2098,
    "día"
   ],
   [
-   9.6117,
-   9.9917,
+   10.2098,
+   10.6298,
    "hiciste"
   ],
   [
-   9.9917,
-   10.2317,
+   10.6298,
+   10.8298,
    "varias"
   ],
   [
-   10.2317,
-   10.6717,
+   10.8298,
+   11.3298,
    "compras"
   ],
   [
-   10.6717,
-   11.1717,
+   11.3298,
+   11.8898,
    "chiquitas,"
-  ],
-  [
-   11.7717,
-   11.9917,
-   "muchos"
-  ],
-  [
-   11.9917,
-   12.5117,
-   "bancos"
   ]
  ]
 }

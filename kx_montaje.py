@@ -35,7 +35,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parent
 MG = ROOT / "motion_graphics"
 KX = MG / "src" / "kx"
-PILOT = ROOT / "output" / "2026-11-21-el-banco-no-te-bloque-la-compra-por-erro"
+PILOT = ROOT / "output" / "2026-11-29-kx-piloto-sobregiro"  # voz del guion aprobado (Fase 8)
 GUION = ROOT / "scripts" / "korex-sobregiro-cortesia.json"
 EVID = ROOT / "misiones" / "evidencia" / "0001-fase4"
 EVID_ANIMATIC = ROOT / "misiones" / "evidencia" / "0001-fase6"
@@ -66,9 +66,13 @@ PLAN_SOBREGIRO = [
 ]
 # Tablero 1: el gesto de la casa otra vez (mito → X → verdad) sobre la escena 8.
 BOARD_1 = [
-    {"id": "mito2", "kind": "text", "text": "SOBREGIRO", "cue": ["apagarlo", 1], "x": 120, "y": 420, "cap": 84, "ink": "ink", "idea": 0},
-    {"id": "tache2", "kind": "x", "ref": "mito2", "cue": ["llama", 1], "ink": "debt", "idea": 0},
-    {"id": "verdad2", "kind": "text", "text": "DECLINAR", "cue": ["declinar", 1], "x": 120, "y": 600, "cap": 84, "ink": "ink", "idea": 0},
+    # 29 nov (revisión cuadro por cuadro): con SOBREGIRO en «apagarlo» y la X en «llama» la
+    # mano iba a ×13 y ×18 (la X tenía 120 ms antes de DECLINAR) y el marcador volaba 600
+    # px por cuadro. SOBREGIRO entra al abrir la escena («mayoría») y se tacha en «apagarlo».
+    # Bajado 60 px: el chip «SIGUE A TADEO» (CTA, desde el 70 %) tocaba SOBREGIRO.
+    {"id": "mito2", "kind": "text", "text": "SOBREGIRO", "cue": ["mayoria", 1], "x": 120, "y": 480, "cap": 84, "ink": "ink", "idea": 0},
+    {"id": "tache2", "kind": "x", "ref": "mito2", "cue": ["apagarlo", 1], "ink": "debt", "idea": 0},
+    {"id": "verdad2", "kind": "text", "text": "DECLINAR", "cue": ["declinar", 1], "x": 120, "y": 660, "cap": 84, "ink": "ink", "idea": 0},
 ]
 TRANS = {"heroe": "flash", "giro": "flash"}  # el resto, barrido de tinta
 
@@ -129,7 +133,10 @@ def resolve_board(spec: list[dict], words: list, t0: float, t1: float) -> list[d
     import kx_pizarra as kp
 
     sl = kp.words_slice(words, t0, t1)
-    return [{**el, "startMs": kp.cue_ms(sl, el["cue"]) + round(t0 * 1000)} for el in spec]
+    out = [{**el, "startMs": kp.cue_ms(sl, el["cue"]) + round(t0 * 1000)} for el in spec]
+    last = max(out, key=lambda e: e["startMs"])
+    last["untilMs"] = round(t1 * 1000)  # el último acaba antes del corte de su escena
+    return out
 
 
 def build_manifest(data: dict, words: list, voice_rel: str, plan: list[dict] | None = None) -> dict:
@@ -172,6 +179,9 @@ def build_manifest(data: dict, words: list, voice_rel: str, plan: list[dict] | N
     used = sorted({s["board"] for s in scenes if s["kind"] == "pizarra"})
     for b in used:
         if b == 0:
+            malos = kp.check_cuenta(kp.SPEC, " ".join(w[2] for w in words))
+            if malos:  # la matemática de la pizarra se comprueba antes de renderizar
+                raise ValueError("; ".join(malos))
             boards.append({"seed": SEED, "elements": resolve_board(kp.SPEC, words, kp.T0, kp.T1)})
         else:
             sc = [s for s in scenes if s.get("board") == b]
