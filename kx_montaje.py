@@ -331,7 +331,7 @@ def main() -> int:
         # el tramo no contiene las 6 plantillas ni el bucle: solo lo que se puede medir en él
         report["tramo"] = list(tramo)
         for name, fn in (("palette", lambda: check_palette_escenas(video, m, lay, t_off=tramo[0])),
-                         ("safe_zone", lambda: kx_gate.check_safe_zone(video))):
+                         ("safe_zone", lambda: kx_gate.check_safe_zone(video, manifest=m))):
             f, info = fn()
             fails += f
             report[name] = info
@@ -367,7 +367,7 @@ def main() -> int:
     sheet.append(still(props, cs, out / "plantilla_cta.png"))
     for name, fn in (("palette_still", lambda: kx_gate.check_palette_image(sheet[3], [])),
                      ("palette", lambda: check_palette_escenas(video, m, lay)),
-                     ("safe_zone", lambda: kx_gate.check_safe_zone(video))):
+                     ("safe_zone", lambda: kx_gate.check_safe_zone(video, manifest=m))):
         f, info = fn()
         fails += f
         report[name] = info

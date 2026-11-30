@@ -1,11 +1,12 @@
 // Las 6 plantillas de KoreX + el overlay de CTA (Misión 0001, Fase 4).
 // Lenguaje nuevo: PAPER como escenario, INK como línea, DEBT solo en la cifra
-// del héroe y en la X de la pizarra. Nada oscuro sale de la zona segura (el
-// negativo del giro es una tarjeta del tamaño exacto de la caja).
+// del héroe y en la X de la pizarra. Ningún TEXTO sale de la zona segura; los
+// fondos sí van a sangre (el giro es negativo de borde a borde, 29 nov 2026:
+// la tarjeta del tamaño de la caja se leía como «una pantalla dentro de la pantalla»).
 // Dónde va Tadeo y dónde puede haber rojo: layout.js (lo comprueban los tests).
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { DEBT, INK, PAPER, SAFE, SPRING, TYPE } from "../tokens";
+import { DEBT, HEIGHT, INK, PAPER, SAFE, SPRING, TYPE, WIDTH } from "../tokens";
 import { DISPLAY_FAMILY } from "../fonts";
 import { Tadeo } from "../tadeo/Tadeo.jsx";
 import { Pizarra } from "../KxPizarra";
@@ -106,8 +107,7 @@ export const Giro = ({ text, dur = 0 }) => {
   const k = 1 + 0.25 * (1 - spring({ frame, fps, config: SPRING.ACENTO })) + push + pulso;
   const shake = frame < 6 ? Math.round(Math.sin(frame * 2.7) * 8 * (1 - frame / 6)) : 0;
   return (
-    <AbsoluteFill style={{ background: PAPER }}>
-      <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top, width: SAFE.width, height: SAFE.height, background: INK }} />
+    <AbsoluteFill style={{ background: INK }}>
       <Titulo text={text} color={PAPER} size={104} top={SAFE.top + GIRO_TEXT.pad} height={SAFE.height - 240 - 2 * GIRO_TEXT.pad}
         style={{ transform: `translateX(${shake}px) scale(${k})` }} />
     </AbsoluteFill>
@@ -152,12 +152,12 @@ export const CtaOverlay = ({ text = "SIGUE A TADEO", dur }) => {
 };
 
 // TRANSICIONES OFICIALES (2 de las 3 de BRANDING_KOREX §6; el iris queda fuera, C4).
-// Barrido de tinta: una banda INK cruza la zona segura en 10 frames (corte en el centro).
+// Barrido de tinta: una banda INK cruza el cuadro entero en 10 frames (corte en el centro).
 export const BARRIDO_FRAMES = 10;
-// Borde de tinta irregular (fijo: semilla constante) y ease-in-out; recortado a
-// la zona segura porque el gate no admite oscuro fuera de ella (crítica F4).
+// Borde de tinta irregular (fijo: semilla constante) y ease-in-out; a sangre
+// (el gate salta estos cuadros: kx_gate.zonas_sangre).
 const BORDE = Array.from({ length: 49 }, (_, k) => {
-  const y = (k / 48) * SAFE.height;
+  const y = (k / 48) * HEIGHT;
   const dx = 40 * Math.sin(k * 0.55) + 18 * Math.sin(k * 1.9 + 1) + 6 * Math.sin(k * 4.1);
   return [dx, y];
 });
@@ -165,13 +165,13 @@ export const BarridoTinta = () => {
   const frame = useCurrentFrame();
   const u = interpolate(frame, [0, BARRIDO_FRAMES], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
-  const W = SAFE.width + 240;
-  const lead = -120 + e * (SAFE.width + 240) * 2; // borde delantero
+  const W = WIDTH + 240;
+  const lead = -120 + e * (WIDTH + 240) * 2; // borde delantero
   const tail = lead - W; // borde trasero
   const edge = (x0, dir) => BORDE.map(([dx, y]) => `${(x0 + dir * dx).toFixed(1)} ${y.toFixed(1)}`);
   const d = `M${edge(tail, -1).join(" L")} L${edge(lead, 1).reverse().join(" L")} Z`;
   return (
-    <svg style={{ position: "absolute", left: SAFE.left, top: SAFE.top, overflow: "hidden" }} width={SAFE.width} height={SAFE.height}>
+    <svg style={{ position: "absolute", left: 0, top: 0, overflow: "hidden" }} width={WIDTH} height={HEIGHT}>
       <path d={d} fill={INK} />
     </svg>
   );

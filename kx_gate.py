@@ -7,7 +7,7 @@
 Todas miran el MP4 renderizado, no lo que el generador dice que hizo:
   check_palette     barrido de color: solo INK/PAPER/DEBT y sus mezclas,
                     DEBT ≤8 % por frame, cero color en las cajas de personaje.
-  check_safe_zone   nada oscuro (texto/trazo) fuera de la caja 840×960.
+  check_safe_zone   ningún texto/trazo fuera de la caja 888×1264 (fondos a sangre aparte).
   check_whisper     transcribe el clip renderizado y confirma el texto de
                     cada página del karaoke y su ventana de tiempo.
   contact_sheet     hoja de contacto con la zona segura dibujada.
@@ -148,14 +148,39 @@ def check_palette_image(png: Path, char_boxes: list[dict], tol: float = 6.0) -> 
             {"off_palette": round(off, 6), "debt": round(debt, 4), "char_color_fraction": round(c / max(a, 1), 6)})
 
 
-def check_safe_zone(video: Path, fps: float = 6, dark: int = 120) -> tuple[list[str], dict]:
+def zonas_sangre(manifest: dict | None, barrido: int = 10, margen: int = 2) -> tuple[list, list]:
+    """Tramos (s) donde el FONDO va a sangre: `tinta` = escenas en negativo (giro), donde
+    el texto es claro; `salta` = ventanas del barrido de tinta, que cruza el cuadro entero."""
+    if not manifest:
+        return [], []
+    fps = manifest["fps"]
+    tinta, salta = [], []
+    for s in manifest["scenes"]:
+        if s["kind"] == "giro":
+            tinta.append(((s["from"] + margen) / fps, (s["from"] + s["dur"] - margen) / fps))
+            salta += [((s["from"] - margen) / fps, (s["from"] + margen) / fps),
+                      ((s["from"] + s["dur"] - margen) / fps, (s["from"] + s["dur"] + margen) / fps)]
+        if s.get("trans") == "barrido":
+            salta.append(((s["from"] - barrido / 2 - margen) / fps, (s["from"] + barrido / 2 + margen) / fps))
+    return tinta, salta
+
+
+def check_safe_zone(video: Path, fps: float = 6, dark: int = 120, manifest: dict | None = None) -> tuple[list[str], dict]:
+    """Ningún texto/trazo fuera de la zona segura. Con `manifest`, los fondos a sangre no
+    cuentan: en el giro (negativo) se busca texto CLARO fuera de la caja, y los cuadros
+    del barrido se saltan."""
     x0, y0, x1, y1 = (v // 2 for v in SAFE)
+    tinta, salta = zonas_sangre(manifest)
+    dentro = lambda t, zs: any(a <= t <= b for a, b in zs)
     worst = 0.0
-    for _, img in _frames(video, fps):
+    for t, img in _frames(video, fps):
+        if dentro(t, salta):
+            continue
         lum = img.mean(axis=2)
         mask = np.ones(lum.shape, bool)
         mask[y0:y1, x0:x1] = False
-        worst = max(worst, float((lum[mask] < dark).mean()))
+        texto = lum[mask] > 255 - dark if dentro(t, tinta) else lum[mask] < dark
+        worst = max(worst, float(texto.mean()))
     fails = [f"texto/trazo fuera de la zona segura: {worst:.3%}"] if worst > 0.0005 else []
     return fails, {"dark_outside_safe_max": round(worst, 6)}
 
@@ -471,12 +496,13 @@ def hoja_de_poses(dst: Path, carpeta: Path = POSES_DIR) -> tuple[Path, dict]:
     return dst, usadas
 
 
-def _color(video: Path, animatic: bool = False) -> tuple[list[str], dict]:
+def _color(video: Path, animatic: bool = False, props: Path | None = None) -> tuple[list[str], dict]:
     f1, i1 = check_palette(video, [])
     if animatic:  # 270×480 CRF 28: el ruido del códec no es otro color; el rojo DEBT sí se sigue midiendo
         i1["off_palette_informativo"] = [x for x in f1 if "fuera de paleta" in x]
         f1 = [x for x in f1 if "fuera de paleta" not in x]
-    f2, i2 = check_safe_zone(video)
+    man = (json.loads(Path(props).read_text(encoding="utf-8")).get("manifest") if props else None)
+    f2, i2 = check_safe_zone(video, manifest=man)
     return f1 + f2, {**i1, **i2, "nota": "sin manifest no hay cajas de personaje: el color dentro de la caja "
                      "del personaje lo mide kx_montaje con el layout"}
 
@@ -506,7 +532,7 @@ def gate_dia0(video: Path, out: Path, words: list | None, guion: dict | None, tr
         return f, info
 
     run("sincronia", sync)
-    run("color", lambda: _color(video, animatic))
+    run("color", lambda: _color(video, animatic, props))
     run("movimiento", lambda: check_movimiento(video))
     run("bucle", lambda: _bucle(video, animatic))
     run("sonido", lambda: check_sonido(video, pr, box["s"]["cobertura"], animatic))

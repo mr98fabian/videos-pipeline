@@ -28,10 +28,10 @@ export const poseAprobada = (pose) => {
 // Los pies quedan en y = 1220, encima de la franja del karaoke (y 1240-1480):
 // el karaoke nunca se lee sobre las piernas de Tadeo.
 export const SITIOS = {
-  hook: { x: 492, y: 1220, escala: 1.0, poses: POSES_APROBADAS },
-  tadeo: { x: 492, y: 1220, escala: 1.1, poses: POSES_APROBADAS },
+  hook: { x: 492, y: 1225, escala: 1.08, poses: POSES_APROBADAS },
+  tadeo: { x: 504, y: 1225, escala: 1.3, poses: POSES_APROBADAS },
   heroe: { x: 730, y: 1220, escala: 0.44, poses: ["asombro"] },
-  cierre: { x: 492, y: 1220, escala: 1.0, poses: POSES_APROBADAS },
+  cierre: { x: 492, y: 1225, escala: 1.08, poses: POSES_APROBADAS },
 };
 
 // Texto de las plantillas (px). El hook y el cierre escriben la misma tarjeta.
