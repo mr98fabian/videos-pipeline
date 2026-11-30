@@ -11,3 +11,9 @@
 | 6 | Construir el trazador de láminas (`kx_lamina.py`) | aprobada — fusionada en `master` (PR #12, 27 nov 2026, orden de Fabian); 5 de 9 en el rig y por defecto en KOREX | `feat/trazador-laminas` |
 | 7 | STYLE.md único: una sola guía de estilo canónica | en-auditoria | `docs/style-unico` |
 | 8 | Método de guiones Tonyshev documentado | en-auditoria | `docs/metodo-guiones-tonyshev` |
+| 1·F4 | Misión 1, Fase 4: plantillas y montaje (`0001-fase4-plantillas.md`) | en-auditoria | `feat/sistema-videos-korex-fase4` |
+| 1·F5 | Misión 1, Fase 5: sonido (`0001-fase5-sonido.md`) | en-auditoria | `feat/sistema-videos-korex-fase5` |
+| 1·F6 | Misión 1, Fase 6: modo animatic (`0001-fase6-animatic.md`) | en-auditoria | `feat/sistema-videos-korex-fase6` |
+| 9 | C4: dos transiciones oficiales (decisión Fabian 29 nov) | en-auditoria | `docs/c4-dos-transiciones` |
+| 10 | Guion piloto 58 s + pizarra corta (decisiones C5 y mano) | en-auditoria | `docs/guion-piloto-58s` |
+| 11 | Re-medición del tono del trazador (decisión ≈0,70) | en-auditoria | `fix/tono-oscuro-trazador` |

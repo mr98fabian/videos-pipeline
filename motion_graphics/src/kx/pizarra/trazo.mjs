@@ -70,8 +70,10 @@ export const MANO = {
   thinning: 0.65, // cuánto adelgaza la velocidad (0 = ancho fijo)
   taperIn: 3, // px de punta al apoyar (fieltro romo, crítica F3 #3)
   taperOut: 5, // px de punta al levantar
-  liftMs: 45, // marcador en el aire entre trazos
+  liftMs: 80, // marcador en el aire entre trazos: SIN escalar (Fase 4, crítica F3 #2)
   slant: 0.07, // inclinación de la mano (shear)
+  joinPx: 4, // un trazo que empieza a menos de esto del anterior sigue sin levantar
+  maxScale: 3, // por encima, la mano corre más que una persona: aviso de guion (crítica F3 #1)
 };
 
 // ------------------------------------------------------ alfabeto de un trazo
@@ -102,6 +104,10 @@ export const GLYPHS = {
   },
   C: { w: 6.5, s: [arc(3.4, 5, 3.2, 5, -40, -320, 22)] },
   D: { w: 6.5, s: [[[0, 0], [0, 10]], cat([[0, 0], [2.2, 0]], arc(2.2, 5, 4.2, 5, -90, 90, 18), [[0, 10]])] },
+  G: { w: 6.5, s: [cat(arc(3.4, 5, 3.2, 5, -30, -320, 22), [[6.4, 5.6], [3.8, 5.6]])] },
+  I: { w: 1, s: [[[0.5, 0], [0.5, 10]]] },
+  N: { w: 6.5, s: [[[0, 10], [0, 0], [6.5, 10], [6.5, 0]]] },
+  T: { w: 6, s: [[[0, 0], [6, 0]], [[3, 0], [3, 10]]] },
   E: { w: 5.5, s: [[[5.5, 0], [0, 0], [0, 10], [5.5, 10]], [[0, 5], [4.2, 5]]] },
   L: { w: 5, s: [[[0, 0], [0, 10], [5, 10]]] },
   M: { w: 7.5, s: [[[0, 10], [0.3, 0], [3.75, 6.5], [7.2, 0], [7.5, 10]]] },
@@ -372,19 +378,29 @@ export function prepareBoard(elements, seed) {
     // horario: los trazos en orden, con el marcador en el aire entre trazos.
     // Si la escritura natural no cabe antes del siguiente elemento, la mano se
     // acelera (escala de tiempo) en vez de pisar la siguiente palabra.
-    const natural = strokes.reduce((a, st) => a + st.duration, 0) + MANO.liftMs * Math.max(0, strokes.length - 1);
+    // El aire entre trazos (liftMs) NO se escala: la mano acelera el trazo, no
+    // el viaje del marcador (Fase 4). El presupuesto lo descuenta antes.
+    // Un trazo que arranca donde acabó el anterior (la B, la D) no levanta el
+    // marcador: la mano sigue. Los demás huecos son aire de liftMs.
+    const lifts = strokes.map((st, j) => {
+      if (j === 0) return 0;
+      const pe = strokes[j - 1].p[strokes[j - 1].p.length - 1], ps = st.p[0];
+      return Math.hypot(ps[0] - pe[0], ps[1] - pe[1]) <= MANO.joinPx ? 0 : MANO.liftMs;
+    });
+    const ink = strokes.reduce((a, st) => a + st.duration, 0);
+    const air = lifts.reduce((a, v) => a + v, 0);
+    const natural = ink + air;
     const next = sorted.find((o) => o.startMs > el.startMs);
     const budget = next ? next.startMs - el.startMs - 80 : Infinity;
-    const scale = Math.max(1, natural / Math.max(1, budget));
+    const scale = Math.max(1, ink / Math.max(1, budget - air));
     let cur = 0;
-    const sched = strokes.map((st) => {
+    const sched = strokes.map((st, j) => {
+      cur += lifts[j];
       const t0 = cur;
       cur += st.duration / scale;
-      const t1 = cur;
-      cur += MANO.liftMs / scale;
-      return { t0, t1 };
+      return { t0, t1: cur, lift: lifts[j] };
     });
-    const item = { ...el, strokes, sched, scale, natural, endMs: el.startMs + cur - MANO.liftMs / scale, bbox: bboxOf(skel) };
+    const item = { ...el, strokes, sched, scale, natural, budget, endMs: el.startMs + cur, bbox: bboxOf(skel) };
     byId[el.id] = item;
     out.push(item);
   }
@@ -423,4 +439,68 @@ export function widthStats(board) {
     const mn = Math.min(...all), mx = Math.max(...all);
     return { id: el.id, wMin: Math.round(mn * 100) / 100, wMax: Math.round(mx * 100) / 100, ratio: Math.round((mn / mx) * 1000) / 1000 };
   });
+}
+
+// ------------------------------------------------------- sprite del marcador
+// Dónde está la punta del rotulador en el instante ms (Fase 4, crítica F3 #2).
+//  down: true  → apoyado, en la cabeza del trazo que se dibuja.
+//  down: false → en el aire: entre trazos (liftMs, sin escalar), esperando
+//                tras un elemento o viajando al siguiente (≤ MARKER.travelMs
+//                antes de su palabra). null = retirado (hueco > MARKER.retireMs).
+// Función pura del tiempo: determinista como el resto del motor.
+export const MARKER = { travelMs: 300, retireMs: 1500, lift: 1 };
+
+function headAt(st, tl) {
+  const { p, t } = st;
+  if (tl <= 0) return p[0];
+  if (tl >= st.duration) return p[p.length - 1];
+  let k = 0;
+  while (k + 1 < p.length && t[k + 1] <= tl) k++;
+  const f = Math.min(1, (tl - t[k]) / Math.max(1e-6, t[k + 1] - t[k]));
+  return [p[k][0] + (p[k + 1][0] - p[k][0]) * f, p[k][1] + (p[k + 1][1] - p[k][1]) * f];
+}
+const ease = (u) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, u)))) / 2;
+const lerp2 = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+const r1 = (v) => Math.round(v * 10) / 10;
+
+export function markerAt(board, ms) {
+  const els = [...board].sort((a, b) => a.startMs - b.startMs);
+  if (!els.length || ms < els[0].startMs - MARKER.travelMs) return null;
+  const startOf = (el) => el.strokes[0].p[0];
+  const endOf = (el) => { const st = el.strokes[el.strokes.length - 1]; return st.p[st.p.length - 1]; };
+  for (let i = 0; i < els.length; i++) {
+    const el = els[i];
+    const local = ms - el.startMs;
+    if (local >= 0 && ms <= el.endMs) {
+      for (let j = 0; j < el.strokes.length; j++) {
+        const { t0, t1 } = el.sched[j];
+        if (local >= t0 && local <= t1) {
+          const [x, y] = headAt(el.strokes[j], (local - t0) * el.scale);
+          return { x: r1(x), y: r1(y), down: true };
+        }
+        const nx = el.sched[j + 1];
+        if (nx && local > t1 && local < nx.t0) {
+          const st = el.strokes[j];
+          const a = st.p[st.p.length - 1], b = el.strokes[j + 1].p[0];
+          const [x, y] = lerp2(a, b, ease((local - t1) / (nx.t0 - t1)));
+          return { x: r1(x), y: r1(y), down: false };
+        }
+      }
+    }
+    const nxt = els[i + 1];
+    if (ms > el.endMs && (!nxt || ms < nxt.startMs)) {
+      const gap = nxt ? nxt.startMs - el.endMs : Infinity;
+      if (gap > MARKER.retireMs) {
+        if (ms - el.endMs < 400) return { x: r1(endOf(el)[0]), y: r1(endOf(el)[1]), down: false };
+        if (nxt && nxt.startMs - ms <= MARKER.travelMs) return { x: r1(startOf(nxt)[0]), y: r1(startOf(nxt)[1]), down: false };
+        return null;
+      }
+      const tr = Math.min(MARKER.travelMs, gap);
+      const u = nxt ? ease(1 - (nxt.startMs - ms) / tr) : 0;
+      const [x, y] = nxt ? lerp2(endOf(el), startOf(nxt), u) : endOf(el);
+      return { x: r1(x), y: r1(y), down: false };
+    }
+    if (i === 0 && ms < el.startMs) return { x: r1(startOf(el)[0]), y: r1(startOf(el)[1]), down: false };
+  }
+  return null;
 }

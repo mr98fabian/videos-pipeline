@@ -140,12 +140,13 @@ promesa que se pueda leer.
 
 ## 6. Transiciones y sonido
 
-Tres cortes **duros** rotando, nunca fundidos lentos, cada uno con su propio
+> Nota (C4, 2026-11-29): el iris queda fuera por decisión de Fabian y se quitó también del código legacy (`KorexVideo.jsx`); solo son oficiales el barrido de tinta y el flash-cut (ver STYLE.md, conflicto C4).
+
+Dos cortes **duros** rotando, nunca fundidos lentos, cada uno con su propio
 golpe de foley:
 
 | Transición | Sonido |
 |---|---|
-| Iris (cierra y abre) | `whoosh` |
 | Barrido de tinta | `paper` |
 | Flash-cut blanco | `impact` |
 
