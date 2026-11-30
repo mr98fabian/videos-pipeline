@@ -1,0 +1,97 @@
+{
+  "tramo": [
+    6.0,
+    18.0
+  ],
+  "duracion_s": 12.0,
+  "musica": "Barroom Ballet.mp3",
+  "cadena": {
+    "musica_vol": 0.06,
+    "musica_base": "pista normalizada a -14 LUFS antes de aplicar musica_vol (así 0,06 no depende de lo fuerte que venga el mp3)",
+    "sfx_bus_vol": 1.0,
+    "formato": "AAC 192k 48 kHz",
+    "ducking_musica": "sidechaincompress thr 0.03 ratio 8 atk 50 ms rel 300 ms",
+    "ducking_sfx": "sidechaincompress thr 0.03 ratio 4 atk 5 ms rel 200 ms",
+    "master": "loudnorm 2 pasadas I=-14.0 TP=-1.0 LRA=11.0"
+  },
+  "master": {
+    "objetivo_lufs": -14.0,
+    "objetivo_tp_dbtp": -1.0,
+    "tolerancia_lufs": 1.0,
+    "pasada1": {
+      "input_i": "-20.46",
+      "input_tp": "-4.78",
+      "input_lra": "2.30",
+      "input_thresh": "-31.15",
+      "target_offset": "0.84"
+    },
+    "techo_aplicado_dbtp": -1.2,
+    "intentos": 2,
+    "medido_en": "video.mp4 (ebur128)",
+    "lufs_integrado": -14.4,
+    "true_peak_dbtp": -1.1,
+    "lra": 2.4,
+    "ok_lufs": true,
+    "ok_true_peak": true
+  },
+  "ducking": {
+    "musica_cruda_rms_db": -44.8,
+    "ventanas_con_voz": 76,
+    "ventanas_sin_voz": 22,
+    "atenuacion_db_mediana": 10.2,
+    "musica_con_voz_db": -57.4,
+    "musica_sin_voz_db": -44.5,
+    "musica_sin_menos_con_db": 12.9,
+    "params": {
+      "threshold": 0.03,
+      "ratio": 8,
+      "attack_ms": 50,
+      "release_ms": 300
+    }
+  },
+  "beats": [
+    {
+      "beat": "heroe",
+      "escena": 3,
+      "momento_tramo_s": 5.1,
+      "momento_video_s": 11.1
+    }
+  ],
+  "beats_fuera_del_tramo": [
+    {
+      "beat": "giro",
+      "escena": 5,
+      "momento_video_s": 21.4
+    }
+  ],
+  "sfx": [
+    {
+      "sfx": "riser",
+      "rol": "anticipo",
+      "beat": "heroe",
+      "escena": 3,
+      "t_tramo_s": 4.35,
+      "t_video_s": 10.35,
+      "fin_tramo_s": 4.95,
+      "momento_tramo_s": 5.1,
+      "gain": 0.4
+    },
+    {
+      "sfx": "pop",
+      "rol": "golpe",
+      "beat": "heroe",
+      "escena": 3,
+      "t_tramo_s": 5.1,
+      "t_video_s": 11.1,
+      "fin_tramo_s": 5.24,
+      "momento_tramo_s": 5.1,
+      "gain": 0.6
+    }
+  ],
+  "sfx_vs_voz": {
+    "windows_with_both": 6,
+    "sfx_vs_voice_db_max": -11.8,
+    "sfx_vs_voice_db_median": -18.3,
+    "sfx_peak_dbfs": -20.6
+  }
+}
