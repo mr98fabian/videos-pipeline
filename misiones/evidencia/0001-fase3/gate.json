@@ -5,9 +5,9 @@
     18.0
   ],
   "determinismo": {
-    "hash_run1": "9163e98b71362d9a9a443e4dec53595b3d04897b3c8929145454840f524ddd55",
-    "hash_run2": "9163e98b71362d9a9a443e4dec53595b3d04897b3c8929145454840f524ddd55",
-    "hash_seed_plus_1": "e6693556c7d67003d4cc539dd191a82a950eb94bbd1c686bdffc2a09b9a96522"
+    "hash_run1": "e2bd2cdd27dc89eddcecb03f62ba59bf6e1af7a29d37b09a560f9d60fe369813",
+    "hash_run2": "e2bd2cdd27dc89eddcecb03f62ba59bf6e1af7a29d37b09a560f9d60fe369813",
+    "hash_seed_plus_1": "6aaba55c2c8ee633fbe069b9c873fdca631ed8e38bae8a1f8081da3fc293a179"
   },
   "sincronia": [
     {
@@ -38,8 +38,8 @@
       "id": "arrastre",
       "word": "arrastre",
       "word_ms": 5890,
-      "first_stroke_ms": 5900,
-      "delta_ms": 10,
+      "first_stroke_ms": 5933,
+      "delta_ms": 43,
       "ok": true
     },
     {
@@ -84,9 +84,9 @@
     },
     {
       "id": "tache",
-      "wMin": 8.71,
-      "wMax": 11.31,
-      "ratio": 0.77
+      "wMin": 8.8,
+      "wMax": 11.33,
+      "ratio": 0.777
     },
     {
       "id": "verdad",
@@ -102,15 +102,15 @@
     },
     {
       "id": "cargo",
-      "wMin": 10.1,
-      "wMax": 12.77,
-      "ratio": 0.791
+      "wMin": 9.95,
+      "wMax": 13.27,
+      "ratio": 0.75
     },
     {
       "id": "subraya",
-      "wMin": 10.19,
-      "wMax": 12.2,
-      "ratio": 0.835
+      "wMin": 10.24,
+      "wMax": 12.4,
+      "ratio": 0.826
     },
     {
       "id": "total",
@@ -127,10 +127,10 @@
   ],
   "escala_mano": {
     "mito": 1.183,
-    "tache": 2.263,
+    "tache": 2.49,
     "verdad": 2.941,
     "arrastre": 1,
-    "cargo": 1.341,
+    "cargo": 1.115,
     "subraya": 1,
     "total": 1.125,
     "veces": 1
@@ -141,14 +141,14 @@
     "completo": 359
   },
   "palette_still": {
-    "off_palette": 2.5e-05,
+    "off_palette": 2.7e-05,
     "debt": 0.0054,
     "char_color_fraction": 0.0
   },
   "palette": {
     "frames": 72,
-    "off_palette_max": 0.000378,
-    "debt_max": 0.0062,
+    "off_palette_max": 0.000303,
+    "debt_max": 0.0063,
     "char_color_fraction": 0.0
   },
   "safe_zone": {

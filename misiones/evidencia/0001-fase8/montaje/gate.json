@@ -1,9 +1,9 @@
 {
-  "render_s": 111.7,
+  "render_s": 182.5,
   "frames": 1785,
   "duracion_s": 59.5,
   "sonido": {
-    "lufs": -14.6,
+    "lufs": -14.5,
     "true_peak_dbtp": -1.1,
     "ducking_db": 10.0,
     "sfx": 4,
@@ -70,8 +70,8 @@
   },
   "palette": {
     "frames": 357,
-    "off_palette_max": 0.000341,
-    "debt_max": 0.0366,
+    "off_palette_max": 0.000367,
+    "debt_max": 0.0365,
     "char_color_fraction": 0.0,
     "char_box_area_px": 53318483
   },

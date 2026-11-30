@@ -13,6 +13,13 @@ Todas miran el MP4 renderizado, no lo que el generador dice que hizo:
   contact_sheet     hoja de contacto con la zona segura dibujada.
 Fase 7 (umbrales y su fuente en kx_gate_logica.py): duración, sincronía con el TTS,
 movimiento, bucle, sonido y hoja de poses; `gate_dia0()` las reúne.
+Revisión cuadro por cuadro (29 nov, correcciones C1-C3 de la auditoría del piloto):
+  karaoke           en CADA cuadro con karaoke, la franja (y 1008-1248) y su texto no
+                    pueden ser del mismo tono (falla con el segundo y el cuadro).
+  marcador          con --props: la punta del rotulador no salta entre cuadros
+                    consecutivos más de lo que puede viajar, ni aparece opaca de golpe.
+  cuenta            cada ecuación de la pizarra cierra con los números del guion
+                    (kx_pizarra.check_cuenta; también corre antes de renderizar).
 """
 from __future__ import annotations
 
@@ -195,6 +202,128 @@ def check_whisper(video: Path, pages: list[dict], model_size: str = "small",
                    "word_drift_ms_median": int(np.median(d)), "word_drift_ms_p90": int(np.percentile(d, 90))}
 
 
+def _media_local(a: np.ndarray, r: int) -> np.ndarray:
+    """Media en una ventana (2r+1)² con imagen integral (numpy puro, sin OpenCV)."""
+    p = np.pad(a, r + 1, mode="edge").cumsum(0).cumsum(1)
+    k = 2 * r + 1
+    s = p[k:, k:] - p[:-k, k:] - p[k:, :-k] + p[:-k, :-k]
+    return s[: a.shape[0], : a.shape[1]] / (k * k)
+
+
+def mascara_texto(band: np.ndarray) -> np.ndarray:
+    """Píxeles de texto de la franja: los que se apartan del tono de fondo DE SU ENTORNO (PAPER
+    si la media local es clara, INK si es oscura), no del de la franja entera. Así un barrido
+    de tinta a medio pasar no vuelve «texto» medio fondo, y el halo junto a una letra no cuenta."""
+    ink, paper = float(np.mean(INK)), float(np.mean(PAPER))
+    fondo = np.where(_media_local(band, L.CONTRASTE_RADIO) >= (ink + paper) / 2, paper, ink)
+    return np.abs(band - fondo) >= L.CONTRASTE_DELTA
+
+
+def paginas_por_cuadro(captions: list[dict], n: int, fps: float) -> list[int]:
+    """Letras de la página del karaoke en pantalla en cada cuadro (0 = sin karaoke), con
+    la misma paginación y los mismos límites de tiempo que KxCaptions.jsx."""
+    import kx_captions
+    pages = kx_captions.paginate(captions)
+    out = [0] * n
+    for i, p in enumerate(pages):
+        a = round(p["startMs"] / 1000 * fps)
+        b = round(pages[i + 1]["startMs"] / 1000 * fps) if i + 1 < len(pages) else round(p["endMs"] / 1000 * fps) + int(fps)
+        for f in range(max(0, a), min(n, b)):
+            out[f] = sum(len(t["text"].strip()) for t in p["tokens"])
+    return out
+
+
+def check_karaoke(video: Path, words: list | None, props: Path | None = None,
+                  fps: float = 30.0) -> tuple[list[str], dict]:
+    """En CADA cuadro con karaoke se mide cuánto texto se ve en la franja y se compara con
+    lo que ocupa su página. Sin el último cuadro (el frame 0 del hook: el bucle)."""
+    import kx_captions
+    if props is not None:
+        p = json.loads(Path(props).read_text(encoding="utf-8"))
+        captions = (p.get("manifest") or p)["captions"]
+    elif words:
+        captions = kx_captions.from_tts(words)
+    else:
+        return ["sin --words ni --props no se sabe qué dice el karaoke en cada cuadro"], {}
+    dur = probe(video)["dur"]
+    n = int(round(dur * fps))
+    esperadas = paginas_por_cuadro(captions, n, fps)
+    y0, y1 = CAPTION_BAND
+    x0, x1 = SAFE[0], SAFE[2]
+    muestras: list[tuple[int, float, int]] = []
+    for k, (t, img) in enumerate(_frames(video, fps, scale=1)):
+        if k >= n - 1 or not esperadas[k]:
+            continue
+        mask = mascara_texto(img[y0:y1, x0:x1].astype(np.float32).mean(axis=2))
+        muestras.append((k, float(mask.sum()), esperadas[k]))
+    return L.check_contraste(muestras, fps)
+
+
+_PISTA_JS = r"""
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+const [trazo, propsPath] = process.argv.slice(2);
+const { prepareBoard, markerAt, MARKER, MANO } = await import(pathToFileURL(trazo).href);
+const p = JSON.parse(readFileSync(propsPath, "utf-8"));
+const m = p.manifest || p;
+const pistas = [], escalas = [], vistos = new Set();
+for (const s of m.scenes.filter((s) => s.kind === "pizarra")) {
+  const b = m.boards[s.board];
+  const board = prepareBoard(b.elements, b.seed);
+  const pista = [];
+  for (let f = s.from; f < s.from + s.dur; f++) {
+    const k = markerAt(board, (f / m.fps) * 1000);
+    pista.push([f, k ? { x: k.x, y: k.y, a: k.a ?? 1 } : null]);
+  }
+  pistas.push(pista);
+  if (!vistos.has(s.board)) for (const el of board) escalas.push({ id: el.id, scale: el.scale, startMs: el.startMs, endMs: el.endMs, untilMs: el.untilMs ?? null });
+  vistos.add(s.board);
+}
+process.stdout.write(JSON.stringify({ fps: m.fps, maxPxFrame: MARKER.maxPxFrame, maxScale: MANO.maxScale, pistas, escalas }));
+"""
+
+
+def check_marcador(props: Path | None) -> tuple[list[str], dict]:
+    """La pista del marcador, cuadro a cuadro, sale del mismo motor que lo dibuja
+    (trazo.mjs markerAt) sobre el manifest que se renderizó."""
+    if props is None:
+        return ["sin --props (el manifest renderizado) no se puede medir la continuidad del marcador"], {}
+    trazo = ROOT / "motion_graphics" / "src" / "kx" / "pizarra" / "trazo.mjs"
+    with tempfile.TemporaryDirectory() as td:
+        js = Path(td) / "pista.mjs"
+        js.write_text(_PISTA_JS, encoding="utf-8")
+        r = subprocess.run(["node", str(js), str(trazo), str(props)], capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        return [f"no se pudo trazar el marcador: {r.stderr.strip()[:200]}"], {}
+    d = json.loads(r.stdout)
+    pistas = [[(f, m) for f, m in pista] for pista in d["pistas"]]
+    fallos, info = L.check_marcador(pistas, d["fps"], d["maxPxFrame"])
+    # la mano de TODOS los tableros (la huella de la Fase 3 solo mira el primero)
+    for e in d["escalas"]:
+        if e["scale"] > d["maxScale"]:
+            fallos.append(f"mano a ×{e['scale']:.1f} en «{e['id']}» ({e['startMs'] / 1000:.2f} s): más rápida que una persona "
+                          f"(máx. ×{d['maxScale']})")
+        if e["untilMs"] is not None and e["endMs"] > e["untilMs"] + 1:
+            fallos.append(f"«{e['id']}» se sigue dibujando tras el corte de su escena ({e['untilMs'] / 1000:.2f} s)")
+    info["mano_max"] = round(max((e["scale"] for e in d["escalas"]), default=1.0), 2)
+    return fallos, info
+
+
+def check_cuenta(props: Path | None, words: list | None, guion: dict | None) -> tuple[list[str], dict]:
+    """La matemática de lo que la pizarra ESCRIBE (los tableros del manifest; sin
+    manifest, el SPEC) contra los números que dice el guion."""
+    import kx_pizarra as kp
+    texto = guion["script"] if guion else " ".join(w[2] for w in words) if words else None
+    if props is not None:
+        p = json.loads(Path(props).read_text(encoding="utf-8"))
+        tableros = [b["elements"] for b in (p.get("manifest") or p).get("boards", [])]
+    else:
+        tableros = [kp.SPEC]
+    fallos = [f for t in tableros for f in kp.check_cuenta(t, texto)]
+    return fallos, {"tableros": len(tableros), "cuenta": {k: v for k, (v, _) in kp.CUENTA.items()},
+                    "cifras": [e["text"] for t in tableros for e in t if e.get("kind") == "text" and "$" in e["text"]]}
+
+
 def contact_sheet(video: Path, dst: Path, n: int = 12, cols: int = 6, thumb_w: int = 270) -> Path:
     from PIL import Image, ImageDraw
 
@@ -353,7 +482,7 @@ def _color(video: Path, animatic: bool = False) -> tuple[list[str], dict]:
 
 
 def gate_dia0(video: Path, out: Path, words: list | None, guion: dict | None, tramo: bool = False,
-              animatic: bool = False, log=print) -> tuple[int, dict, list[str]]:
+              animatic: bool = False, log=print, props: Path | None = None) -> tuple[int, dict, list[str]]:
     out.mkdir(parents=True, exist_ok=True)
     pr = probe(video)
     report: dict = {"video": str(video), "modo": {"tramo": tramo, "animatic": animatic},
@@ -381,6 +510,9 @@ def gate_dia0(video: Path, out: Path, words: list | None, guion: dict | None, tr
     run("movimiento", lambda: check_movimiento(video))
     run("bucle", lambda: _bucle(video, animatic))
     run("sonido", lambda: check_sonido(video, pr, box["s"]["cobertura"], animatic))
+    run("karaoke", lambda: check_karaoke(video, words, props))
+    run("marcador", lambda: check_marcador(props))
+    run("cuenta", lambda: check_cuenta(props, words, guion))
     contact_sheet(video, out / "contactsheet.png")
     _, usadas = hoja_de_poses(out / "hoja_de_poses.png")
     report["hoja_de_poses"] = {"decide": False, "laminas": usadas}
@@ -400,6 +532,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", help="carpeta de salida (por defecto, la del vídeo)")
     ap.add_argument("--tramo", action="store_true", help="el vídeo es un tramo: relaja SOLO la duración mínima")
     ap.add_argument("--animatic", action="store_true", help="animatic (voz sola, sin máster): relaja SOLO LUFS/true peak")
+    ap.add_argument("--props", help="props.json del render (manifest): continuidad del marcador y cuenta de la pizarra")
     a = ap.parse_args(argv)
     if not (a.words or a.guion):
         ap.error("hace falta --words (timing del TTS) o --guion (solo texto)")
@@ -410,7 +543,8 @@ def main(argv: list[str] | None = None) -> int:
     guion = json.loads(Path(a.guion).read_text(encoding="utf-8")) if a.guion else None
     out = Path(a.out).resolve() if a.out else video.parent
     print(f"GATE Día 0 - {video.name}" + (" - tramo" if a.tramo else "") + (" - animatic" if a.animatic else ""))
-    code, report, lineas = gate_dia0(video, out, words, guion, a.tramo, a.animatic)
+    props = Path(a.props).resolve() if a.props else None
+    code, report, lineas = gate_dia0(video, out, words, guion, a.tramo, a.animatic, props=props)
     if code == 0:
         print(f"GATE VERDE - {report['duracion_s']} s - {out}")
     else:

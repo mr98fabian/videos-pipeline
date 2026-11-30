@@ -918,3 +918,11 @@ vs. "es un problema real y persistente", no para confirmar el video largo.
 - **Dónde:** piloto `output/2026-11-29-kx-piloto-sobregiro/final/video.mp4` (ruta nueva `kx_montaje.py`). No está subido: el OAuth de KoreX da `invalid_grant`.
 - **Medido:** gate Día 0 en verde: 59,5 s, Whisper 100 %, −14,6 LUFS, racha estática máx 4,5 s (antes 7,0), mano de pizarra sin aceleración (antes hasta ×2035).
 - **Hipótesis:** un giro que sigue empujando sostiene el pico de la frase clave y la pizarra legible a ritmo de voz explica sin cortar la retención; se mide con la curva del piloto cuando se suba.
+
+## 2026-11-29 — KoreX, Fase 8 v2: correcciones de auditoría y revisión cuadro por cuadro
+- **Investigación/origen:** auditoría de Mijo del piloto (C1 signo del cargo, C2 karaoke INK sobre INK en el Giro, C3 marcador que se teletransporta) y pase de visión de 1 cuadro/s.
+- **Cambio:** cargo «-$35»; karaoke invertido en escenas INK y sobre placa en transiciones; marcador que se funde y entra viajando; X/raya desde el extremo cercano y tiempo de viaje entre elementos; tablero 2 con cues nuevos y plazo de escena; `×3` junto al total. Gate Día 0 con tres chequeos nuevos: karaoke (cada cuadro), marcador (continuidad y mano de todos los tableros) y cuenta (antes de renderizar).
+- **Dónde:** todo vídeo de la ruta nueva (`kx_montaje.py` → `KxVideo`); piloto v2 sin listar `3d1UF7LCiqQ`.
+- **Medido:** gate verde; karaoke 0 de 1.784 cuadros ilegibles (la v1 tenía 263); mano máx ×2,94 (la v1 llegaba a ×18 en el tablero 2); salto máx del marcador 211 px/cuadro (la v1, 600).
+- **Hipótesis:** el giro es el pico de retención; si su karaoke no se lee, la frase clave se pierde justo ahí. Se compara la curva de la v2 con la de la v1.
+

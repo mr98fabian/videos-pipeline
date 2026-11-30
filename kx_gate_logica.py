@@ -174,6 +174,80 @@ def check_sonido(tiene_audio: bool, dur_audio: float | None, dur_video: float, l
     return fails, info
 
 
+# --- 7. Contraste del karaoke (corrección C2 de la auditoría del 29 nov) -------------------
+# Un cuadro con karaoke se lee si se ve TODA su página, no «algo»: en el Giro (karaoke INK
+# sobre tarjeta INK) la palabra activa seguía viéndose dentro de su chip y el resto no.
+# Un píxel de la franja (y 1008-1248) es «texto» si se aparta ≥ CONTRASTE_DELTA (0-255) del
+# tono de fondo de su entorno (PAPER o INK según la media de una ventana de
+# 2·CONTRASTE_RADIO+1 px): INK sobre PAPER se aparta 223, una palabra pendiente (opacidad
+# 0,32) ~71, INK sobre INK 0. Se compara con lo que ocupa la página: sus letras × PX_LETRA.
+# MEDIDO en el piloto v1 (YtjRZoczjj0, 1.784 cuadros con karaoke): fuera del Giro la mediana
+# es 1.804 px de texto por letra (p5 1.281); dentro del Giro, máx. 997.
+# DECISIÓN PROPIA: se lee si ve ≥ LEGIBLE_MIN (60 %) de lo esperado → umbral 1.082 px/letra.
+CONTRASTE_DELTA = 60
+CONTRASTE_RADIO = 30
+PX_LETRA = 1804.0
+LEGIBLE_MIN = 0.60
+
+
+def _rachas(cuadros: list[int]) -> list[tuple[int, int]]:
+    out: list[list[int]] = []
+    for f in cuadros:
+        if out and f == out[-1][1] + 1:
+            out[-1][1] = f
+        else:
+            out.append([f, f])
+    return [(a, b) for a, b in out]
+
+
+def legible(px_texto: float, letras: int) -> float:
+    """Fracción del texto de la página que se ve (1,0 = lo que ocupa normalmente)."""
+    return px_texto / (letras * PX_LETRA) if letras else 1.0
+
+
+def check_contraste(muestras: list[tuple[int, float, int]], fps: float) -> tuple[list[str], dict]:
+    """muestras: [(cuadro, píxeles de texto en la franja, letras de la página)] de los cuadros
+    con karaoke. Falla con el segundo y los cuadros de cada racha ilegible."""
+    vis = {f: legible(px, n) for f, px, n in muestras}
+    malos = sorted(f for f, v in vis.items() if v < LEGIBLE_MIN)
+    fallos = [f"karaoke ilegible en {a / fps:.2f}-{(b + 1) / fps:.2f} s (cuadros {a}-{b}): franja y texto del mismo "
+              f"tono, se ve el {min(vis[f] for f in range(a, b + 1)):.0%} de la página (mín. {LEGIBLE_MIN:.0%})"
+              for a, b in _rachas(malos)]
+    peor = min(vis, key=vis.get) if vis else None
+    return fallos, {"cuadros": len(muestras), "cuadros_ilegibles": len(malos), "legible_min": LEGIBLE_MIN,
+                    "px_letra": PX_LETRA, "delta": CONTRASTE_DELTA,
+                    "peor": {"cuadro": peor, "t": round(peor / fps, 3), "visible": round(vis[peor], 3)} if vis else None}
+
+
+# --- 8. Continuidad del marcador (corrección C3) -------------------------------------------
+# El tope por cuadro lo da el motor (trazo.mjs MARKER.maxPxFrame: el viaje legítimo más
+# rápido). DECISIÓN PROPIA: aparecer o desaparecer solo se permite casi transparente
+# (opacidad ≤ MARCADOR_POP_MAX_A); si no, es un teletransporte aunque no recorra distancia.
+MARCADOR_POP_MAX_A = 0.35
+
+
+def check_marcador(pistas: list[list[tuple[int, dict | None]]], fps: float, max_px: float) -> tuple[list[str], dict]:
+    """pistas: una por escena de pizarra, [(cuadro, {x, y, a} | None)] consecutivos."""
+    fallos: list[str] = []
+    peor = 0.0
+    for pista in pistas:
+        for (f0, m0), (f1, m1) in zip(pista, pista[1:]):
+            if f1 != f0 + 1:
+                continue
+            t = f"{f1 / fps:.2f} s (cuadro {f0}→{f1})"
+            if m0 and m1:
+                d = ((m1["x"] - m0["x"]) ** 2 + (m1["y"] - m0["y"]) ** 2) ** 0.5
+                peor = max(peor, d)
+                if d > max_px:
+                    fallos.append(f"marcador salta {d:.0f} px en {t}; puede viajar {max_px:.0f} px por cuadro")
+            elif m1 and m1.get("a", 1) > MARCADOR_POP_MAX_A:
+                fallos.append(f"marcador aparece de golpe en {t} (opacidad {m1.get('a', 1):.2f})")
+            elif m0 and m0.get("a", 1) > MARCADOR_POP_MAX_A:
+                fallos.append(f"marcador desaparece de golpe en {t} (opacidad {m0.get('a', 1):.2f})")
+    return fallos, {"escenas": len(pistas), "max_px_cuadro": max_px, "peor_salto_px": round(peor, 1),
+                    "pop_max_a": MARCADOR_POP_MAX_A}
+
+
 def veredicto(resultados: dict[str, list[str]]) -> tuple[int, list[str]]:
     """{check: [motivos]} → (exit code, líneas «[check] motivo»)."""
     lineas = [f"[{k}] {m}" for k, ms in resultados.items() for m in ms]

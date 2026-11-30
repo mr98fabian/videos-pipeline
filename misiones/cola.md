@@ -18,4 +18,4 @@
 | 10 | Guion piloto 58 s + pizarra corta (decisiones C5 y mano) | en-auditoria | `docs/guion-piloto-58s` |
 | 11 | Re-medición del tono del trazador (decisión ≈0,70) | en-auditoria | `fix/tono-oscuro-trazador` |
 | 1·F7 | Misión 1, Fase 7: gate Día 0 (`0001-fase7-gate.md`) | en-auditoria | `feat/sistema-videos-korex-fase7` |
-| 1·F8 | Misión 1, Fase 8: piloto del sobregiro (`0001-fase8-piloto.md`) | en-auditoria — gate Día 0 verde; subida bloqueada (OAuth KoreX `invalid_grant`) | `feat/sistema-videos-korex-fase8` |
+| 1·F8 | Misión 1, Fase 8: piloto del sobregiro (`0001-fase8-piloto.md`) | en-auditoria — gate Día 0 verde; subido sin listar YtjRZoczjj0 · v2 corregida (C1–C4 + revisión cuadro por cuadro) sin listar 3d1UF7LCiqQ | `feat/sistema-videos-korex-fase8` |

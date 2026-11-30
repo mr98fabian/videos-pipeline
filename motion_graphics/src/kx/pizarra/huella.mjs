@@ -26,7 +26,7 @@ for (let f = 0; f < frames; f++) {
     if (it.paths.length && first[it.id] === undefined) first[it.id] = f;
   }
   const m = markerAt(board, ms);
-  hm.update(`${f}|${m ? `${m.x},${m.y},${m.down ? 1 : 0}` : "-"}
+  hm.update(`${f}|${m ? `${m.x},${m.y},${m.down ? 1 : 0},${m.a}` : "-"}
 `);
   mk[m ? (m.down ? "down" : "air") : "off"]++;
 }

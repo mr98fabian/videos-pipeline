@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -37,20 +38,86 @@ SYNC_TOL_MS = 120
 
 # La pizarra del sobregiro. `cue` = palabra (normalizada) que nombra el
 # elemento y su aparición dentro del tramo. Nada se dibuja antes de ser nombrado.
-# idea 0: el gesto de la casa, mito → X → verdad. idea 1: la cuenta del cargo.
+# idea 0: el gesto de la casa, mito → X → verdad. idea 1: la cuenta del cargo,
+# que tiene que cerrar con los números del guion: $5 − $6 = −$1; −$1 − $35 = −$36
+# (el cargo RESTA: «-$35», no «+$35»; corrección C1 de la auditoría del 29 nov).
 # idea 2: la escalada (varias compras).
 # Fase 8: palabras cortas y cues movidos para dar aire a la mano (misiones/guion-piloto-58s.md):
-# BLOQUEO en vez de BLOQUEADO (APROBADO se queda: con «ni dudó» ya cabe; «OK» no tiene esqueleto, no hay K), la raya de +$35 en «sobregiro», =-$36 en «si», ×3 en «chiquitas», sin COMPRAS.
+# BLOQUEO en vez de BLOQUEADO (APROBADO se queda: con «ni dudó» ya cabe; «OK» no tiene esqueleto, no hay K), la raya de -$35 en «sobregiro», =-$36 en «si», ×3 en «chiquitas», sin COMPRAS.
 SPEC = [
     {"id": "mito", "kind": "text", "text": "BLOQUEO", "cue": ["bloqueo", 1], "x": 110, "y": 330, "cap": 80, "ink": "ink", "idea": 0},
     {"id": "tache", "kind": "x", "ref": "mito", "cue": ["aprobo", 1], "ink": "debt", "idea": 0},
     {"id": "verdad", "kind": "text", "text": "APROBADO", "cue": ["proposito", 1], "x": 110, "y": 470, "cap": 80, "ink": "ink", "idea": 0},
     {"id": "arrastre", "kind": "text", "text": "-$1", "cue": ["arrastre", 1], "x": 110, "y": 620, "cap": 96, "ink": "ink", "idea": 1},
-    {"id": "cargo", "kind": "text", "text": "+$35", "cue": ["treinta", 1], "x": 380, "y": 620, "cap": 96, "ink": "ink", "idea": 1},
+    {"id": "cargo", "kind": "text", "text": "-$35", "cue": ["treinta", 1], "x": 380, "y": 620, "cap": 96, "ink": "ink", "idea": 1},
     {"id": "subraya", "kind": "line", "ref": "cargo", "cue": ["sobregiro", 1], "ink": "ink", "idea": 1},
     {"id": "total", "kind": "text", "text": "=-$36", "cue": ["si", 1], "x": 110, "y": 775, "cap": 110, "ink": "ink", "idea": 1},
-    {"id": "veces", "kind": "text", "text": "×3", "cue": ["chiquitas", 1], "x": 110, "y": 925, "cap": 60, "ink": "ink", "idea": 2},
+    # ×3 al lado del total (revisión cuadro por cuadro, 29 nov): en y=925 quedaba pegado al
+    # karaoke de 3 renglones y el marcador tapaba «HICISTE».
+    {"id": "veces", "kind": "text", "text": "×3", "cue": ["chiquitas", 1], "x": 560, "y": 805, "cap": 60, "ink": "ink", "idea": 2},
 ]
+
+
+# La cuenta que escribe la pizarra, con sus números SACADOS DEL GUION (corrección C1).
+# Cada cifra lleva la frase del guion que la dice: si el guion cambia y la frase ya no
+# está, el chequeo falla antes de renderizar en vez de pintar un número que nadie dijo.
+CUENTA = {"saldo": (5, "cinco dolares"), "compra": (6, "cafe de seis"), "cargo": (35, "treinta y cinco dolares")}
+# qué cifra tiene que escribir cada elemento de la cuenta
+CUENTA_SPEC = {
+    "arrastre": lambda c: c["saldo"] - c["compra"],           # $5 − $6 = −$1
+    "cargo": lambda c: -c["cargo"],                            # el cargo RESTA
+    "total": lambda c: c["saldo"] - c["compra"] - c["cargo"],  # −$1 − $35 = −$36
+}
+_MONTO = re.compile(r"^(=)?([+\-−])?\$(\d+)$")
+
+
+def _fmt(v: int) -> str:
+    return f"{'-' if v < 0 else '+'}${abs(v)}"
+
+
+def check_cuenta(spec: list[dict] | None = None, texto: str | None = None) -> list[str]:
+    """La matemática de la pizarra: cada ecuación cierra y cada cifra es la del guion.
+
+    - dentro de cada idea, los montos antes de un «=…» tienen que sumar ese total;
+    - todo monto lleva signo (un «$35» suelto no dice si suma o resta);
+    - los elementos de CUENTA_SPEC escriben exactamente la cifra que sale de CUENTA;
+    - con `texto` (el guion), cada número de CUENTA tiene que aparecer dicho en él.
+    Pura y sin render: se llama antes de producir (kx_pizarra, kx_montaje) y en el gate."""
+    spec = SPEC if spec is None else spec
+    fallos: list[str] = []
+    vals = {k: v for k, (v, _) in CUENTA.items()}
+    if texto is not None:
+        t = " ".join(n for n in (norm(w) for w in texto.split()) if n)
+        for k, (v, frase) in CUENTA.items():
+            if frase not in t:
+                fallos.append(f"cuenta: el guion no dice «{frase}» ({k} = {v}): la pizarra escribiría una cifra que nadie dijo")
+    terms: dict[int, list[tuple[int, str]]] = {}
+    for el in spec:
+        if el.get("kind") != "text":
+            continue
+        m = _MONTO.match(el["text"])
+        if not m:
+            continue
+        eq, signo, n = m.group(1), m.group(2), int(m.group(3))
+        if not signo:
+            fallos.append(f"cuenta: «{el['text']}» ({el['id']}) no lleva signo")
+            continue
+        v = -n if signo in "-−" else n
+        if el["id"] in CUENTA_SPEC:
+            esperado = CUENTA_SPEC[el["id"]](vals)
+            if v != esperado:
+                fallos.append(f"cuenta: «{el['text']}» ({el['id']}) no cuadra con el guion: "
+                              f"tiene que ser «{'=' if eq else ''}{_fmt(esperado)}»")
+        idea = terms.setdefault(el.get("idea", 0), [])
+        if eq:
+            suma = sum(x for x, _ in idea)
+            if not idea or suma != v:
+                lhs = " ".join(s for _, s in idea) or "(nada)"
+                fallos.append(f"cuenta: la pizarra no cierra: {lhs} = {_fmt(suma)}, pero escribe «{el['text']}»")
+            idea.clear()
+        else:
+            idea.append((v, el["text"]))
+    return fallos
 
 
 def norm(word: str) -> str:
@@ -136,6 +203,10 @@ def main() -> int:
     voice = next(p for p in (src / "voice.wav", src / "voice.mp3") if p.exists())
     all_words = json.loads((src / "words.json").read_text(encoding="utf-8"))
     words = words_slice(all_words)
+    malos = check_cuenta(SPEC, " ".join(w[2] for w in all_words))
+    if malos:  # antes de renderizar nada
+        print("\n".join(malos))
+        return 1
 
     out = ROOT / "output" / f"{dt.date.today():%Y-%m-%d}-kx-pizarra"
     out.mkdir(parents=True, exist_ok=True)

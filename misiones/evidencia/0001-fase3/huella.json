@@ -1,16 +1,16 @@
 {
  "seed": 20261129,
  "frames": 360,
- "hash": "9163e98b71362d9a9a443e4dec53595b3d04897b3c8929145454840f524ddd55",
- "marker_hash": "3cff5f91e8938673d50b7de7096c976bd497186bcbb4332c43e90bfbf219d4c8",
+ "hash": "e2bd2cdd27dc89eddcecb03f62ba59bf6e1af7a29d37b09a560f9d60fe369813",
+ "marker_hash": "136264eec8dd3d4a5e0b66b1c12f1f21d055320fd65d57c240b239d8ba7ab5b1",
  "marker_frames": {
-  "down": 154,
-  "air": 161,
+  "down": 156,
+  "air": 159,
   "off": 45
  },
  "lift_ms": {
   "config": 80,
-  "n": 36,
+  "n": 35,
   "min": 80,
   "max": 80
  },
@@ -32,9 +32,9 @@
    "startMs": 3810,
    "firstFrame": 115,
    "firstFrameMs": 3833,
-   "endMs": 4170,
+   "endMs": 4145,
    "strokes": 2,
-   "scale": 2.263,
+   "scale": 2.49,
    "natural_ms": 714,
    "budget_ms": 360
   },
@@ -51,14 +51,14 @@
   },
   {
    "id": "arrastre",
-   "startMs": 5890,
-   "firstFrame": 177,
-   "firstFrameMs": 5900,
-   "endMs": 6701,
+   "startMs": 5931,
+   "firstFrame": 178,
+   "firstFrameMs": 5933,
+   "endMs": 6742,
    "strokes": 4,
    "scale": 1,
    "natural_ms": 811,
-   "budget_ms": 1280
+   "budget_ms": 1239
   },
   {
    "id": "cargo",
@@ -66,9 +66,9 @@
    "firstFrame": 218,
    "firstFrameMs": 7267,
    "endMs": 8410,
-   "strokes": 6,
-   "scale": 1.341,
-   "natural_ms": 1419,
+   "strokes": 5,
+   "scale": 1.115,
+   "natural_ms": 1256,
    "budget_ms": 1160
   },
   {
@@ -76,10 +76,10 @@
    "startMs": 8490,
    "firstFrame": 255,
    "firstFrameMs": 8500,
-   "endMs": 8727,
+   "endMs": 8722,
    "strokes": 1,
    "scale": 1,
-   "natural_ms": 237,
+   "natural_ms": 232,
    "budget_ms": 1180
   },
   {
@@ -114,9 +114,9 @@
   },
   {
    "id": "tache",
-   "wMin": 8.71,
-   "wMax": 11.31,
-   "ratio": 0.77
+   "wMin": 8.8,
+   "wMax": 11.33,
+   "ratio": 0.777
   },
   {
    "id": "verdad",
@@ -132,15 +132,15 @@
   },
   {
    "id": "cargo",
-   "wMin": 10.1,
-   "wMax": 12.77,
-   "ratio": 0.791
+   "wMin": 9.95,
+   "wMax": 13.27,
+   "ratio": 0.75
   },
   {
    "id": "subraya",
-   "wMin": 10.19,
-   "wMax": 12.2,
-   "ratio": 0.835
+   "wMin": 10.24,
+   "wMax": 12.4,
+   "ratio": 0.826
   },
   {
    "id": "total",

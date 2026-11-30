@@ -31,6 +31,20 @@ const Escena = ({ s, m, fps }) => {
   }
 };
 
+// Escenas cuyo fondo bajo la franja del karaoke es INK (hoy, solo el Giro): el
+// karaoke se invierte en ellas (C2). Sale del manifest, no de tiempos a mano.
+export const DARK_KINDS = ["giro"];
+export const darkRangesMs = (m) => m.scenes
+  .filter((s) => DARK_KINDS.includes(s.kind))
+  .map((s) => [(s.from / m.fps) * 1000, ((s.from + s.dur) / m.fps) * 1000]);
+
+// Cuadros de transición (mismos tramos que las <Sequence> de abajo) con un margen de
+// un cuadro a cada lado: el karaoke va sobre placa PAPER (C2, revisión cuadro a cuadro).
+export const plateRangesMs = (m) => m.scenes.slice(1).filter((s) => s.trans).map((s) => {
+  const [a, b] = s.trans === "flash" ? [s.from, s.from + FLASH_FRAMES] : [s.from - BARRIDO_FRAMES / 2, s.from + BARRIDO_FRAMES / 2];
+  return [((a - 1) / m.fps) * 1000, ((b + 1) / m.fps) * 1000];
+});
+
 export const KxVideo = ({ manifest: m, animatic = false }) => {
   const fps = m.fps;
   const last = m.durationInFrames - 1;
@@ -50,7 +64,7 @@ export const KxVideo = ({ manifest: m, animatic = false }) => {
       {m.cta ? (
         <Sequence from={m.cta.from} durationInFrames={m.cta.dur} layout="none"><CtaOverlay text={m.cta.text} dur={m.cta.dur} /></Sequence>
       ) : null}
-      <KxCaptions captions={m.captions} />
+      <KxCaptions captions={m.captions} darkMs={darkRangesMs(m)} plateMs={plateRangesMs(m)} />
       {/* bucle: el último frame es el frame 0 del hook */}
       <Sequence from={last} durationInFrames={1} layout="none">
         <Freeze frame={0}><Hook text={m.hook.text} pose={m.hook.pose} /></Freeze>

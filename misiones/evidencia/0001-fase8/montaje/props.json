@@ -205,7 +205,7 @@
      {
       "id": "cargo",
       "kind": "text",
-      "text": "+$35",
+      "text": "-$35",
       "cue": [
        "treinta",
        1
@@ -252,12 +252,13 @@
        "chiquitas",
        1
       ],
-      "x": 110,
-      "y": 925,
+      "x": 560,
+      "y": 805,
       "cap": 60,
       "ink": "ink",
       "idea": 2,
-      "startMs": 17330
+      "startMs": 17330,
+      "untilMs": 18000
      }
     ]
    },
@@ -269,27 +270,27 @@
       "kind": "text",
       "text": "SOBREGIRO",
       "cue": [
-       "apagarlo",
+       "mayoria",
        1
       ],
       "x": 120,
-      "y": 420,
+      "y": 480,
       "cap": 84,
       "ink": "ink",
       "idea": 0,
-      "startMs": 40150
+      "startMs": 38430
      },
      {
       "id": "tache2",
       "kind": "x",
       "ref": "mito2",
       "cue": [
-       "llama",
+       "apagarlo",
        1
       ],
       "ink": "debt",
       "idea": 0,
-      "startMs": 41270
+      "startMs": 40150
      },
      {
       "id": "verdad2",
@@ -300,11 +301,12 @@
        1
       ],
       "x": 120,
-      "y": 600,
+      "y": 660,
       "cap": 84,
       "ink": "ink",
       "idea": 0,
-      "startMs": 41470
+      "startMs": 41470,
+      "untilMs": 43367
      }
     ]
    }

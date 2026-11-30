@@ -356,6 +356,24 @@ export function strokeOutline(st, tLocal) {
   return "M" + out.map(([x, y]) => `${f1(x)} ${f1(y)}`).join(" L") + " Z";
 }
 
+// La X y la raya empiezan por el extremo más cercano a donde se quedó el marcador
+// (revisión cuadro por cuadro, 29 nov): si no, tras SOBREGIRO la X arrancaba en la
+// esquina opuesta y el marcador cruzaba ~320 px en un cuadro. Un trazo se puede
+// recorrer en los dos sentidos: se elige trazo y sentido, el resto queda en su orden.
+function nearestFirst(skel, p) {
+  let best = null;
+  skel.forEach((poly, j) => {
+    for (const rev of [false, true]) {
+      const q = rev ? poly[poly.length - 1] : poly[0];
+      const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (!best || d < best.d) best = { d, j, rev };
+    }
+  });
+  if (!best) return skel;
+  const first = best.rev ? [...skel[best.j]].reverse() : skel[best.j];
+  return [first, ...skel.filter((_, j) => j !== best.j)];
+}
+
 // ------------------------------------------------------------------ pizarra
 // elements: [{id, kind: "text"|"x"|"line", text?, ref?, x?, y?, cap?, width?,
 //             ink: "ink"|"debt", idea, startMs}]
@@ -364,7 +382,8 @@ export function prepareBoard(elements, seed) {
   const byId = {};
   const sorted = [...elements].sort((a, b) => a.startMs - b.startMs);
   const out = [];
-  for (const el of elements) {
+  for (const el0 of elements) {
+    let el = el0;
     const es = (seed ^ hashStr(el.id)) >>> 0;
     const rnd = mulberry32(es ^ 0x51ed270b);
     let skel;
@@ -372,8 +391,46 @@ export function prepareBoard(elements, seed) {
     else if (el.kind === "x") skel = crossStrokes(byId[el.ref].bbox, rnd);
     else if (el.kind === "line") skel = underlineStrokes(byId[el.ref].bbox, rnd);
     else throw new Error(`pizarra: tipo desconocido ${el.kind}`);
+    if (el.kind !== "text") {
+      const prev = out.filter((o) => o.startMs < el.startMs).sort((a, b) => b.startMs - a.startMs)[0];
+      if (prev) {
+        const st = prev.strokes[prev.strokes.length - 1];
+        skel = nearestFirst(skel, st.p[st.p.length - 1]);
+      }
+    }
     const width = el.width || (el.kind === "text" ? Math.max(6, el.cap * 0.115) : 13);
     const strokes = skel.map((poly, j) => buildStroke(poly, { width, seed: (es + j * 7919) >>> 0 }));
+    // El marcador tiene que poder llegar: si el hueco desde el elemento anterior no
+    // alcanza para viajar a la velocidad máxima de la mano (MARKER.maxPxFrame, con el
+    // coseno de markerAt), primero se acelera el anterior para que acabe antes (si su
+    // mano no pasa de MANO.maxScale); si no cabe, este arranca un poco tarde, como
+    // mucho MARKER.lateMaxMs (dentro de la tolerancia de sincronía de kx_pizarra, 120 ms).
+    const prevT = out.filter((o) => o.startMs < el.startMs).sort((a, b) => b.startMs - a.startMs)[0];
+    if (prevT) {
+      const st = prevT.strokes[prevT.strokes.length - 1];
+      const pe = st.p[st.p.length - 1], ps = strokes[0].p[0];
+      const need = (Math.PI / 2) * Math.hypot(ps[0] - pe[0], ps[1] - pe[1]) / (MARKER.maxPxFrame * 0.03);
+      const falta = need - (el.startMs - prevT.endMs);
+      if (falta > 0) {
+        const ink = prevT.strokes.reduce((a, s) => a + s.duration, 0);
+        const air = prevT.sched.reduce((a, s) => a + s.lift, 0);
+        const room = prevT.endMs - prevT.startMs - falta - air;
+        const sc = room > 0 ? Math.max(prevT.scale, ink / room) : Infinity;
+        if (sc <= MANO.maxScale) {
+          let cur = 0;
+          prevT.sched = prevT.strokes.map((s, j) => {
+            cur += prevT.sched[j].lift;
+            const t0 = cur;
+            cur += s.duration / sc;
+            return { t0, t1: cur, lift: prevT.sched[j].lift };
+          });
+          prevT.scale = sc;
+          prevT.endMs = prevT.startMs + cur;
+        } else {
+          el = { ...el, startMs: Math.round(el.startMs + Math.min(MARKER.lateMaxMs, falta)) };
+        }
+      }
+    }
 
     // horario: los trazos en orden, con el marcador en el aire entre trazos.
     // Si la escritura natural no cabe antes del siguiente elemento, la mano se
@@ -391,7 +448,9 @@ export function prepareBoard(elements, seed) {
     const air = lifts.reduce((a, v) => a + v, 0);
     const natural = ink + air;
     const next = sorted.find((o) => o.startMs > el.startMs);
-    const budget = next ? next.startMs - el.startMs - 80 : Infinity;
+    // el último elemento acaba antes de `untilMs` (fin de su escena) si lo trae:
+    // sin eso se dibujaba más allá del corte y la palabra quedaba a medias.
+    const budget = next ? next.startMs - el.startMs - 80 : el.untilMs != null ? el.untilMs - el.startMs - 80 : Infinity;
     const scale = Math.max(1, ink / Math.max(1, budget - air));
     let cur = 0;
     const sched = strokes.map((st, j) => {
@@ -400,7 +459,7 @@ export function prepareBoard(elements, seed) {
       cur += st.duration / scale;
       return { t0, t1: cur, lift: lifts[j] };
     });
-    const item = { ...el, strokes, sched, scale, natural, budget, endMs: el.startMs + cur, bbox: bboxOf(skel) };
+    const item = { ...el, strokes, cueMs: el0.startMs, sched, scale, natural, budget, endMs: el.startMs + cur, bbox: bboxOf(skel) };
     byId[el.id] = item;
     out.push(item);
   }
@@ -447,8 +506,16 @@ export function widthStats(board) {
 //  down: false → en el aire: entre trazos (liftMs, sin escalar), esperando
 //                tras un elemento o viajando al siguiente (≤ MARKER.travelMs
 //                antes de su palabra). null = retirado (hueco > MARKER.retireMs).
+//  a: opacidad 0..1. Corrección C3 (29 nov): el marcador ya no se teletransporta.
+//     Al retirarse se funde en su sitio (fadeMs); al volver ENTRA VIAJANDO desde
+//     su lado de reposo (entry, arriba a la derecha de la punta) mientras se funde
+//     de 0 a 1, así que nunca aparece opaco en un sitio nuevo.
+//  maxPxFrame: lo más que puede moverse entre dos cuadros (30 fps): la mano más rápida
+//     que el motor admite, la recta a MANO.vmax con la aceleración máxima MANO.maxScale
+//     (2,4 px/ms × 3 × 33,3 ms = 240 px). Lo usa el chequeo de continuidad del gate.
 // Función pura del tiempo: determinista como el resto del motor.
-export const MARKER = { travelMs: 300, retireMs: 1500, lift: 1 };
+export const MARKER = { travelMs: 300, retireMs: 1500, lift: 1, fadeMs: 400, entry: [150, -110], lateMaxMs: 100,
+  maxPxFrame: Math.round((MANO.vmax * MANO.maxScale * 1000) / 30) };
 
 function headAt(st, tl) {
   const { p, t } = st;
@@ -462,6 +529,14 @@ function headAt(st, tl) {
 const ease = (u) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, u)))) / 2;
 const lerp2 = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 const r1 = (v) => Math.round(v * 10) / 10;
+const r2 = (v) => Math.round(v * 100) / 100;
+const at = (pt, down, a = 1) => ({ x: r1(pt[0]), y: r1(pt[1]), down, a: r2(a) });
+// entrada: viaja desde el lado de reposo hasta la punta del trazo, fundiéndose
+function entering(target, msLeft) {
+  const u = ease(1 - msLeft / MARKER.travelMs);
+  const from = [target[0] + MARKER.entry[0], target[1] + MARKER.entry[1]];
+  return at(lerp2(from, target, u), false, u);
+}
 
 export function markerAt(board, ms) {
   const els = [...board].sort((a, b) => a.startMs - b.startMs);
@@ -475,15 +550,13 @@ export function markerAt(board, ms) {
       for (let j = 0; j < el.strokes.length; j++) {
         const { t0, t1 } = el.sched[j];
         if (local >= t0 && local <= t1) {
-          const [x, y] = headAt(el.strokes[j], (local - t0) * el.scale);
-          return { x: r1(x), y: r1(y), down: true };
+          return at(headAt(el.strokes[j], (local - t0) * el.scale), true);
         }
         const nx = el.sched[j + 1];
         if (nx && local > t1 && local < nx.t0) {
           const st = el.strokes[j];
           const a = st.p[st.p.length - 1], b = el.strokes[j + 1].p[0];
-          const [x, y] = lerp2(a, b, ease((local - t1) / (nx.t0 - t1)));
-          return { x: r1(x), y: r1(y), down: false };
+          return at(lerp2(a, b, ease((local - t1) / (nx.t0 - t1))), false);
         }
       }
     }
@@ -491,16 +564,16 @@ export function markerAt(board, ms) {
     if (ms > el.endMs && (!nxt || ms < nxt.startMs)) {
       const gap = nxt ? nxt.startMs - el.endMs : Infinity;
       if (gap > MARKER.retireMs) {
-        if (ms - el.endMs < 400) return { x: r1(endOf(el)[0]), y: r1(endOf(el)[1]), down: false };
-        if (nxt && nxt.startMs - ms <= MARKER.travelMs) return { x: r1(startOf(nxt)[0]), y: r1(startOf(nxt)[1]), down: false };
+        const out = ms - el.endMs;
+        if (out < MARKER.fadeMs) return at(endOf(el), false, 1 - ease(out / MARKER.fadeMs));
+        if (nxt && nxt.startMs - ms <= MARKER.travelMs) return entering(startOf(nxt), nxt.startMs - ms);
         return null;
       }
       const tr = Math.min(MARKER.travelMs, gap);
       const u = nxt ? ease(1 - (nxt.startMs - ms) / tr) : 0;
-      const [x, y] = nxt ? lerp2(endOf(el), startOf(nxt), u) : endOf(el);
-      return { x: r1(x), y: r1(y), down: false };
+      return at(nxt ? lerp2(endOf(el), startOf(nxt), u) : endOf(el), false);
     }
-    if (i === 0 && ms < el.startMs) return { x: r1(startOf(el)[0]), y: r1(startOf(el)[1]), down: false };
+    if (i === 0 && ms < el.startMs) return entering(startOf(el), el.startMs - ms);
   }
   return null;
 }
