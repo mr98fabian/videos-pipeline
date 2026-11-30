@@ -904,3 +904,10 @@ vs. "es un problema real y persistente", no para confirmar el video largo.
 - **Dónde:** solo la ruta legacy (`--korex-legacy` / composición `KorexVideo`): los vídeos legacy nuevos rotan 2 transiciones. La ruta por defecto (KorexMotion) no cambia; ningún vídeo ya subido se regenera.
 - **Medido:** el JSX compila con esbuild; sin render.
 - **Hipótesis:** ninguna de rendimiento; es coherencia con la guía de estilo.
+
+## 2026-11-29 — KoreX, Misión 0001 Fase 7: gate Día 0
+- **Investigación/origen:** plan de la misión 0001 (Fase 7, «gate Día 0: duración, sincronía con el TTS, color, movimiento, bucle, sonido, hoja de poses») y la regla de que se verifica el artefacto, no el retorno del generador.
+- **Cambio:** `kx_gate.py` pasa a ser CLI sobre un MP4 (`--words`/`--guion`, `--tramo`, `--animatic`) con exit ≠ 0 y una línea de motivo por fallo; umbrales y veredictos puros en `kx_gate_logica.py`, cada uno con su fuente.
+- **Dónde:** herramienta de QA de la ruta nueva; no toca el render, el manifest ni ningún vídeo publicado.
+- **Medido:** sobre el piloto de la Fase 5 (58,6 s): Whisper 99,4 % (mediana 68 ms, p90 108 ms), −14,4 LUFS, color y bucle OK, pero **tarjeta estática de 7,0 s desde t = 22 s** (> 5 s, STYLE §6): gate rojo por ese solo motivo, igual en el animatic. Fallos inyectados: rojo 17,1 % > 8 % y audio +600 ms (mediana 668 ms) detectados, cada uno con su motivo. Detalle en `misiones/0001-fase7-gate.md`.
+- **Hipótesis:** una puerta que dice «7 s sin cambio visual en t = 22 s» convierte la regla de ritmo en algo que se arregla en el guion, no en una opinión.

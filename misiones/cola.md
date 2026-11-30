@@ -17,3 +17,4 @@
 | 9 | C4: dos transiciones oficiales (decisión Fabian 29 nov) | en-auditoria | `docs/c4-dos-transiciones` |
 | 10 | Guion piloto 58 s + pizarra corta (decisiones C5 y mano) | en-auditoria | `docs/guion-piloto-58s` |
 | 11 | Re-medición del tono del trazador (decisión ≈0,70) | en-auditoria | `fix/tono-oscuro-trazador` |
+| 1·F7 | Misión 1, Fase 7: gate Día 0 (`0001-fase7-gate.md`) | en-auditoria | `feat/sistema-videos-korex-fase7` |
