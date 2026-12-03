@@ -1,6 +1,6 @@
 {
  "version": 1,
- "nota": "Biblia de Tadeo, rig v2 (misión A). DATOS, no código: el rig (rig2/pose.js) y los tests leen este archivo. Unidades del rig: u, y hacia arriba, origen en el punto medio de los pies, alto 1000 u. L/R = lado de PANTALLA (L = izquierda de pantalla = lado «I» del rig v1).",
+ "nota": "Biblia de Tadeo, rig v2 (misión A). DATOS, no código: el rig (rig2/pose.js) y los tests leen este archivo. Unidades del rig: u, y hacia arriba, origen en el punto medio de los pies, alto 1000 u. L/R = lado de PANTALLA (L = izquierda de pantalla = lado «I» del rig v1). Los objetivos de pie son absolutos (suelo y = 0, tobillo apoyado = 90): root.y sube el cuerpo, no los pies.",
  "biblia": {
   "proporciones": {
    "alto_u": 1000,
@@ -433,14 +433,14 @@
    "legL": {
     "target": [
      -100,
-     90
+     104
     ],
     "footSwap": "puntillas"
    },
    "legR": {
     "target": [
      100,
-     90
+     104
     ],
     "footSwap": "puntillas"
    },
@@ -463,7 +463,7 @@
     }
    },
    "expression": "susto",
-   "mouth": "susto",
+   "mouth": "O",
    "nota": "stretch: todo hacia arriba, orejas arriba"
   },
   "desplome": {
@@ -788,14 +788,14 @@
    "legL": {
     "target": [
      -90,
-     70
+     140
     ],
     "footSwap": "colgando"
    },
    "legR": {
     "target": [
      140,
-     60
+     130
     ],
     "footSwap": "colgando"
    },
@@ -930,14 +930,14 @@
    "legL": {
     "target": [
      -60,
-     90
+     108
     ],
     "footSwap": "plantado"
    },
    "legR": {
     "target": [
      90,
-     170
+     190
     ],
     "footSwap": "colgando"
    },

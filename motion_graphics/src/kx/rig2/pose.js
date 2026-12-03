@@ -33,7 +33,9 @@ export const poseAEst = (pose, over = {}) => {
     torso: { inclina: pose.torsoLean || 0, sy: sq.sy, sx: sq.sx },
     piernas: {
       apertura: 1, flexion: 0, pieI: 12, pieD: 12, salto: pose.root.y || 0,
-      objI: pose.legL.target, objD: pose.legR.target,
+      // los objetivos de los pies son ABSOLUTOS (suelo = 0): el salto sube el cuerpo, no el pie
+      objI: [pose.legL.target[0], pose.legL.target[1] - (pose.root.y || 0)],
+      objD: [pose.legR.target[0], pose.legR.target[1] - (pose.root.y || 0)],
       pieSwapI: PIES[pose.legL.footSwap], pieSwapD: PIES[pose.legR.footSwap],
     },
     cabeza: {

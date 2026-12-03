@@ -232,7 +232,7 @@ export const Brazo = ({ lado, brazo, torso, salto, parte = "todo", uid = "t" }) 
   return <g>{tubo("t")}{guante}</g>;
 };
 
-const Pierna = ({ lado, piernas, uid = "t" }) => {
+export const Pierna = ({ lado, piernas, uid = "t" }) => {
   const { pts, e } = piernaGeo(lado, piernas);
   const P = TRAZA.pierna_piel[lado].perfil;
   const s = lado === "I" ? -1 : 1;

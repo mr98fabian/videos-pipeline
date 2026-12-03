@@ -94,7 +94,7 @@ Unidades del rig (u, y hacia arriba, origen entre los pies). L/R = lado de
 Hoja de contacto: `misiones/evidencia/rig2/hoja_biblia.png` (render
 `npx remotion still src/index.jsx KxRig2Hoja`).
 
-## PARADA — decisiones de Fabian antes de la Fase 1
+## Decisiones de Fabian
 
 **D1 · Vistas 3/4 y perfil (ambigüedad real de diseño).** Hoy solo existe la
 vista frontal trazada. En la hoja (esquina inferior derecha) se ve la opción A.
@@ -111,7 +111,11 @@ vista frontal trazada. En la hoja (esquina inferior derecha) se ve la opción A.
 Recomendación: **B** (la escena de prueba entra caminando: sin vista lateral el
 anti-patrón «deslizarse sin ciclo» es casi inevitable).
 
-**D2 · ¿Tadeo habla?** `STYLE.md` §1: «Tadeo no habla: hay un solo narrador en
+**→ Fabian eligió B (2 dic 2026).** Mejor de lo previsto: la hoja madre ya trae
+el turnaround (3/4 y perfil) a la misma escala que el frente, así que no se
+generó nada (coste 0) — `kx_vista.py` lo traza directamente.
+
+**D2 · ¿Tadeo habla? — SIGUE ABIERTA.** `STYLE.md` §1: «Tadeo no habla: hay un solo narrador en
 off». La orden pide cerrar la escena con una frase en lip-sync. ¿Excepción
 para esta prueba (el lip-sync queda como capacidad del rig) o la frase la dice
 el narrador y Tadeo solo reacciona?
@@ -129,3 +133,73 @@ desplome) asoman costuras de pelaje en cuello y pecho, heredadas del rig v1.
 - `py -m pytest -q tests` → 207 passed, 1 xfailed. `py kx_parecido.py` → OK
   (rig v1 idéntico).
 - Estado: **PARADA de Fase 0**, esperando D1, D2 y el visto de la Biblia.
+
+## Reporte — Fase 1 (rig v2 + escena de prueba)
+
+**Vistas (D1 = B).** `kx_vista.py` recorta el 3/4 y el perfil de la hoja madre,
+los reescala ×4 y los parte en CABEZA (cara fija de la vista, con párpado
+dibujado para el parpadeo) y TORSO sin brazos ni piernas; en perfil el brazo
+cercano y su guante se repintan con el tono de debajo. Los cortes son datos
+(polígonos en `VISTAS`). Salida: `rig2/vistas.json` (≈ 1000 u de alto, la
+escala del frente). Izquierda = espejo. Hoja: `evidencia/rig2/vistas_rig.png`
+(frente · 3/4 · perfil · perfil espejo + 8 dibujos del caminar). Las expresiones
+completas y el lip-sync viven en la vista frontal; en 3/4 y perfil la cara es la
+del turnaround (anotado como límite).
+
+**Esqueleto** (`rig2/Cuerpo.jsx`): mangueras Bézier de largo fijo con taper e IK
+de curva hacia mano y pie (las de v1, enganchadas a las anclas de cada vista),
+torso con squash que conserva volumen (`sx·sy = 1`) e inclinación sobre la
+cadera, cabeza con swap de vista + tilt, cola y orejas con muelle sembrado,
+sombra de contacto (se encoge con el salto) y sombra de cel (silueta al 20 %
+recortada por un semiplano). Boil propio en dos (cambia cada 2 frames, 3
+variantes sembradas).
+
+**Pose a pose** (`rig2/timeline.js`): beats `{pose, frameIn, dur, easing,
+anticipation, settle}` validados (anticipación 4-6, hold ≥ 6, nunca lineal);
+acción superpuesta (cara → cabeza → torso/brazos +2); manos en arco; pies que
+se levantan en arco al dar un paso; muelles SOLO en follow-through (panza +2,
+orejas +2, cola +4 frames). Easings: in/out/inOut/inOutSine/outBack.
+
+**Caminar y correr por distancia** (`rig2/clips.js`): el pie en apoyo está quieto
+en el mundo por construcción; en vuelo viaja en arco al apoyo siguiente; bob
+derivado de la fase (arriba en la pasada); brazos en oposición; swaps de pie
+talón → plantado → punta → colgando. Idle: respiración con dos senos,
+parpadeo sembrado cada 2-4 s, micro-miradas, cabeza siempre viva. Librería:
+`idle, walk, run, jump, point, shrug, panic, celebrate` como funciones puras.
+
+**Lip-sync.** Frase «¿Treinta y cinco dólares? ¿Otra vez?» con `qw_korex`
+(pipeline `_qwen_tts`, clonando la muestra congelada). La alineación de whisper
+salió rota (palabras solapadas), así que los cues salen de la propia señal:
+energía en dos + fonemas del texto → `rig2/frase_cues.json` (29 cues).
+Rhubarb no está instalado; bajarlo requiere tu permiso y daría cues más finos.
+
+**Escena** (`KxRig2Escena`, 195 frames = 6,5 s, 1080×1920 a sangre): entra
+caminando de perfil → se para (perfil → 3/4 → frente) → aparece «$35» →
+anticipación → sorpresa (stretch, orejas arriba, boca O) → desplome con
+anticipación de 4 (squash, slump, orejas caídas) → hold 12 → frase en lip-sync.
+Cámara 1 → 1,06 en inOutSine.
+
+### Aceptación medida (`py kx_rig2.py` → `evidencia/rig2/medidas.json`)
+
+| Criterio | Medida |
+|---|---|
+| Pies sin patinaje en apoyo | 6 tramos de apoyo en la escena, desplazamiento máx. 1e-13 px; ciclo puro caminar/correr: 0 u |
+| Personaje en dos | 0 frames impares distintos del par anterior |
+| Determinismo | lógica idéntica en dos pasadas; frame 86 renderizado dos veces: mismo sha (`2958666d…`) |
+| Tadeo en la reacción | 70,8 % del alto (silueta medida, frame 86) |
+| Rojo | 0 % sin número; 2,6 % con «$35» (≤ 8 %), nunca sobre Tadeo |
+| Cero lineal | sin `interpolate(` ni easing lineal en `rig2/` |
+| Siluetas | `hoja_biblia.png` (10 poses) y `silueta_reaccion.png` |
+| Tests | `py -m pytest -q tests` → 220 passed, 1 xfailed |
+
+Evidencia: `escena_rig2.mp4` · `frame_entrada/reaccion/hold/lipsync.png` ·
+`escena_frames.png` (hoja) · `lado_a_lado.png` (piloto F8 v2 vs rig v2).
+
+### Límites conocidos
+- En 3/4 y perfil la cara no cambia de expresión (solo parpadea).
+- La cola y los miembros en vista lateral son los tubos frontales: leen bien en
+  movimiento, más planos en pausa.
+- Costuras de pelaje en cuello y pecho con squash fuerte (heredado de v1).
+- En la sorpresa Tadeo da un pequeño salto (los pies se despegan ~40 u): se ve
+  como un brinco de susto, no como un fallo, pero no está pedido.
+- D2 sigue abierta: la escena hace hablar a Tadeo con la voz del narrador.

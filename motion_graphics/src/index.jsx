@@ -17,6 +17,8 @@ import { KxPizarraPrueba } from "./kx/KxPizarra";
 import { KxVideo } from "./kx/KxVideo";
 import { KxTadeo, KxTadeoHoja, KxTadeoLaminaMolde, KxTadeoMolde } from "./kx/KxTadeo";
 import { KxRig2Hoja, HOJA as RIG2_HOJA } from "./kx/rig2/Hoja";
+import { KxRig2Escena, KxRig2Vistas } from "./kx/rig2/Escena";
+import { ESCENA as RIG2_ESCENA } from "./kx/rig2/escenaPrueba";
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
@@ -200,6 +202,8 @@ const RemotionRoot = () => {
         width={RIG2_HOJA.ancho}
         height={RIG2_HOJA.alto}
       />
+      <Composition id="KxRig2Vistas" component={KxRig2Vistas} durationInFrames={1} fps={FPS} width={2400} height={1500} />
+      <Composition id="KxRig2Escena" component={KxRig2Escena} durationInFrames={RIG2_ESCENA.duracion} fps={FPS} width={WIDTH} height={HEIGHT} />
       <Composition
         id="KorexMotion"
         component={KorexMotion}
