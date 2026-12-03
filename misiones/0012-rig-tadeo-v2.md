@@ -115,7 +115,7 @@ anti-patrón «deslizarse sin ciclo» es casi inevitable).
 el turnaround (3/4 y perfil) a la misma escala que el frente, así que no se
 generó nada (coste 0) — `kx_vista.py` lo traza directamente.
 
-**D2 · ¿Tadeo habla? — SIGUE ABIERTA.** `STYLE.md` §1: «Tadeo no habla: hay un solo narrador en
+**D2 · ¿Tadeo habla? — RESUELTA: no, habla el narrador (Fabian, 3 dic 2026).** `STYLE.md` §1: «Tadeo no habla: hay un solo narrador en
 off». La orden pide cerrar la escena con una frase en lip-sync. ¿Excepción
 para esta prueba (el lip-sync queda como capacidad del rig) o la frase la dice
 el narrador y Tadeo solo reacciona?
@@ -192,7 +192,7 @@ Cámara 1 → 1,06 en inOutSine.
 | Siluetas | `hoja_biblia.png` (10 poses) y `silueta_reaccion.png` |
 | Tests | `py -m pytest -q tests` → 220 passed, 1 xfailed |
 
-Evidencia: `escena_rig2.mp4` · `frame_entrada/reaccion/hold/lipsync.png` ·
+Evidencia: `escena_rig2.mp4` · `frame_entrada/reaccion/hold/narrador.png` ·
 `escena_frames.png` (hoja) · `lado_a_lado.png` (piloto F8 v2 vs rig v2).
 
 ### Límites conocidos
@@ -202,4 +202,12 @@ Evidencia: `escena_rig2.mp4` · `frame_entrada/reaccion/hold/lipsync.png` ·
 - Costuras de pelaje en cuello y pecho con squash fuerte (heredado de v1).
 - En la sorpresa Tadeo da un pequeño salto (los pies se despegan ~40 u): se ve
   como un brinco de susto, no como un fallo, pero no está pedido.
-- D2 sigue abierta: la escena hace hablar a Tadeo con la voz del narrador.
+
+### D2 aplicada (3 dic 2026)
+La frase la dice el **narrador en off** (`qw_korex`); Tadeo no mueve la boca:
+escucha vivo (respira, parpadea, cabeza en micro-movimiento) y en «¿Otra vez?»
+se encoge un poco más (cabeza y orejas, curva suave, sin cambiar de pose). El
+lip-sync (`visemaEn`, 9 visemas, `frase_cues.json`) queda como capacidad del rig
+sin uso en KOREX. `frame_lipsync.png` → `frame_narrador.png`; test nuevo
+`test_tadeo_no_habla_en_la_escena`. Medidas iguales (patinaje 1e-13 px, 0 frames
+rotos en dos, sha idéntico, 70,8 %).

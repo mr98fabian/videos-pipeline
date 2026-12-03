@@ -4,7 +4,8 @@
 //   44-66   se para: perfil → 3/4 → frente, asienta
 //   60      aparece el número héroe
 //   66-120  anticipación → sorpresa (stretch, orejas arriba) → desplome (squash, slump) → hold 12
-//   118-    frase en lip-sync (cues de la voz qw_korex), con la cabeza siempre viva
+//   118-    el NARRADOR dice la frase (qw_korex, en off); Tadeo no habla (D2, Fabian
+//           3 dic 2026, STYLE §1): escucha vivo y se encoge en «¿Otra vez?»
 import { EASE, dos, mezcla } from "./mates.js";
 import { resolver, validarBeats } from "./timeline.js";
 import { andar, idle, parpadeo } from "./clips.js";
@@ -85,8 +86,14 @@ export const estadoEscena = (P, cues, frame) => {
     // hold vivo: el desplome respira y la cabeza se mueve mientras habla
     pose = idle(pose, f, 7);
   }
-  const mouth = visemaEn(cues, f);
-  if (mouth) pose = { ...pose, mouth };
+  // D2: Tadeo no habla. El lip-sync (visemaEn) queda como capacidad del rig, sin uso aquí.
+  if (f >= ESCENA.frase + 54) {
+    // «¿Otra vez?»: se encoge un poco más, sin cambiar de pose (orejas y cabeza)
+    const k = Math.min(1, (f - ESCENA.frase - 54) / 6);
+    const e = k * k * (3 - 2 * k);
+    pose = { ...pose, head: { ...pose.head, tilt: pose.head.tilt - 6 * e, dy: (pose.head.dy || 0) - 14 * e },
+      ears: { i: pose.ears.i + 10 * e, d: pose.ears.d + 10 * e } };
+  }
   const cam = ESCENA.camara;
   return {
     pose, x, y: ESCENA.sueloY, alto: ESCENA.tadeoAlto, pies,

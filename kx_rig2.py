@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent
 MG = ROOT / "motion_graphics"
 EVID = ROOT / "misiones" / "evidencia" / "rig2"
 PILOTO = ROOT.parent / "Videos" / "output" / "2026-11-29-kx-piloto-sobregiro" / "final-v2" / "plantilla_heroe.png"
-CLAVE = {"entrada": 20, "reaccion": 86, "hold": 112, "lipsync": 150}
+CLAVE = {"entrada": 20, "reaccion": 86, "hold": 112, "narrador": 150}
 NPX = "npx.cmd" if sys.platform == "win32" else "npx"
 
 

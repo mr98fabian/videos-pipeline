@@ -78,7 +78,7 @@ def test_cero_interpolate_lineal_sobre_tadeo():
 
 def test_escena_a_sangre_1080x1920():
     Image = pytest.importorskip("PIL.Image")
-    for k in ("entrada", "reaccion", "hold", "lipsync"):
+    for k in ("entrada", "reaccion", "hold", "narrador"):
         im = Image.open(EVID / f"frame_{k}.png").convert("RGB")
         assert im.size == (1080, 1920), k
         # sin barras: la primera y la última fila son escena (papel / suelo), no negro
@@ -86,7 +86,7 @@ def test_escena_a_sangre_1080x1920():
 
 
 def test_evidencia_completa():
-    for f in ("escena_rig2.mp4", "frame_entrada.png", "frame_reaccion.png", "frame_hold.png", "frame_lipsync.png",
+    for f in ("escena_rig2.mp4", "frame_entrada.png", "frame_reaccion.png", "frame_hold.png", "frame_narrador.png",
               "lado_a_lado.png", "escena_frames.png", "silueta_reaccion.png", "vistas_rig.png"):
         assert (EVID / f).exists(), f
 
@@ -100,3 +100,9 @@ def test_medidas_al_dia_con_la_logica():
     fresco = json.loads(r.stdout)
     for k in ("patinaje_ciclo_u", "frames_rotos_en_dos", "beats", "sigue_lag", "parpadeo_gaps", "clips_puros"):
         assert fresco[k] == M[k], f"{k} cambió: corre `py kx_rig2.py`"
+
+
+def test_tadeo_no_habla_en_la_escena():
+    """D2 (Fabian, 3 dic 2026): habla el narrador; la escena no mueve la boca de Tadeo."""
+    s = FUENTES["escenaPrueba.js"]
+    assert "pose = { ...pose, mouth" not in s
