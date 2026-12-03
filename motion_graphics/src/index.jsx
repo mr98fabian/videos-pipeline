@@ -16,6 +16,7 @@ import { KxNucleo } from "./kx/KxNucleo";
 import { KxPizarraPrueba } from "./kx/KxPizarra";
 import { KxVideo } from "./kx/KxVideo";
 import { KxTadeo, KxTadeoHoja, KxTadeoLaminaMolde, KxTadeoMolde } from "./kx/KxTadeo";
+import { KxRig2Hoja, HOJA as RIG2_HOJA } from "./kx/rig2/Hoja";
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
@@ -190,6 +191,14 @@ const RemotionRoot = () => {
         width={3600}
         height={2750}
         defaultProps={{ hojaMadre: "kxm/tadeo/model_sheet.png", celdas: { poses: [], cabezas: [], siluetas: [], comparacion: [], expresiones: [], miradas: [] } }}
+      />
+      <Composition
+        id="KxRig2Hoja"
+        component={KxRig2Hoja}
+        durationInFrames={1}
+        fps={FPS}
+        width={RIG2_HOJA.ancho}
+        height={RIG2_HOJA.alto}
       />
       <Composition
         id="KorexMotion"

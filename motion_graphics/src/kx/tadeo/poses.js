@@ -262,7 +262,9 @@ export const piernaPuntos = (lado, piernas) => {
   const f = Math.max(0, Math.min(1, piernas.flexion || 0));
   const cadera = [s * RIG.cadera[0], RIG.cadera[1] + salto];
   const rodilla = [s * (RIG.rodilla[0] + f * 45), RIG.rodilla[1] + salto - f * 12];
-  const tobillo = [s * RIG.tobillo[0] * piernas.apertura, RIG.tobillo[1] + salto];
+  // Rig v2: objetivo explícito del tobillo por pierna (objI / objD, unidades del rig)
+  const obj = piernas[lado === "I" ? "objI" : "objD"];
+  const tobillo = obj ? [obj[0], obj[1] + salto] : [s * RIG.tobillo[0] * piernas.apertura, RIG.tobillo[1] + salto];
   return [cadera, rodilla, tobillo];
 };
 

@@ -1,0 +1,977 @@
+{
+ "version": 1,
+ "nota": "Biblia de Tadeo, rig v2 (misión A). DATOS, no código: el rig (rig2/pose.js) y los tests leen este archivo. Unidades del rig: u, y hacia arriba, origen en el punto medio de los pies, alto 1000 u. L/R = lado de PANTALLA (L = izquierda de pantalla = lado «I» del rig v1).",
+ "biblia": {
+  "proporciones": {
+   "alto_u": 1000,
+   "cabeza_de_alto": 0.42,
+   "cabezas_de_alto": 2.4,
+   "hombro": [
+    132.1,
+    602.6
+   ],
+   "cadera": [
+    133.3,
+    221.5
+   ],
+   "tobillo": [
+    112.1,
+    89.7
+   ],
+   "largo_brazo_u": 234.8,
+   "largo_pierna_u": 136.9,
+   "grosor_brazo_u": 58.9,
+   "grosor_pierna_u": 67.8,
+   "nota": "medidas de la TRAZA de la hoja madre (biblioteca.json → rig); cabeza grande + cuerpo pera + piernas cortas = lectura infantil del rubber hose; nunca alargar piernas para «estilizar»"
+  },
+  "silueta": [
+   "orejas redondas separadas: se leen en negro sólido",
+   "antifaz + hocico crema: la cara lee aun en 3/4",
+   "cola anillada de 3 segmentos visibles detrás de la cadera",
+   "guantes blancos de 4 dedos (3 + pulgar) más grandes que la muñeca",
+   "pose clara = brazos FUERA de la masa del torso en toda pose de acción"
+  ],
+  "linea_u": {
+   "exterior": 7.3,
+   "interior": 5.0,
+   "fina": 3.6,
+   "nota": "pesos medidos en la madre; a 640 px de alto ≈ 4,7 / 3,2 / 2,3 px"
+  },
+  "paleta": {
+   "INK": "#111111",
+   "PAPER": "#F4F1EA",
+   "DEBT": "#C8102E",
+   "tadeo": "solo INK, PAPER y la recta INK→PAPER (TADEO_TONE); el rojo DEBT NUNCA toca a Tadeo, solo al número de deuda",
+   "fuente": "motion_graphics/src/kx/tokens.js"
+  },
+  "extremidades": "mangueras Bézier de largo fijo con taper (perfil trazado), IK de curva hacia la mano o el pie; nunca codos ni rodillas en ángulo",
+  "animacion": {
+   "fps_render": 30,
+   "fps_personaje": 15,
+   "on_twos": true,
+   "deterministico": "boil, springs y parpadeo = funciones puras del frame + semilla",
+   "lineal_prohibido": true
+  }
+ },
+ "vistas": {
+  "frente": {
+   "gira": 0.0,
+   "estado": "trazada (hoja madre)"
+  },
+  "tres_cuartos_izq": {
+   "gira": -0.6,
+   "estado": "PENDIENTE DE FABIAN: falso 3/4 por paralaje (opción A) o cabeza trazada nueva (opción B)"
+  },
+  "tres_cuartos_der": {
+   "gira": 0.6,
+   "estado": "PENDIENTE DE FABIAN: espejo de tres_cuartos_izq"
+  },
+  "perfil_izq": {
+   "gira": -1.0,
+   "estado": "PENDIENTE DE FABIAN: el paralaje no llega a perfil; requiere dibujo nuevo"
+  },
+  "perfil_der": {
+   "gira": 1.0,
+   "estado": "PENDIENTE DE FABIAN: espejo de perfil_izq"
+  }
+ },
+ "expresiones_v1": [
+  "sonrisa",
+  "asombro",
+  "triste",
+  "decidido",
+  "guino",
+  "risa",
+  "grito",
+  "confundido",
+  "codicia",
+  "estafado"
+ ],
+ "expresiones_nuevas": {
+  "susto": {
+   "id": "susto",
+   "cejaI": {
+    "interior": 22,
+    "exterior": 22,
+    "arco": 14
+   },
+   "cejaD": {
+    "interior": 22,
+    "exterior": 22,
+    "arco": 14
+   },
+   "parpadoI": 0,
+   "parpadoD": 0,
+   "cerradoI": false,
+   "cerradoD": false,
+   "ojo": 1.16,
+   "pupila": 0.55,
+   "boca": "susto",
+   "mandibula": 58,
+   "lagrima": false
+  },
+  "abatido": {
+   "id": "abatido",
+   "cejaI": {
+    "interior": 12.74,
+    "exterior": -16.74,
+    "arco": 0
+   },
+   "cejaD": {
+    "interior": 12.74,
+    "exterior": -16.74,
+    "arco": 0
+   },
+   "parpadoI": 0.55,
+   "parpadoD": 0.55,
+   "cerradoI": false,
+   "cerradoD": false,
+   "ojo": 1,
+   "pupila": 0.9,
+   "boca": "triste",
+   "mandibula": 0,
+   "lagrima": false
+  }
+ },
+ "visemas": {
+  "reposo": {
+   "boca": "sonrisa",
+   "mandibula": 0,
+   "rhubarb": "X"
+  },
+  "cerrada": {
+   "boca": "apretada",
+   "mandibula": 0,
+   "rhubarb": "A"
+  },
+  "MBP": {
+   "boca": "mbp",
+   "mandibula": 0,
+   "rhubarb": "A"
+  },
+  "FV": {
+   "boca": "fv",
+   "mandibula": 10,
+   "rhubarb": "G"
+  },
+  "abierta": {
+   "boca": "abierta",
+   "mandibula": 30,
+   "rhubarb": "D"
+  },
+  "O": {
+   "boca": "o",
+   "mandibula": 0,
+   "rhubarb": "E"
+  },
+  "sonrisa": {
+   "boca": "ancha",
+   "mandibula": 0,
+   "rhubarb": "B"
+  },
+  "susto": {
+   "boca": "susto",
+   "mandibula": 58,
+   "rhubarb": null
+  },
+  "esfuerzo": {
+   "boca": "dientes",
+   "mandibula": 16,
+   "rhubarb": "C"
+  }
+ },
+ "manos": {
+  "abierta": {
+   "guante": "abierta",
+   "nota": "trazada de la madre"
+  },
+  "puno": {
+   "guante": "puno"
+  },
+  "senala": {
+   "guante": "senala"
+  },
+  "palma": {
+   "guante": "palma"
+  },
+  "agarra": {
+   "guante": "agarra"
+  },
+  "pulgar": {
+   "guante": "pulgar",
+   "nota": "nueva v2"
+  },
+  "garra": {
+   "guante": "garra",
+   "nota": "nueva v2: pánico, dedos abiertos"
+  },
+  "relajada": {
+   "guante": "relajada",
+   "nota": "nueva v2: colgando, dedos sueltos"
+  }
+ },
+ "pies": {
+  "plantado": {
+   "pivote": "talon",
+   "angulo": 0,
+   "sx": 1,
+   "sy": 1
+  },
+  "punta": {
+   "pivote": "punta",
+   "angulo": 24,
+   "sx": 1,
+   "sy": 1,
+   "nota": "despegue: talón arriba"
+  },
+  "puntillas": {
+   "pivote": "punta",
+   "angulo": 48,
+   "sx": 0.96,
+   "sy": 1.04
+  },
+  "talon": {
+   "pivote": "talon",
+   "angulo": -22,
+   "sx": 1,
+   "sy": 1,
+   "nota": "contacto de caminar: punta arriba"
+  },
+  "colgando": {
+   "pivote": "tobillo",
+   "angulo": 38,
+   "sx": 1,
+   "sy": 1,
+   "nota": "pie en el aire"
+  },
+  "aplastado": {
+   "pivote": "talon",
+   "angulo": 0,
+   "sx": 1.18,
+   "sy": 0.8,
+   "nota": "aterrizaje / peso"
+  }
+ },
+ "poses": {
+  "neutro": {
+   "id": "neutro",
+   "root": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "torsoSquash": 1.0,
+   "torsoLean": 0,
+   "head": {
+    "view": "frente",
+    "tilt": 0,
+    "look": "camara",
+    "dy": 0
+   },
+   "armL": {
+    "target": [
+     -244,
+     397
+    ],
+    "bend": -0.15,
+    "handSwap": "abierta",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "armR": {
+    "target": [
+     245,
+     397
+    ],
+    "bend": 0.15,
+    "handSwap": "abierta",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -112,
+     90
+    ],
+    "footSwap": "plantado"
+   },
+   "legR": {
+    "target": [
+     112,
+     90
+    ],
+    "footSwap": "plantado"
+   },
+   "tail": {
+    "rizo": 0.3,
+    "alza": 0,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": 0,
+    "d": 0,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "sonrisa",
+   "mouth": null,
+   "nota": "idle base"
+  },
+  "anticipacion": {
+   "id": "anticipacion",
+   "root": {
+    "x": 0,
+    "y": -10,
+    "rot": 0
+   },
+   "torsoSquash": 0.88,
+   "torsoLean": 4,
+   "head": {
+    "view": "frente",
+    "tilt": -6,
+    "look": "camara",
+    "dy": -18
+   },
+   "armL": {
+    "target": [
+     -250,
+     300
+    ],
+    "bend": 0.6,
+    "handSwap": "puno",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "armR": {
+    "target": [
+     250,
+     300
+    ],
+    "bend": -0.6,
+    "handSwap": "puno",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -150,
+     90
+    ],
+    "footSwap": "plantado"
+   },
+   "legR": {
+    "target": [
+     150,
+     90
+    ],
+    "footSwap": "plantado"
+   },
+   "tail": {
+    "rizo": 0.1,
+    "alza": -10,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": 10,
+    "d": 10,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "decidido",
+   "mouth": null,
+   "nota": "agacharse antes de la sorpresa: squash + brazos atrás"
+  },
+  "sorpresa": {
+   "id": "sorpresa",
+   "root": {
+    "x": 0,
+    "y": 14,
+    "rot": 0
+   },
+   "torsoSquash": 1.14,
+   "torsoLean": -6,
+   "head": {
+    "view": "frente",
+    "tilt": 4,
+    "look": "camara",
+    "dy": 24
+   },
+   "armL": {
+    "target": [
+     -330,
+     760
+    ],
+    "bend": 0.5,
+    "handSwap": "garra",
+    "handRot": 20,
+    "layer": "delante"
+   },
+   "armR": {
+    "target": [
+     330,
+     760
+    ],
+    "bend": -0.5,
+    "handSwap": "garra",
+    "handRot": 20,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -100,
+     90
+    ],
+    "footSwap": "puntillas"
+   },
+   "legR": {
+    "target": [
+     100,
+     90
+    ],
+    "footSwap": "puntillas"
+   },
+   "tail": {
+    "rizo": 0.9,
+    "alza": 30,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": -18,
+    "d": -18,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "susto",
+   "mouth": "susto",
+   "nota": "stretch: todo hacia arriba, orejas arriba"
+  },
+  "desplome": {
+   "id": "desplome",
+   "root": {
+    "x": 0,
+    "y": -6,
+    "rot": 0
+   },
+   "torsoSquash": 0.86,
+   "torsoLean": 10,
+   "head": {
+    "view": "frente",
+    "tilt": -12,
+    "look": "camara",
+    "dy": -40
+   },
+   "armL": {
+    "target": [
+     -170,
+     250
+    ],
+    "bend": 0.4,
+    "handSwap": "relajada",
+    "handRot": -10,
+    "layer": "delante"
+   },
+   "armR": {
+    "target": [
+     170,
+     250
+    ],
+    "bend": -0.4,
+    "handSwap": "relajada",
+    "handRot": -10,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -130,
+     90
+    ],
+    "footSwap": "aplastado"
+   },
+   "legR": {
+    "target": [
+     130,
+     90
+    ],
+    "footSwap": "aplastado"
+   },
+   "tail": {
+    "rizo": -0.5,
+    "alza": -22,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": 26,
+    "d": 26,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "abatido",
+   "mouth": null,
+   "nota": "squash + slump: cabeza cae, orejas caídas"
+  },
+  "senalar": {
+   "id": "senalar",
+   "root": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "torsoSquash": 1.0,
+   "torsoLean": -3,
+   "head": {
+    "view": "frente",
+    "tilt": 6,
+    "look": "der",
+    "dy": 0
+   },
+   "armL": {
+    "target": [
+     -205,
+     420
+    ],
+    "bend": -0.3,
+    "handSwap": "puno",
+    "handRot": 0,
+    "layer": "detras"
+   },
+   "armR": {
+    "target": [
+     350,
+     640
+    ],
+    "bend": 0.8,
+    "handSwap": "senala",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -112,
+     90
+    ],
+    "footSwap": "plantado"
+   },
+   "legR": {
+    "target": [
+     125,
+     90
+    ],
+    "footSwap": "punta"
+   },
+   "tail": {
+    "rizo": 0.4,
+    "alza": 6,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": 0,
+    "d": -6,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "decidido",
+   "mouth": null,
+   "nota": "señala a pantalla derecha"
+  },
+  "encogerse": {
+   "id": "encogerse",
+   "root": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "torsoSquash": 0.95,
+   "torsoLean": 0,
+   "head": {
+    "view": "frente",
+    "tilt": 12,
+    "look": "camara",
+    "dy": 0
+   },
+   "armL": {
+    "target": [
+     -320,
+     560
+    ],
+    "bend": -1.2,
+    "handSwap": "palma",
+    "handRot": -30,
+    "layer": "delante"
+   },
+   "armR": {
+    "target": [
+     320,
+     560
+    ],
+    "bend": 1.2,
+    "handSwap": "palma",
+    "handRot": -30,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -112,
+     90
+    ],
+    "footSwap": "plantado"
+   },
+   "legR": {
+    "target": [
+     112,
+     90
+    ],
+    "footSwap": "plantado"
+   },
+   "tail": {
+    "rizo": 0.3,
+    "alza": 0,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": 8,
+    "d": -8,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "confundido",
+   "mouth": null,
+   "nota": "shrug: palmas arriba, cabeza ladeada"
+  },
+  "panico": {
+   "id": "panico",
+   "root": {
+    "x": 0,
+    "y": 4,
+    "rot": 0
+   },
+   "torsoSquash": 1.08,
+   "torsoLean": -4,
+   "head": {
+    "view": "frente",
+    "tilt": -4,
+    "look": "camara",
+    "dy": 0
+   },
+   "armL": {
+    "target": [
+     -140,
+     820
+    ],
+    "bend": 1.6,
+    "handSwap": "garra",
+    "handRot": -60,
+    "layer": "delante"
+   },
+   "armR": {
+    "target": [
+     140,
+     820
+    ],
+    "bend": -1.6,
+    "handSwap": "garra",
+    "handRot": -60,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -150,
+     90
+    ],
+    "footSwap": "punta"
+   },
+   "legR": {
+    "target": [
+     150,
+     90
+    ],
+    "footSwap": "talon"
+   },
+   "tail": {
+    "rizo": 1.0,
+    "alza": 35,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": -20,
+    "d": -20,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "susto",
+   "mouth": "susto",
+   "nota": "manos a la cabeza"
+  },
+  "celebrar": {
+   "id": "celebrar",
+   "root": {
+    "x": 0,
+    "y": 40,
+    "rot": 0
+   },
+   "torsoSquash": 1.1,
+   "torsoLean": 0,
+   "head": {
+    "view": "frente",
+    "tilt": 0,
+    "look": "camara",
+    "dy": 0
+   },
+   "armL": {
+    "target": [
+     -205,
+     860
+    ],
+    "bend": -0.3,
+    "handSwap": "puno",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "armR": {
+    "target": [
+     205,
+     860
+    ],
+    "bend": 0.3,
+    "handSwap": "puno",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -90,
+     70
+    ],
+    "footSwap": "colgando"
+   },
+   "legR": {
+    "target": [
+     140,
+     60
+    ],
+    "footSwap": "colgando"
+   },
+   "tail": {
+    "rizo": 0.9,
+    "alza": 28,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": -12,
+    "d": -12,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "risa",
+   "mouth": "abierta",
+   "nota": "salto con puños arriba"
+  },
+  "caminar_contacto": {
+   "id": "caminar_contacto",
+   "root": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "torsoSquash": 1.0,
+   "torsoLean": -2,
+   "head": {
+    "view": "frente",
+    "tilt": 0,
+    "look": "der",
+    "dy": 0
+   },
+   "armL": {
+    "target": [
+     -150,
+     430
+    ],
+    "bend": 0.5,
+    "handSwap": "relajada",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "armR": {
+    "target": [
+     300,
+     380
+    ],
+    "bend": -0.3,
+    "handSwap": "relajada",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -170,
+     90
+    ],
+    "footSwap": "talon"
+   },
+   "legR": {
+    "target": [
+     60,
+     95
+    ],
+    "footSwap": "punta"
+   },
+   "tail": {
+    "rizo": 0.35,
+    "alza": 4,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": 0,
+    "d": 0,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "sonrisa",
+   "mouth": null,
+   "nota": "contacto: talón delante, brazo opuesto delante (vista pendiente)"
+  },
+  "correr_pasada": {
+   "id": "correr_pasada",
+   "root": {
+    "x": 0,
+    "y": 18,
+    "rot": 0
+   },
+   "torsoSquash": 1.04,
+   "torsoLean": -12,
+   "head": {
+    "view": "frente",
+    "tilt": -6,
+    "look": "der",
+    "dy": 0
+   },
+   "armL": {
+    "target": [
+     -270,
+     520
+    ],
+    "bend": 1.1,
+    "handSwap": "puno",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "armR": {
+    "target": [
+     240,
+     360
+    ],
+    "bend": -0.8,
+    "handSwap": "puno",
+    "handRot": 0,
+    "layer": "delante"
+   },
+   "legL": {
+    "target": [
+     -60,
+     90
+    ],
+    "footSwap": "plantado"
+   },
+   "legR": {
+    "target": [
+     90,
+     170
+    ],
+    "footSwap": "colgando"
+   },
+   "tail": {
+    "rizo": 0.6,
+    "alza": 18,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 3
+    }
+   },
+   "ears": {
+    "i": 10,
+    "d": 10,
+    "spring": {
+     "k": 0.18,
+     "d": 0.72,
+     "lag": 2
+    }
+   },
+   "expression": "decidido",
+   "mouth": null,
+   "nota": "pasada de correr: torso adelante, rodilla arriba (vista pendiente)"
+  }
+ },
+ "clips_previstos": [
+  "idle",
+  "walk",
+  "run",
+  "jump",
+  "point",
+  "shrug",
+  "panic",
+  "celebrate"
+ ]
+}

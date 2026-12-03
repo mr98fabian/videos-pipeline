@@ -84,6 +84,10 @@ const FORMAS = {
   puno: [ell(70, 0, 54, 58), cir(112, 34, 22), cir(120, 0, 23), cir(112, -34, 22), cap([62, 44], [104, 22], 30)],
   senala: [ell(70, 0, 54, 58), cap([96, -28], [196, -30], 32), cir(112, 12, 22), cir(106, 42, 20), cap([60, 46], [100, 30], 30)],
   agarra: [ell(70, 0, 54, 58), cap([92, -30], [152, -18], 30), cap([62, 46], [146, 4], 30), cir(104, -50, 18)],
+  // Rig v2 (misión A): tres manos más para el catálogo de 8 (rig2/biblia.json).
+  pulgar: [ell(70, 0, 54, 58), cir(112, 30, 22), cir(118, -4, 23), cir(108, -38, 21), cap([62, 44], [78, 128], 32)],
+  garra: [ell(68, 0, 50, 54), cap([98, 30], [176, 84], 30), cap([106, 0], [196, -4], 30), cap([98, -30], [168, -84], 30), cap([54, 46], [62, 116], 30)],
+  relajada: [ell(72, 0, 52, 56), cap([100, 22], [148, 34], 30), cap([104, -6], [152, -12], 30), cap([94, -32], [136, -48], 28), cap([58, 44], [92, 60], 28)],
 };
 // líneas interiores: curvas cuadráticas [inicio, control, fin]
 const INTERIOR = {
@@ -91,6 +95,9 @@ const INTERIOR = {
   puno: [[[100, 18], [115, 17], [130, 16]], [[100, -18], [115, -17], [130, -16]]],
   senala: [[[98, 28], [111, 27], [124, 26]]],
   agarra: [[[96, -6], [120, 0], [140, -8]]],
+  pulgar: [[[100, 14], [114, 13], [128, 12]], [[98, -20], [112, -21], [126, -22]]],
+  garra: [[[60, -18], [78, -4], [94, -20]]],
+  relajada: [[[96, 8], [112, 9], [128, 8]], [[94, -20], [110, -21], [124, -24]]],
 };
 // escala de los guantes construidos = largo del guante trazado / largo del construido (≈ 193 u)
 const _gl = (lado) => caja(TRAZA.guantes[lado].forma)[2];
@@ -128,6 +135,22 @@ export const Guante = ({ tipo = "abierta", angulo = 0, espejo = 1, x = 0, y = 0,
 };
 
 // ------------------------------------------------------------ miembros
+// Rig v2: un pie suelto con su swap (hoja de la Biblia); tobillo en el origen.
+export const Pie = ({ lado = "D", swap = null }) => (
+  <g transform={pieSwapTr(lado, swap)}><Pieza p={TRAZA.pies[lado]} tono={C.mask} /></g>
+);
+// Rig v2: swap de pie (rig2/biblia.json → pies). Gira el pie trazado alrededor
+// del talón, la punta o el tobillo y lo aplasta; sin swap, la identidad exacta.
+const pieSwapTr = (lado, sw) => {
+  if (!sw) return "";
+  const [x0, y0, x1] = caja(TRAZA.pies[lado].forma);
+  const punta = Math.abs(x0) > Math.abs(x1) ? x0 : x1;
+  const talon = punta === x0 ? x1 : x0;
+  const s = punta > 0 ? 1 : -1; // girar «la punta hacia abajo» es igual en los dos lados
+  const px = sw.pivote === "punta" ? punta : sw.pivote === "talon" ? talon : 0;
+  const py = sw.pivote === "tobillo" ? 0 : y0;
+  return `translate(${px} ${py}) rotate(${-s * (sw.angulo || 0)}) scale(${sw.sx || 1} ${sw.sy || 1}) translate(${-px} ${-py})`;
+};
 // R3: las sombras de los miembros, ancladas una vez a su espina neutra.
 const anclarSombras = (p, nodos) => (p.sombras || []).map((s) => ({ tono: s.tono, forma: anclar(s.forma, nodos) }));
 const deformarSombras = (a, e) => a.map((s) => ({ tono: s.tono, forma: deformar(s.forma, e) }));
@@ -223,7 +246,9 @@ const Pierna = ({ lado, piernas, uid = "t" }) => {
         extFin={DENTRO_PIE * Math.max(P.izq[P.izq.length - 1], P.der[P.der.length - 1])}
         sombras={deformarSombras(PIERNA0[lado].s, e)} />
       <g transform={`translate(${t[0]} ${t[1]}) rotate(${giro})`}>
-        <Pieza p={TRAZA.pies[lado]} tono={C.mask} />
+        <g transform={pieSwapTr(lado, piernas[lado === "I" ? "pieSwapI" : "pieSwapD"])}>
+          <Pieza p={TRAZA.pies[lado]} tono={C.mask} />
+        </g>
       </g>
     </g>
   );
@@ -311,6 +336,7 @@ const BOCAS = {
   ondulada: { de: "decidido", sx: 0.7, sy: 1.0, rot: -7 },
   ancha: { de: "frente", sx: 1.12, sy: 1.3 },
   temblorosa: { de: "triste", sx: 0.92, sy: 1.25, rot: 4 },
+  mbp: { de: "decidido", sx: 0.72, sy: 0.45 }, // labios apretados hacia dentro (visema M/B/P)
 };
 
 // Risa y grito (punto 10): la barbilla DEL PROPIO CRÁNEO baja y la boca se
@@ -338,8 +364,8 @@ const mandibula = (polys, m) => polys.map((p) => p.map(([x, y]) => {
 const bajarPieza = (p, m) => ({ ...p, forma: mandibula(p.forma, m), tinta: mandibula(p.tinta, m),
   sombras: (p.sombras || []).map((s) => ({ ...s, forma: mandibula(s.forma, m) })) });
 
-const BocaAbierta = ({ m, uid }) => {
-  const xs = Array.from({ length: 33 }, (_, i) => X_CEN - X_COM + (2 * X_COM * i) / 32);
+const BocaAbierta = ({ m, uid, dientes = false, ancho = 1 }) => {
+  const xs = Array.from({ length: 33 }, (_, i) => X_CEN + ancho * (-X_COM + (2 * X_COM * i) / 32));
   const arriba = xs.map((x) => [x, ySonrisa(x)]);
   const abajo = xs.map((x) => [x, ySonrisa(x) - 0.85 * m * (1 - ((x - X_CEN) / X_COM) ** 2)]).reverse();
   const d = cerrado([[...arriba, ...abajo]]);
@@ -351,14 +377,21 @@ const BocaAbierta = ({ m, uid }) => {
       <path d={d} fill={C.ink} />
       <g clipPath={`url(#${id})`}>
         <path d={cerrado([[...arriba, ...arriba.map(([x, y]) => [x, y - 16]).reverse()]])} fill={C.white} />
-        <ellipse cx={X_CEN} cy={fondo + 4} rx={X_COM * 0.5} ry={Math.max(10, 0.28 * m)} fill={C.mask} />
+        {dientes ? (
+          <g>
+            <path d={d} fill={C.white} />
+            <path d={`M ${X_CEN - X_COM} ${ySonrisa(X_CEN) - 0.45 * m} L ${X_CEN + X_COM} ${ySonrisa(X_CEN) - 0.45 * m}`} stroke={C.ink} strokeWidth={L.interior} />
+          </g>
+        ) : <ellipse cx={X_CEN} cy={fondo + 4} rx={X_COM * 0.5 * ancho} ry={Math.max(10, 0.28 * m)} fill={C.mask} />}
       </g>
       <Tinta polys={TRAZA.boca_sonrisa} />
     </g>
   );
 };
 
-const ABIERTAS = new Set(["risa", "grito"]);
+const ABIERTAS = new Set(["risa", "grito", "abierta", "fv", "susto", "dientes"]);
+// apertura mínima de mandíbula por boca abierta (u); risa y grito, las de siempre
+const MIN_M = { fv: 10, dientes: 14 };
 const Boca = ({ tipo, x }) => {
   if (ABIERTAS.has(tipo)) return null; // se abre en la cara, aparte
   if (tipo === "o") {
@@ -495,7 +528,7 @@ export const CabezaPartes = ({ cabeza, cara, mirada, orejas, mechon = 0, uid = "
   const clip = `${uid}-craneo`;
   const fc = EXPR[FUENTE_CERRADO[cara.boca]];
   const abierta = ABIERTAS.has(cara.boca);
-  const m = abierta ? Math.max(20, cara.mandibula) : 0;
+  const m = abierta ? Math.max(MIN_M[cara.boca] ?? 20, cara.mandibula) : 0;
   const craneo = m ? bajarPieza(TRAZA.craneo, m) : TRAZA.craneo;
   const crema = m ? mandibula(TRAZA.crema_cara, m) : TRAZA.crema_cara;
   const oreja = (lado) => {
@@ -539,7 +572,7 @@ export const CabezaPartes = ({ cabeza, cara, mirada, orejas, mechon = 0, uid = "
         </g>
         <Ceja lado="I" ceja={cara.cejaI} dx={ex} />
         <Ceja lado="D" ceja={cara.cejaD} dx={ex} />
-        {abierta ? <g transform={`translate(${0.9 * G} 0)`}><BocaAbierta m={m} uid={uid} /></g> : null}
+        {abierta ? <g transform={`translate(${0.9 * G} 0)`}><BocaAbierta m={m} uid={uid} dientes={cara.boca === "dientes"} ancho={cara.boca === "susto" ? 0.8 : 1} /></g> : null}
         <g transform={`translate(${G} 0)`}>
           <Tinta polys={TRAZA.nariz.forma} />
           <Tinta polys={TRAZA.nariz.brillo} color={C.white} />
