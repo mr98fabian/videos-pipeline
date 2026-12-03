@@ -1,0 +1,4 @@
+{
+ "_nota": "Ajustes de pesos del skinning (rig v3). Cada regla fuerza los pesos de los puntos de piel dentro de su caja (unidades del rig). Vacío = caída automática pura.",
+ "ajustes": []
+}

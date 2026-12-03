@@ -1,0 +1,187 @@
+{
+ "patinaje": {
+  "tramos": 6,
+  "max_u": 2.842170943040401e-14
+ },
+ "auditoria_curvas": {
+  "canales": 45,
+  "lineales": [],
+  "curvas": [
+   "inOut",
+   "out",
+   "outBack",
+   "extremo"
+  ]
+ },
+ "moving_hold": {
+  "ventanas": 40,
+  "quietas": 0
+ },
+ "ojos_lideran": [
+  {
+   "beat": "mirar",
+   "ojos": 33,
+   "cabeza": 36,
+   "ventaja": 3
+  },
+  {
+   "beat": "anticipacion",
+   "ojos": 39,
+   "cabeza": 42,
+   "ventaja": 3
+  },
+  {
+   "beat": "sorpresa",
+   "ojos": 47,
+   "cabeza": 50,
+   "ventaja": 3
+  },
+  {
+   "beat": "recula",
+   "ojos": 79,
+   "cabeza": 82,
+   "ventaja": 3
+  },
+  {
+   "beat": "desplome",
+   "ojos": 103,
+   "cabeza": 106,
+   "ventaja": 3
+  }
+ ],
+ "determinista": true,
+ "acentos_voz": [
+  86,
+  120
+ ],
+ "aterrizajes_pose": [
+  86,
+  120
+ ],
+ "beats": [
+  {
+   "pose": "neutro",
+   "frameIn": 0,
+   "dur": 2,
+   "curva": null,
+   "anticipacion": 0
+  },
+  {
+   "pose": "mirar",
+   "frameIn": 32,
+   "dur": 4,
+   "curva": "out",
+   "anticipacion": 0
+  },
+  {
+   "pose": "anticipacion",
+   "frameIn": 38,
+   "dur": 6,
+   "curva": null,
+   "anticipacion": 0
+  },
+  {
+   "pose": "sorpresa",
+   "frameIn": 46,
+   "dur": 8,
+   "curva": "extremo",
+   "anticipacion": 0
+  },
+  {
+   "pose": "recula",
+   "frameIn": 78,
+   "dur": 6,
+   "curva": "outBack",
+   "anticipacion": 0
+  },
+  {
+   "pose": "desplome",
+   "frameIn": 102,
+   "dur": 12,
+   "curva": "extremo",
+   "anticipacion": 4
+  }
+ ],
+ "canales": {
+  "ojos": {
+   "lag": 0,
+   "paso": 1
+  },
+  "cejas": {
+   "lag": 0,
+   "paso": 1
+  },
+  "cara": {
+   "lag": 2,
+   "paso": 2
+  },
+  "raiz": {
+   "lag": 2,
+   "paso": 2
+  },
+  "piernas": {
+   "lag": 2,
+   "paso": 2
+  },
+  "cabeza": {
+   "lag": 3,
+   "paso": 2
+  },
+  "lomo": {
+   "lag": 4,
+   "paso": 2
+  },
+  "pecho": {
+   "lag": 4,
+   "paso": 2
+  },
+  "brazos": {
+   "lag": 4,
+   "paso": 2
+  }
+ },
+ "caminar": {
+  "S": 300,
+  "alto": 44,
+  "bob": 16,
+  "cadera": -87,
+  "hombro": -88
+ },
+ "en_dos_frente": 0,
+ "_dos": 2,
+ "_armar_ok": true,
+ "determinismo_pixel": {
+  "a": "45b35b131b768487",
+  "b": "45b35b131b768487",
+  "igual": true
+ },
+ "silueta": {
+  "desplome": {
+   "manchas": 1,
+   "hueco_max_px": 7895,
+   "huecos": 16,
+   "alto_fraccion": 0.562
+  },
+  "sorpresa": {
+   "manchas": 1,
+   "hueco_max_px": 150,
+   "huecos": 11,
+   "alto_fraccion": 0.73
+  },
+  "caminar": {
+   "manchas": 1,
+   "hueco_max_px": 135,
+   "huecos": 3,
+   "alto_fraccion": 0.577
+  }
+ },
+ "render": {
+  "proto_s": 30.4,
+  "proto_frames": 170,
+  "s_por_frame": 0.179,
+  "caminar_s": 10.4,
+  "caminar_frames": 60,
+  "still_medio_s": 6.4,
+  "nota": "1080×1920, render de Remotion con la concurrencia por defecto, en el PC de Fabian; incluye el arranque del bundle"
+ }
+}

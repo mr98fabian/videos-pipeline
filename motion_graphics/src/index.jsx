@@ -19,6 +19,8 @@ import { KxTadeo, KxTadeoHoja, KxTadeoLaminaMolde, KxTadeoMolde } from "./kx/KxT
 import { KxRig2Hoja, HOJA as RIG2_HOJA } from "./kx/rig2/Hoja";
 import { KxRig2Escena, KxRig2Vistas } from "./kx/rig2/Escena";
 import { ESCENA as RIG2_ESCENA } from "./kx/rig2/escenaPrueba";
+import { KxRig3Caminar, KxRig3Proto, KxRig3Tira } from "./kx/rig3/Escena3";
+import { CAM3, ESC3 } from "./kx/rig3/logica3";
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
@@ -203,6 +205,9 @@ const RemotionRoot = () => {
         height={RIG2_HOJA.alto}
       />
       <Composition id="KxRig2Vistas" component={KxRig2Vistas} durationInFrames={1} fps={FPS} width={2400} height={1500} />
+      <Composition id="KxRig3Proto" component={KxRig3Proto} durationInFrames={ESC3.duracion} fps={FPS} width={WIDTH} height={HEIGHT} />
+      <Composition id="KxRig3Caminar" component={KxRig3Caminar} durationInFrames={CAM3.duracion} fps={FPS} width={WIDTH} height={HEIGHT} />
+      <Composition id="KxRig3Tira" component={KxRig3Tira} durationInFrames={1} fps={FPS} width={2400} height={900} />
       <Composition id="KxRig2Escena" component={KxRig2Escena} durationInFrames={RIG2_ESCENA.duracion} fps={FPS} width={WIDTH} height={HEIGHT} />
       <Composition
         id="KorexMotion"

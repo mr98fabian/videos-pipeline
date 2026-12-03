@@ -211,3 +211,89 @@ lip-sync (`visemaEn`, 9 visemas, `frase_cues.json`) queda como capacidad del rig
 sin uso en KOREX. `frame_lipsync.png` → `frame_narrador.png`; test nuevo
 `test_tadeo_no_habla_en_la_escena`. Medidas iguales (patinaje 1e-13 px, 0 frames
 rotos en dos, sha idéntico, 70,8 %).
+
+---
+
+## Rig v3 — rig esquelético profesional (orden de Fabian / investigación de Mijo, 3 dic 2026)
+
+Misma rama (`feat/rig-tadeo-v2`), sin merge. El cambio D2 (narrador) se conserva.
+Código nuevo en `motion_graphics/src/kx/rig3/`; rig v1 y v2 intactos.
+
+### Fase A — núcleo (PARADA A)
+
+**Arte (punto 4).** No se generó una hoja nueva: la hoja madre aprobada YA es la
+hoja maestra B/N con turnaround (frente, 3/4, perfil) y expresiones, y está
+vectorizada (`traza.js`, `vistas.json`). Generar otra traería deriva de diseño
+justo lo que la investigación descarta. Coste 0. Si Fabian quiere manos, pies y
+poses dibujados en hoja, se generan en la Fase B con la misma referencia.
+
+**1 · Cuerpo deformable (LBS).** `rig.js`: el torso trazado (forma, panza,
+sombras, halo, tinta, tapón, cuello) es una malla de puntos fija; cada punto
+lleva pesos de los 2 huesos más cercanos (`raiz` → `lomo` → `pecho` → `cabeza`),
+caída 1/(d+12)⁴, normalizados a 1, con ajustes manuales en `pesos.json`.
+Deformación v′ = Σ wᵢ Mᵢ v: la piel de la articulación mezcla los dos huesos y
+se dobla (línea de acción en C), nunca se separa. Squash con volumen en el lomo
+(`sx·sy = 1`); la cabeza solo hereda el 35 %. Perfil: la misma máquina sobre el
+torso trazado de perfil.
+
+**2 · Extremidades.** IK analítica de 2 huesos (`ik2`), codo y rodilla con su
+lado; la espina es una cuadrática que PASA por el codo y el tubo trazado de
+siempre (`BrazoEspina` / `PiernaEspina` en `partes.jsx`) la recorre con la raíz
+metida bajo el cuerpo: no se puede cortar. Rubber hose: estira hasta ×1,3 y
+adelgaza por volumen. Pies planos en el suelo (el ángulo lo ponen los swaps).
+
+**3 · Cola.** Cadena propia de 4 huesos sobre la espina trazada; cada hueso con
+su muelle y 2 frames más de retraso que el anterior (la onda recorre la cola) +
+coleo de moving hold; la textura de anillos sigue la espina (Catmull-Rom).
+
+**5 · Timeline.** `actuacion.js`: canales con retraso, cadencia y curva propias
+(ojos 0 en uno · cejas 0 · cara 2 · cadera 2 · piernas 2 · cabeza 3 · lomo,
+pecho, brazos 4; panza, orejas, cola por muelle 4-6+). Curvas: inOut, out,
+outBack y «extremo» (se pasa, SOSTIENE el extremo ~20 % y asienta). Manos y pies
+en arco. Cuerpo en dos; un beat puede ir en uno (`paso: 1`, para correr/pánico).
+
+**6 · Actuación.** Ojos 3 frames antes que la cabeza; cejas en su canal;
+parpadeo sembrado; moving hold siempre (respiración, oreja que se mece, cola que
+colea); smear: si la mano viaja > 22 u/frame, 2 guantes fantasma sobre su arco;
+la cadera lidera; sombra de contacto que escala con la altura; los cambios de
+pose ATERRIZAN en los acentos de la voz del narrador (`frase_cues.json →
+acentos`: «dólares» frame 86 → recula; «vez» frame 120 → desplome).
+
+**7 · D2.** Tadeo no habla: la escena no anima boca (test).
+
+**8 · Desplome rediseñado** (`poses3.json`): cadera baja 62 u, rodillas dobladas
+hacia fuera con pies planos plantados, columna en C (raíz +2°, lomo −4°, pecho
+−6°), cabeza hundida 85 u, orejas caídas asimétricas, brazos con codo doblado y
+manos relajadas sobre las rodillas, cola por el costado en una curva. En silueta
+es UNA mancha (`siluetas.png`).
+
+**Prototipo:** `KxRig3Proto` (170 f, idle → mira el «$35» → anticipación →
+sorpresa con smear → recula en «dólares» → desplome en «vez» → moving hold) y
+`KxRig3Caminar` (perfil por distancia) + `KxRig3Tira`.
+
+### Medidas (`py kx_rig3.py` → `evidencia/rig3/medidas.json`)
+
+| Medida obligatoria | Resultado |
+|---|---|
+| Patinaje | 6 apoyos, desplazamiento del tobillo 3e-14 u (cero) |
+| Determinismo | lógica idéntica; frame 140 renderizado dos veces: mismo hash `45b35b13…` |
+| Silueta sin huecos en articulaciones | 1 sola mancha en desplome, sorpresa y caminar; huecos: entre dedos ≤ 150 px y el espacio negativo brazo-torso del desplome (7.895 px, 0,4 % del cuadro, comprobado a ojo: no es una grieta) |
+| Auditoría de curvas | 45 canales × beat, 0 lineales |
+| Moving hold | 40 ventanas de 12 frames, 0 quietas |
+| Ojos lideran | +3 frames en los 5 beats |
+| Acentos del narrador | aterrizajes de pose en 86 y 120 = acentos 86 y 120 |
+| Tiempo de render | 0,18 s/frame a 1080×1920 (170 f en 30,4 s, con arranque); still 6,4 s |
+| Tests | `py -m pytest -q tests` → 233 passed, 1 xfailed |
+
+Evidencia: `proto_rig3.mp4` · `caminar_rig3.mp4` · `proto_frames.png` ·
+`siluetas.png` · `caminar_frames.png` · `tira_caminar.png` · `lado_a_lado.png`
+(piloto F8 v2 · rig v2 · rig v3).
+
+### Límites vistos (iteración 1)
+- En el desplome asoma una pequeña rotura de la tinta del hombro donde la piel
+  del cuello se mezcla con el pecho; se corrige con una regla de `pesos.json`.
+- El perfil del caminar sigue teniendo cara fija (solo parpadea).
+- La pose de anticipación usa la expresión «decidido» (ojos entrecerrados).
+
+**Estado: PARADA A.** Fabian juzga fluidez / sin cercenar / sin acartonamiento.
+Iteración 1 de 2 permitidas antes de reportar alternativa.

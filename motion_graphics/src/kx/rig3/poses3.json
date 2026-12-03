@@ -1,0 +1,431 @@
+{
+ "_nota": "Poses del rig v3 (DATOS). Unidades del rig; I/D = lado de pantalla; obj de pies absolutos (suelo y=0, tobillo apoyado 90); cola.deltas = 4 ángulos (grados) sobre la cadena de bind.",
+ "poses": {
+  "neutro": {
+   "id": "neutro",
+   "expr": "sonrisa",
+   "boca": null,
+   "mirada": "camara",
+   "raiz": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "lomo": 0,
+   "pecho": 0,
+   "squash": 1,
+   "cabeza": {
+    "tilt": 0,
+    "dx": 0,
+    "dy": 0,
+    "gira": 0
+   },
+   "brazos": {
+    "I": {
+     "obj": [
+      -244,
+      397
+     ],
+     "codo": 1,
+     "guante": "abierta",
+     "giro": 0
+    },
+    "D": {
+     "obj": [
+      245,
+      397
+     ],
+     "codo": 1,
+     "guante": "abierta",
+     "giro": 0
+    }
+   },
+   "piernas": {
+    "I": {
+     "obj": [
+      -112,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    },
+    "D": {
+     "obj": [
+      112,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    }
+   },
+   "cola": {
+    "deltas": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "orejas": {
+    "i": 0,
+    "d": 0
+   },
+   "nota": "idle base"
+  },
+  "mirar": {
+   "id": "mirar",
+   "expr": "sonrisa",
+   "boca": null,
+   "mirada": "izq",
+   "raiz": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "lomo": 0,
+   "pecho": 0,
+   "squash": 1,
+   "cabeza": {
+    "tilt": 0,
+    "dx": 0,
+    "dy": 0,
+    "gira": 0
+   },
+   "brazos": {
+    "I": {
+     "obj": [
+      -244,
+      397
+     ],
+     "codo": 1,
+     "guante": "abierta",
+     "giro": 0
+    },
+    "D": {
+     "obj": [
+      245,
+      397
+     ],
+     "codo": 1,
+     "guante": "abierta",
+     "giro": 0
+    }
+   },
+   "piernas": {
+    "I": {
+     "obj": [
+      -112,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    },
+    "D": {
+     "obj": [
+      112,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    }
+   },
+   "cola": {
+    "deltas": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "orejas": {
+    "i": -4,
+    "d": -4
+   },
+   "nota": "solo los ojos: ve el número"
+  },
+  "anticipacion": {
+   "id": "anticipacion",
+   "expr": "decidido",
+   "boca": null,
+   "mirada": "izq",
+   "raiz": {
+    "x": 0,
+    "y": -28,
+    "rot": 0
+   },
+   "lomo": 2,
+   "pecho": 3,
+   "squash": 0.9,
+   "cabeza": {
+    "tilt": -6,
+    "dx": 0,
+    "dy": -22,
+    "gira": -0.05
+   },
+   "brazos": {
+    "I": {
+     "obj": [
+      -245,
+      330
+     ],
+     "codo": 1,
+     "guante": "puno",
+     "giro": 10
+    },
+    "D": {
+     "obj": [
+      245,
+      330
+     ],
+     "codo": 1,
+     "guante": "puno",
+     "giro": 10
+    }
+   },
+   "piernas": {
+    "I": {
+     "obj": [
+      -150,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    },
+    "D": {
+     "obj": [
+      150,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    }
+   },
+   "cola": {
+    "deltas": [
+     12,
+     10,
+     8,
+     6
+    ]
+   },
+   "orejas": {
+    "i": 12,
+    "d": 12
+   },
+   "nota": "se encoge antes del susto"
+  },
+  "sorpresa": {
+   "id": "sorpresa",
+   "expr": "susto",
+   "boca": "o",
+   "mirada": "camara",
+   "raiz": {
+    "x": 0,
+    "y": 24,
+    "rot": 0
+   },
+   "lomo": 0,
+   "pecho": -2,
+   "squash": 1.14,
+   "cabeza": {
+    "tilt": 4,
+    "dx": 0,
+    "dy": 22,
+    "gira": 0
+   },
+   "brazos": {
+    "I": {
+     "obj": [
+      -280,
+      820
+     ],
+     "codo": 1,
+     "guante": "garra",
+     "giro": 25
+    },
+    "D": {
+     "obj": [
+      285,
+      830
+     ],
+     "codo": 1,
+     "guante": "garra",
+     "giro": 25
+    }
+   },
+   "piernas": {
+    "I": {
+     "obj": [
+      -104,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    },
+    "D": {
+     "obj": [
+      104,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    }
+   },
+   "cola": {
+    "deltas": [
+     -28,
+     -12,
+     -10,
+     -6
+    ]
+   },
+   "orejas": {
+    "i": -22,
+    "d": -22
+   },
+   "nota": "stretch: todo hacia arriba"
+  },
+  "recula": {
+   "id": "recula",
+   "expr": "susto",
+   "boca": "o",
+   "mirada": "camara",
+   "raiz": {
+    "x": 0,
+    "y": 14,
+    "rot": -3
+   },
+   "lomo": -2,
+   "pecho": -5,
+   "squash": 1.06,
+   "cabeza": {
+    "tilt": 8,
+    "dx": -6,
+    "dy": 14,
+    "gira": 0
+   },
+   "brazos": {
+    "I": {
+     "obj": [
+      -260,
+      760
+     ],
+     "codo": 1,
+     "guante": "garra",
+     "giro": 15
+    },
+    "D": {
+     "obj": [
+      270,
+      770
+     ],
+     "codo": 1,
+     "guante": "garra",
+     "giro": 15
+    }
+   },
+   "piernas": {
+    "I": {
+     "obj": [
+      -100,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    },
+    "D": {
+     "obj": [
+      100,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    }
+   },
+   "cola": {
+    "deltas": [
+     -18,
+     -8,
+     -6,
+     -4
+    ]
+   },
+   "orejas": {
+    "i": -14,
+    "d": -18
+   },
+   "nota": "acento del narrador: retrocede la cabeza"
+  },
+  "desplome": {
+   "id": "desplome",
+   "expr": "abatido",
+   "boca": null,
+   "mirada": "abajo",
+   "raiz": {
+    "x": 6,
+    "y": -62,
+    "rot": 2
+   },
+   "lomo": -4,
+   "pecho": -6,
+   "squash": 0.9,
+   "cabeza": {
+    "tilt": -10,
+    "dx": 0,
+    "dy": -85,
+    "gira": 0.05
+   },
+   "brazos": {
+    "I": {
+     "obj": [
+      -235,
+      205
+     ],
+     "codo": 1,
+     "guante": "relajada",
+     "giro": -60
+    },
+    "D": {
+     "obj": [
+      245,
+      195
+     ],
+     "codo": 1,
+     "guante": "relajada",
+     "giro": -60
+    }
+   },
+   "piernas": {
+    "I": {
+     "obj": [
+      -158,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    },
+    "D": {
+     "obj": [
+      150,
+      90
+     ],
+     "codo": 1,
+     "pie": "plantado"
+    }
+   },
+   "cola": {
+    "deltas": [
+     -8,
+     6,
+     22,
+     34
+    ]
+   },
+   "orejas": {
+    "i": 34,
+    "d": 40
+   },
+   "nota": "línea de acción en C, rodillas dobladas, cola enroscada por el costado"
+  }
+ }
+}

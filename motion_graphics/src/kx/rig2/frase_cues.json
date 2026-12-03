@@ -122,5 +122,10 @@
 "f": 70,
 "v": "reposo"
 }
-]
+],
+"acentos": [
+30,
+64
+],
+"_nota_acentos": "frames (desde el inicio del audio) del pico de energía de cada frase: «dólares» y «vez». Los cambios de pose caen ahí."
 }

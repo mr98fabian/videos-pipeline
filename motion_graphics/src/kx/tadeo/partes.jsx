@@ -266,8 +266,9 @@ const COLA_TEX = {
   tinta: anclar(TRAZA.cola.tinta, COLA_NODOS),
   halo: anclar(TRAZA.cola.halo || [], COLA_NODOS),
 };
-export const Cola = ({ cola, uid = "t" }) => {
-  const e = colaPose(cola);
+// espina (rig v3): la cola sigue una cadena de huesos en vez de rizo/alza
+export const Cola = ({ cola, uid = "t", espina = null }) => {
+  const e = espina || colaPose(cola);
   const L0 = e.L;
   const ancho = (f) => COLA_RADIO(f) + 40;
   const banda = (f0, f1) => {
@@ -677,3 +678,48 @@ const Tapon = ({ est, salto }) => (
     <path d={cerrado(TRAZA.tapon)} fill={C.fur} />
   </g>
 );
+
+// ------------------------------------------------------------ rig v3: miembros por espina
+// El mismo tubo trazado (perfil, sombras, tinta) pero a lo largo de una espina
+// dada (IK de 2 huesos → curva por hombro, codo y muñeca). Un tubo continuo no
+// se puede cortar en la articulación.
+const _angFin = (e) => {
+  const d = e.t[e.t.length - 1];
+  return (Math.atan2(d[1], d[0]) * 180) / Math.PI;
+};
+export const BrazoEspina = ({ lado, e, guante = "abierta", giro = 0, uid = "t", parte = "todo", estira = 1 }) => {
+  const P = TRAZA.brazo_piel[lado].perfil;
+  const fin = DENTRO_MANO * Math.max(P.izq[P.izq.length - 1], P.der[P.der.length - 1]);
+  const k = 1 / Math.sqrt(estira); // smear: el tubo se adelgaza al estirarse (volumen)
+  const izq = (f) => perfilFn(P.izq)(f) * k;
+  const der = (f) => perfilFn(P.der)(f) * k;
+  const espejo = lado === "D" ? -1 : 1;
+  const g = lado === "D" ? giro : -giro;
+  const fin_ = e.p[e.p.length - 1];
+  const tubo = (
+    <Tubo uid={`${uid}-b${lado}`} e={e} izq={izq} der={der} ext={RAIZ.brazo.ext * MIEMBRO.brazo[lado].L} extFin={fin}
+      sombras={deformarSombras(BRAZO0[lado].s, e)} />
+  );
+  const mano = <Guante tipo={guante} lado={lado} x={fin_[0]} y={fin_[1]} angulo={_angFin(e) + g} espejo={espejo} />;
+  if (parte === "tubo") return tubo;
+  if (parte === "guante") return mano;
+  return <g>{tubo}{mano}</g>;
+};
+export const PiernaEspina = ({ lado, e, swap = null, uid = "t" }) => {
+  const P = TRAZA.pierna_piel[lado].perfil;
+  const t = e.p[e.p.length - 1];
+  // el pie apoyado queda PLANO en el suelo, sea cual sea el ángulo de la pierna;
+  // las inclinaciones (punta, talón, colgando) las ponen los swaps
+  const giro = 0;
+  return (
+    <g>
+      <Tubo uid={`${uid}-p${lado}`} e={e} izq={perfilFn(P.izq)} der={perfilFn(P.der)} ext={RAIZ.pierna.ext * MIEMBRO.pierna[lado].L}
+        extFin={DENTRO_PIE * Math.max(P.izq[P.izq.length - 1], P.der[P.der.length - 1])}
+        sombras={deformarSombras(PIERNA0[lado].s, e)} />
+      <g transform={`translate(${t[0]} ${t[1]}) rotate(${giro})`}>
+        <g transform={pieSwapTr(lado, swap)}><Pieza p={TRAZA.pies[lado]} tono={C.mask} /></g>
+      </g>
+    </g>
+  );
+};
+export { TONO as TONOS_TADEO, cerrado as cerradoSVG };

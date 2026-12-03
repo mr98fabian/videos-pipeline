@@ -277,6 +277,7 @@ export const piernaPuntos = (lado, piernas) => {
 // Por el lado cóncavo, si la pose curva más que el neutro, v se comprime para
 // que la carne del codo no se pliegue sobre sí misma.
 export const TRAMOS = 24;
+export const espinaDe = (pts) => _espina(pts); // rig v3: espina de una polilínea cualquiera
 const _espina = (pts) => {
   const n = pts.length;
   const cum = [0];
