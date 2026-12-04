@@ -705,8 +705,9 @@ export const BrazoEspina = ({ lado, e, guante = "abierta", giro = 0, uid = "t", 
   if (parte === "guante") return mano;
   return <g>{tubo}{mano}</g>;
 };
-export const PiernaEspina = ({ lado, e, swap = null, uid = "t" }) => {
-  const P = TRAZA.pierna_piel[lado].perfil;
+export const PiernaEspina = ({ lado, e, swap = null, uid = "t", grosor = 1 }) => {
+  const P0 = TRAZA.pierna_piel[lado].perfil;
+  const P = { izq: P0.izq.map((v) => v * grosor), der: P0.der.map((v) => v * grosor) };
   const t = e.p[e.p.length - 1];
   // el pie apoyado queda PLANO en el suelo, sea cual sea el ángulo de la pierna;
   // las inclinaciones (punta, talón, colgando) las ponen los swaps

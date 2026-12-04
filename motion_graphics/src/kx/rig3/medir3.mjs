@@ -4,8 +4,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CANALES, CURVAS, MOVING_HOLD, progreso, registrarExpresiones, resolver } from "./actuacion.js";
-import { CAMINAR3, ESC3, beatsProto, caminar3, estadoProto } from "./logica3.js";
+import { CANALES, CURVAS, MOVING_HOLD, aplanar, progreso, registrarExpresiones, resolver } from "./actuacion.js";
+import { CAMINAR3, ESC3, ESCB, beatsB, beatsProto, caminar3, estadoB, estadoProto } from "./logica3.js";
+import { CLIPS3, clip3, duracionClip, linea3 } from "./clips3.js";
 import { VISTA_FRENTE, PIEL_FRENTE, armar, vistaPerfil, pielPerfil } from "./rig.js";
 import { dos } from "../rig2/mates.js";
 
@@ -16,7 +17,10 @@ registrarExpresiones(BIB.expresiones_nuevas);
 const P = leer("poses3.json").poses;
 const AC = leer("../rig2/frase_cues.json").acentos;
 const VIS = leer("../rig2/vistas.json");
-const VP = vistaPerfil(VIS.perfil);
+const CORR = leer("correctivos.json").correctivos;
+VISTA_FRENTE.ajustes = leer("pesos.json").ajustes;
+VISTA_FRENTE.correctivos = CORR;
+const VP = { ...vistaPerfil(VIS.perfil), correctivos: CORR };
 const PP = pielPerfil(VIS.perfil);
 const beats = beatsProto(P, AC);
 
@@ -91,7 +95,87 @@ const det = () => {
 const acentos = AC.map((a) => ESC3.voz + a);
 const aterrizajes = beats.slice(-2).map((b) => b.frameIn + (b.anticipacion || 0) + CANALES.raiz.lag + b.dur);
 
+// ------------------------------------------------------------ Fase B
+// Radio de curvatura mínimo del tubo en la articulación / medio grosor: < 1 = el lado
+// interior se pliega (colapsa).
+const radioMin = (e) => {
+  const p = e.p;
+  let r = Infinity;
+  const n = p.length;
+  for (let i = Math.floor(n * 0.1); i < Math.ceil(n * 0.9) - 1; i++) {
+    const a = p[i - 1]; const b = p[i]; const c = p[i + 1];
+    const ab = Math.hypot(b[0] - a[0], b[1] - a[1]); const bc = Math.hypot(c[0] - b[0], c[1] - b[1]); const ca = Math.hypot(a[0] - c[0], a[1] - c[1]);
+    const area = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2;
+    if (area > 1e-9) r = Math.min(r, (ab * bc * ca) / (4 * area));
+  }
+  return r;
+};
+const MEDIO = { brazo: 29.5, pierna: 34 };
+const articulaciones = (pose, perfil = false) => {
+  const g = armar(perfil ? VP : VISTA_FRENTE, perfil ? PP : PIEL_FRENTE, pose);
+  let peor = Infinity;
+  const act = new Set();
+  for (const l of ["I", "D"]) {
+    const b = g.brazos[l];
+    peor = Math.min(peor, radioMin(b.e) / (MEDIO.brazo / Math.sqrt(b.estira)));
+    const q = g.piernas[l];
+    peor = Math.min(peor, radioMin(q.e) / (MEDIO.pierna * (q.grosor || 1)));
+    [...b.correctivos, ...q.correctivos].forEach((c) => act.add(c.id));
+  }
+  return { ratio: +peor.toFixed(2), correctivos: [...act] };
+};
+const biblioteca = Object.fromEntries(Object.entries(P).map(([id, p]) => [id, articulaciones(aplanar(p))]));
+const clips = {};
+for (const n of CLIPS3) {
+  const dur = duracionClip(P, n);
+  let peor = Infinity;
+  let rotosEnUno = 0;
+  let minSquash = Infinity;
+  for (let t = 0; t < dur; t++) {
+    const c = clip3(P, n, t);
+    peor = Math.min(peor, articulaciones(c.pose, c.perfil).ratio);
+    minSquash = Math.min(minSquash, c.pose.squash);
+    if (t > 0 && JSON.stringify(clip3(P, n, t - 1).pose) === JSON.stringify(c.pose)) rotosEnUno++;
+  }
+  clips[n] = { frames: dur, ratio_min: peor, frames_repetidos: rotosEnUno, squash_min: +minSquash.toFixed(3) };
+}
+// patinaje de correr (en uno) y caminar como clips
+const patinajeClip = (n) => {
+  let max = 0;
+  for (const l of ["I", "D"]) {
+    let ancla = null;
+    for (let t = 0; t < 120; t++) {
+      const c = clip3(P, n, t);
+      const { pies } = caminar3({ ...P.neutro, cola: { deltas: [0, 0, 0, 0] } }, c.d, c.d, n === "correr" ? undefined : undefined);
+      const fase = (l === "I" ? pies.L : pies.R).fase;
+      const W = armar(VP, PP, c.pose).piernas[l].W;
+      if (fase === "apoyo" && n === "caminar") { if (ancla === null) ancla = c.d + W[0]; max = Math.max(max, Math.abs(c.d + W[0] - ancla)); } else ancla = null;
+    }
+  }
+  return max;
+};
+const bB = beatsB(P, AC);
+const escenaB = (() => {
+  let max = 0;
+  const anc = { L: null, R: null };
+  for (let f = 0; f < ESCB.finAndar; f += 2) {
+    const st = estadoB(P, AC, f);
+    for (const k of ["L", "R"]) {
+      if (st.pies[`fase${k}`] === "apoyo") { if (anc[k] === null) anc[k] = st.pies[k]; max = Math.max(max, Math.abs(st.pies[k] - anc[k])); } else anc[k] = null;
+    }
+  }
+  let quietas = 0;
+  for (let f = 0; f + MOVING_HOLD < ESCB.duracion; f += 4) if (JSON.stringify(estadoB(P, AC, f).pose) === JSON.stringify(estadoB(P, AC, f + MOVING_HOLD).pose)) quietas++;
+  return {
+    patinaje_px: max, moving_hold_quietas: quietas,
+    aterrizajes: bB.slice(-2).map((b) => b.frameIn + (b.anticipacion || 0) + CANALES.raiz.lag + b.dur),
+    acentos: AC.map((a) => ESCB.voz + a),
+    determinista: JSON.stringify(estadoB(P, AC, 123)) === JSON.stringify(estadoB(P, AC, 123)),
+  };
+})();
+
 process.stdout.write(JSON.stringify({
+  fase_b: { biblioteca, clips, escena: escenaB, poses: Object.keys(P).length, especiales: Object.keys(P).filter((k) => P[k].especial) },
   patinaje: patinaje(),
   auditoria_curvas: auditoria(),
   moving_hold: movingHold(),

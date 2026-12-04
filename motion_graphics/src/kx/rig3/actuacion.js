@@ -68,7 +68,8 @@ export const progreso = (b, frame, canal) => {
   const amp = a ? ANTICIPA.amp : 0;
   if (t < a) return -amp * facil("inOutSine", t / a);
   const dur = c.dur && canal === "ojos" ? Math.min(c.dur, b.dur) : b.dur;
-  const curva = CURVAS[(canal === "raiz" || canal === "brazos" || canal === "cabeza") && b.curva ? b.curva : c.curva || "inOut"];
+  // las piernas siguen la curva del beat como la cadera: al aterrizar, pies y cadera llegan juntos
+  const curva = CURVAS[(canal === "raiz" || canal === "piernas" || canal === "brazos" || canal === "cabeza") && b.curva ? b.curva : c.curva || "inOut"];
   return mezcla(-amp, 1, curva(Math.min(1, (t - a) / dur)));
 };
 const resorte = (b, frame, m, extra = 0) => muelle(dos(frame) - b.frameIn - (b.anticipacion || 0) - m.lag - extra, m);
@@ -115,6 +116,8 @@ export const mezclarPoses = (A, B, P) => {
     piernas: { I: pierna("I"), D: pierna("D") },
     cola: { deltas: A.cola.deltas.map((d, i) => mezcla(d, B.cola.deltas[i], P[`cola${i}`])) },
     orejas: { i: mezcla(A.orejas.i, B.orejas.i, P.orejas), d: mezcla(A.orejas.d, B.orejas.d, P.orejas) },
+    // swaps correctivos: cambian como un dibujo, a mitad del movimiento de la cadera
+    swaps: P.raiz >= 0.5 ? (B.swaps || []) : (A.swaps || []),
   };
 };
 

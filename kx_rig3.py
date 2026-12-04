@@ -93,6 +93,68 @@ def hoja(frames: dict, ruta: Path, w=360, h=640):
     s.save(ruta, optimize=True)
 
 
+RIG2_ESCENA = ROOT / "misiones" / "evidencia" / "rig2"
+CLAVE_B = {"entrada": 20, "giro": 46, "sorpresa": 78, "recula": 110, "desplome": 160}
+
+
+def manchas_por_celda(png: Path, cols=5, w=480, h=980, n=20) -> dict:
+    """Biblioteca: en cada celda, la silueta (mitad de abajo) es UNA mancha."""
+    import cv2
+    import numpy as np
+    g = cv2.imread(str(png), cv2.IMREAD_GRAYSCALE)
+    out = {}
+    for i in range(n):
+        x0 = (i % cols) * w
+        y0 = (i // cols) * h
+        celda = (g[y0 + 440: y0 + 915, x0: x0 + w] < 60).astype(np.uint8)
+        k, _, st, _ = cv2.connectedComponentsWithStats(celda, connectivity=8)
+        # lo que toca el borde de arriba es la cola/pie del DIBUJO de encima, no la silueta
+        out[i] = int(((st[1:, 4] > 120) & (st[1:, 1] > 0)).sum())
+    return out
+
+
+def fase_b(m: dict) -> None:
+    """Biblioteca, swap correctivo, clips y escena completa (Fase B)."""
+    from PIL import Image, ImageChops
+    b = EVID / "fase_b"
+    b.mkdir(exist_ok=True)
+    still("KxRig3Biblioteca", b / "biblioteca_full.png", 0)
+    m["fase_b"]["biblioteca_manchas"] = manchas_por_celda(b / "biblioteca_full.png")
+    im = Image.open(b / "biblioteca_full.png").convert("RGB")
+    im.resize((1200, 1960)).save(b / "biblioteca.png", optimize=True)
+    (b / "biblioteca_full.png").unlink()
+    still("KxRig3Swap", b / "_sw0.png", 0)
+    still("KxRig3Swap", b / "swap_correctivo.png", 0, {"usarSwap": True})
+    d = ImageChops.difference(Image.open(b / "_sw0.png").convert("L"), Image.open(b / "swap_correctivo.png").convert("L")).tobytes()
+    m["fase_b"]["swap_diferencia"] = round(sum(1 for v in d if v > 40) / len(d), 5)
+    (b / "_sw0.png").unlink()
+    frames = {}
+    for k, f in CLAVE_B.items():
+        frames[k] = b / f"escena_{k}.png"
+        still("KxRig3EscenaB", frames[k], f)
+    hoja(frames, b / "escena_frames.png", 300, 533)
+    for k, f in (("sorpresa", 78), ("desplome", 160)):
+        p = b / f"silueta_escena_{k}.png"
+        still("KxRig3EscenaB", p, f, {"soloTadeo": True})
+        m["fase_b"].setdefault("silueta_escena", {})[k] = continuidad(p)
+    bis = b / "_bis.png"
+    still("KxRig3EscenaB", bis, 160)
+    m["fase_b"]["hash_escena"] = {"a": sha(frames["desplome"]), "b": sha(bis), "igual": sha(frames["desplome"]) == sha(bis)}
+    bis.unlink()
+    lado = {"piloto F8 v2": PILOTO, "rig v2": RIG2_ESCENA / "frame_reaccion.png",
+            "rig v3: sorpresa": frames["sorpresa"], "rig v3: desplome": frames["desplome"]}
+    hoja({k: v for k, v in lado.items() if v.exists()}, b / "lado_a_lado.png", 360, 640)
+    clips = {f"c{f}": b / f"_c{f}.png" for f in range(10, 400, 36)}
+    for k, p in clips.items():
+        still("KxRig3Clips", p, int(k[1:]))
+    hoja(clips, b / "clips_frames.png", 200, 356)
+    for p in clips.values():
+        p.unlink()
+    t1 = remotion("render", "src/index.jsx", "KxRig3EscenaB", str(b / "escena_rig3.mp4"), "--crf=20")
+    t2 = remotion("render", "src/index.jsx", "KxRig3Clips", str(b / "clips_rig3.mp4"), "--crf=20")
+    m["fase_b"]["render"] = {"escena_s": round(t1, 1), "escena_frames": 200, "s_por_frame": round(t1 / 200, 3), "clips_s": round(t2, 1)}
+
+
 def main() -> int:
     EVID.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "misiones" / "evidencia" / "rig2" / "frase.wav", MG / "public" / "rig2_frase.wav")
@@ -138,6 +200,7 @@ def main() -> int:
         "caminar_s": round(t_cam, 1), "caminar_frames": 60, "still_medio_s": round(sum(t_still) / len(t_still), 1),
         "nota": "1080×1920, render de Remotion con la concurrencia por defecto, en el PC de Fabian; incluye el arranque del bundle",
     }
+    fase_b(m)
     (EVID / "medidas.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: m[k] for k in ("patinaje", "determinismo_pixel", "silueta", "render")}, ensure_ascii=False))
     return 0

@@ -7,14 +7,17 @@ import { RIG } from "../tadeo/poses.js";
 import { BrazoEspina, CabezaPartes, Cola, Guante, PiernaEspina, TONOS_TADEO, cerradoSVG } from "../tadeo/partes.jsx";
 import { BoilRig } from "../rig2/Cuerpo.jsx";
 import VISTAS from "../rig2/vistas.json";
-import { PIEL_FRENTE, VISTA_FRENTE, armar, pielPerfil, vistaPerfil } from "./rig.js";
+import { PIEL_FRENTE, VISTA_FRENTE, armar, pielConSwap, pielPerfil, vistaPerfil } from "./rig.js";
+import SWAPS from "./swaps.json";
 import { aplanar, registrarExpresiones } from "./actuacion.js";
 import BIBLIA from "../rig2/biblia.json";
 import PESOS from "./pesos.json";
+import CORR from "./correctivos.json";
 
 registrarExpresiones(BIBLIA.expresiones_nuevas);
 VISTA_FRENTE.ajustes = PESOS.ajustes;
-const VP = vistaPerfil(VISTAS.perfil);
+VISTA_FRENTE.correctivos = CORR.correctivos;
+const VP = { ...vistaPerfil(VISTAS.perfil), correctivos: CORR.correctivos };
 const PIEL_P = pielPerfil(VISTAS.perfil);
 const tono = (t) => (t === "INK" ? INK : TONOS_TADEO[t]);
 const mtx = (M) => `matrix(${M.map((v) => v.toFixed(4)).join(" ")})`;
@@ -42,7 +45,14 @@ const Parpado = ({ ojos, cierre, uid }) => (cierre > 0 ? ojos.map((o, i) => {
 }) : null);
 
 // Geometría de un frame: pose v3 → huesos, piel, tubos (memorizable por quien llame).
-export const geometria = (pose, perfil = false) => (perfil ? armar(VP, PIEL_P, pose) : armar(VISTA_FRENTE, PIEL_FRENTE, pose));
+const PIELES = {};
+const pielDe = (swaps = []) => {
+  const id = swaps.find((s) => SWAPS.swaps[s] && SWAPS.swaps[s].parte === "torso");
+  if (!id) return PIEL_FRENTE;
+  if (!PIELES[id]) PIELES[id] = pielConSwap(PIEL_FRENTE, SWAPS.swaps[id]);
+  return PIELES[id];
+};
+export const geometria = (pose, perfil = false) => (perfil ? armar(VP, PIEL_P, pose) : armar(VISTA_FRENTE, pielDe(pose.swaps), pose));
 
 export const Tadeo3 = ({ pose: pose0, x, y, alto, uid = "t3", frame = 0, semilla = 0, parpadeo = 0, silueta = false, boil = true, perfil = false, espejo = false, fantasmas = [] }) => {
   const pose = aplanar(pose0);
@@ -65,10 +75,11 @@ export const Tadeo3 = ({ pose: pose0, x, y, alto, uid = "t3", frame = 0, semilla
             <Cola cola={{ rizo: 0.3, alza: 0 }} espina={g.cola.e} uid={`${uid}-cola`} />
             {perfil ? null : <Capa capas={piel.cuello} />}
             {["I", "D"].map((l) => <BrazoEspina key={`b${l}`} lado={g.brazos[l].lado} e={g.brazos[l].e} parte="tubo" estira={g.brazos[l].estira} uid={`${uid}-${l}`} />)}
-            {["I", "D"].map((l) => <PiernaEspina key={`p${l}`} lado={g.piernas[l].lado} e={g.piernas[l].e} swap={pies(l)} uid={`${uid}-${l}`} />)}
+            {["I", "D"].map((l) => <PiernaEspina key={`p${l}`} lado={g.piernas[l].lado} e={g.piernas[l].e} swap={pies(l)} grosor={g.piernas[l].grosor} uid={`${uid}-${l}`} />)}
             {perfil
               ? Object.keys(piel).map((k) => <Capa key={k} capas={piel[k]} />)
-              : ["torso", "panza", "sombras", "halo", "tinta"].map((k) => <Capa key={k} capas={piel[k]} />)}
+              : (piel.torso ? ["torso", "panza", "sombras", "halo", "tinta"] : Object.keys(piel).filter((k) => k !== "tapon" && k !== "cuello"))
+                .map((k) => <Capa key={k} capas={piel[k]} />)}
             <g transform={mtx(g.Ms.cabeza)}>
               {perfil ? (
                 <g><Traza p={VISTAS.perfil.cabeza} /><Parpado ojos={VP.ojos} cierre={parpadeo} uid={uid} /></g>

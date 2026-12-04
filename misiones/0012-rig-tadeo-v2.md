@@ -332,3 +332,75 @@ Iteración 1 de 2 permitidas antes de reportar alternativa.
 
 **Estado: PARADA A (iteración 2 de 2).** Si no pasa la barra, la siguiente
 entrega es un reporte con propuesta alternativa, no otro parche.
+
+### Fase B — biblioteca y correctivos (PARADA B)
+
+Aprobada la Fase A por Fabian (3 dic 2026, «Aprobado, sigue a B»).
+
+**Biblioteca: 20 poses como datos** (`rig3/poses3.json`: transforms de hueso,
+objetivos IK, offsets de cabeza, swaps de mano/pie, cola y orejas). Especiales
+(★, extremos): sorpresa, desplome, desplome_total, aplastado, pánico. Resto:
+neutro, mirar, anticipación, recula, encogerse, señalar, celebrar, saltar_aire,
+aterrizaje, orgulloso, pensar, asomarse, alivio, enojo, estafado. Hoja con
+silueta negra sólida: `evidencia/rig3/fase_b/biblioteca.png`; las 20 son UNA
+mancha.
+
+**Correctivos por ángulo** (`rig3/correctivos.json`, se activan solos, peso
+smoothstep en su banda):
+- `codo_cerrado` / `rodilla_cerrada`: con la articulación cerrándose (125→80° /
+  130→85°), la espina pasa de la curva por el codo a un **arco de curvatura
+  constante con el largo del miembro** (rubber hose) y el tubo engorda un 4-6 %.
+  El primer intento (empujar el codo hacia fuera) iba al revés: afilaba el codo;
+  lo destapó la medida nueva.
+- `hombro_alzado`: con el brazo por encima de 70° la raíz sube 16 u y se abre 10 u.
+- Guarda dura en la pierna: la cadera nunca se acerca al tobillo a menos de medio
+  largo de pierna. Y al aterrizar las piernas siguen la curva del beat como la
+  cadera (llegan juntas; antes la cadera llegaba antes y doblaba la rodilla a 28°).
+- **Medida nueva — no colapso:** radio de curvatura mínimo del tubo en la
+  articulación / medio grosor (< 1 = el lado interior se pliega). Antes de
+  corregir: 0,04 en el peor frame. Ahora: ≥ 1,02 en las 20 poses y en TODOS los
+  frames de los 8 clips.
+
+**Bucle correctivo con IA** (`kx_correctivo.py` → `rig3/swaps.json`): la parte
+corregida (dibujo o generada con Gemini con la hoja madre de referencia,
+`--generar`) se traza con el trazador de las vistas, se alinea a la parte del
+rig y entra como **swap**: rig.js le pone a cada punto los pesos de los MISMOS
+huesos (re-skin) y una pose lo pide con `"swaps": [...]`, que cambia a mitad del
+movimiento de la cadera. Probado de punta a punta SIN gastar: el torso
+retrazado desde la hoja madre (`--desde-hoja`) entra como swap en el desplome y
+difiere del original en el 0,14 % de los píxeles (`swap_correctivo.png`): el
+camino no mete salto. No se generó nada con IA porque, con los correctivos,
+ningún momento se deforma mal; el `--generar` queda listo y anota su costo.
+
+**Clips completos** (`rig3/clips3.js`), con la capa de actuación: idle, caminar
+(en dos, por distancia), **correr** (en uno, zancada 440 u, vuelo, torso
+adelantado, puños), saltar (anticipa → arriba recogido → aterriza aplastando →
+asienta), señalar, encogerse, **pánico** (en uno), celebrar.
+`KxRig3Clips` los encadena con marcas de suelo que corren al revés del paso
+(se ve que el pie apoyado no patina): `clips_rig3.mp4`, `clips_frames.png`.
+
+**Escena de prueba completa** (`KxRig3EscenaB`, 200 f, 1080×1920 a sangre):
+entra caminando de perfil → se para → gira a frente (breakdown con la cabeza
+aún girada) → ve el «$35» → anticipa → sorpresa con smear → recula en «dólares»
+(frame 110) → desplome en «vez» (frame 144) → moving hold, con la voz del
+narrador `qw_korex` en off (Tadeo no habla). `escena_rig3.mp4`,
+`escena_frames.png` y **`lado_a_lado.png`: piloto F8 v2 · rig v2 · rig v3**.
+
+| Medida (Fase B) | Resultado |
+|---|---|
+| Poses en biblioteca | 20 (5 especiales), todas 1 mancha en silueta |
+| No colapso (radio/medio grosor) | ≥ 1,02 en 20 poses y 8 clips |
+| Correctivos | los 3 se activan solos; el neutro no activa ninguno |
+| Swap re-skineado | 0,14 % de píxeles distintos (sin salto) |
+| Cadencia | correr 0 frames repetidos (en uno); caminar en dos |
+| Escena: patinaje · moving hold · acentos | 1e-13 px · 0 ventanas quietas · 110/144 = acentos |
+| Escena: hash del frame 160 ×2 | idéntico |
+| Escena: silueta | 1 mancha en sorpresa (Tadeo al 64 % del alto) y en desplome |
+| Render | 0,15 s/frame a 1080×1920 |
+| Tests | 242 passed, 1 xfailed |
+
+**Límites:** el giro perfil → frente es un cambio de dibujo (con breakdown de
+cabeza), no un giro 3D; en perfil la cara no cambia de expresión; en el frame
+del giro aparecen guantes fantasma (las manos cambian de sitio de golpe).
+
+**Estado: PARADA B.** Fabian aprueba la escena completa frente al piloto v2.

@@ -19,4 +19,4 @@
 | 11 | Re-medición del tono del trazador (decisión ≈0,70) | aprobada — fusionada en `master` (PR #25, merge `415a0a3`, 29 nov 2026, orden de Fabian) | `fix/tono-oscuro-trazador` |
 | 1·F7 | Misión 1, Fase 7: gate Día 0 (`0001-fase7-gate.md`) | aprobada — fusionada en `master` (PR #26, merge `fe0d036`, 29 nov 2026, orden de Fabian) | `feat/sistema-videos-korex-fase7` |
 | 1·F8 | Misión 1, Fase 8: piloto del sobregiro (`0001-fase8-piloto.md`) | en-auditoria — gate Día 0 verde; subido sin listar YtjRZoczjj0 · v2 corregida (C1–C4 + revisión cuadro por cuadro) sin listar 3d1UF7LCiqQ | `feat/sistema-videos-korex-fase8` |
-| 12 | Misión A: Biblia de Tadeo + rig v2 + escena de prueba (`0012-rig-tadeo-v2.md`) | en-auditoria — Fases 0-1 entregadas; rig v3 Fase A (cuerpo deformable LBS + IK + capa de actuación) en PARADA A; D2 = narrador; PR #30 | `feat/rig-tadeo-v2` |
+| 12 | Misión A: Biblia de Tadeo + rig v2 + escena de prueba (`0012-rig-tadeo-v2.md`) | en-auditoria — Fases 0-1 entregadas; rig v3 Fase A aprobada; Fase B (biblioteca 20 poses, correctivos, swaps, clips, escena completa) en PARADA B; D2 = narrador; PR #30 | `feat/rig-tadeo-v2` |

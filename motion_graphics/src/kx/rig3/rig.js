@@ -75,16 +75,19 @@ export const pesosDe = (p, huesos, ajustes = []) => {
   const s = ws[0][1] + ws[1][1];
   return Object.fromEntries(ws.map(([id, w]) => [id, w / s]));
 };
-const _cache = new Map();
+// caché por (piel, vista): un swap es otra piel con los MISMOS huesos (re-skin)
+const _cache = new WeakMap();
 export const pesarPiel = (vista, piel, ajustes = []) => {
+  if (!_cache.has(piel)) _cache.set(piel, new Map());
+  const porVista = _cache.get(piel);
   const k = vista.id;
-  if (_cache.has(k)) return _cache.get(k);
+  if (porVista.has(k)) return porVista.get(k);
   const out = {};
   for (const [nombre, capa] of Object.entries(piel)) {
     const lista = Array.isArray(capa) ? capa : [capa];
     out[nombre] = lista.map((c) => ({ tono: c.tono, polys: c.polys.map((poly) => poly.map((q) => ({ p: q, w: pesosDe(q, vista.huesos, ajustes) }))) }));
   }
-  _cache.set(k, out);
+  porVista.set(k, out);
   return out;
 };
 export const deformarPiel = (pesada, Ms) => Object.fromEntries(Object.entries(pesada).map(([n, capas]) => [n, capas.map((c) => ({
@@ -216,6 +219,76 @@ const signo = (vista, miembro, l, codo = 1) => {
   if (vista.perfil) return miembro === "brazo" ? -1 : 1;
   return (l === "I" ? -1 : 1) * codo;
 };
+// ------------------------------------------------------------ correctivos por ángulo (Fase B)
+// vista.correctivos = lista de correctivos.json. «entra» = [ángulo donde empieza, ángulo pleno].
+const suave = (x, [a, b]) => {
+  const t = clamp((x - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+export const flexion = (Sp, E, W) => {
+  const a = [Sp[0] - E[0], Sp[1] - E[1]];
+  const b = [W[0] - E[0], W[1] - E[1]];
+  const c = (a[0] * b[0] + a[1] * b[1]) / (Math.hypot(...a) * Math.hypot(...b) + 1e-9);
+  return (Math.acos(clamp(c, -1, 1)) * 180) / Math.PI;
+};
+export const elevacion = (Sp, W) => {
+  // 0 = colgando recto hacia abajo, 180 = recto hacia arriba
+  const ang = (Math.atan2(W[1] - Sp[1], Math.abs(W[0] - Sp[0])) * 180) / Math.PI;
+  return ang + 90;
+};
+const correctivos = (vista, miembro, medida, valor) => (vista.correctivos || [])
+  .filter((c) => c.miembro === miembro && c.medida === medida)
+  .map((c) => ({ c, w: suave(valor, c.entra) }))
+  .filter((x) => x.w > 0);
+// Correctivo de flexión: con la articulación muy cerrada, la espina pasa (en
+// mezcla suave) de la curva por el codo a un ARCO de curvatura constante con el
+// largo del miembro (el modelo rubber hose): el radio mínimo es el del arco, así
+// que el lado interior del tubo no se pliega.
+const arcoMiembro = (Sp, W, L, E, n = 48) => {
+  const dx = W[0] - Sp[0];
+  const dy = W[1] - Sp[1];
+  const d = Math.max(1e-6, Math.hypot(dx, dy));
+  const r = Math.min(0.999, d / L);
+  // sin(θ/2)/(θ/2) = d/L → θ por bisección (determinista, 40 pasos)
+  let lo = 1e-6;
+  let hi = 2 * Math.PI - 1e-6;
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (Math.sin(m / 2) / (m / 2) > r) lo = m; else hi = m;
+  }
+  const th = (lo + hi) / 2;
+  const R = L / th;
+  const mx = (Sp[0] + W[0]) / 2;
+  const my = (Sp[1] + W[1]) / 2;
+  const nx = -dy / d;
+  const ny = dx / d;
+  // el arco se abomba hacia el lado del codo
+  const lado = Math.sign((E[0] - mx) * nx + (E[1] - my) * ny) || 1;
+  const h = R * Math.cos(th / 2); // centro → cuerda
+  const c = [mx - lado * nx * h, my - lado * ny * h];
+  const a0 = Math.atan2(Sp[1] - c[1], Sp[0] - c[0]);
+  const a1 = Math.atan2(W[1] - c[1], W[0] - c[0]);
+  // recorrer el arco por el lado del codo (el largo, si θ > π)
+  let da = a1 - a0;
+  const largo = th;
+  if (Math.abs(Math.abs(da) - largo) > 1e-6) da = da > 0 ? da - 2 * Math.PI : da + 2 * Math.PI;
+  if (Math.abs(Math.abs(da) - largo) > 1e-3) da = -Math.sign(da) * (2 * Math.PI - Math.abs(da));
+  return Array.from({ length: n + 1 }, (_, i) => [c[0] + R * Math.cos(a0 + (da * i) / n), c[1] + R * Math.sin(a0 + (da * i) / n)]);
+};
+const espinaCorregida = (Sp, E, W, L, w) => {
+  if (w <= 0) return espinaMiembro(Sp, E, W);
+  const C = [2 * E[0] - (Sp[0] + W[0]) / 2, 2 * E[1] - (Sp[1] + W[1]) / 2];
+  const arc = arcoMiembro(Sp, W, L, E);
+  const n = arc.length - 1;
+  const pts = arc.map((q, i) => {
+    const t = i / n;
+    const u = 1 - t;
+    const b = [u * u * Sp[0] + 2 * u * t * C[0] + t * t * W[0], u * u * Sp[1] + 2 * u * t * C[1] + t * t * W[1]];
+    return [b[0] + (q[0] - b[0]) * w, b[1] + (q[1] - b[1]) * w];
+  });
+  return espinaDe(pts);
+};
+
 export const armar = (vista, piel, pose) => {
   const Ms = matrices(vista, { raiz: pose.raiz, lomo: pose.lomo, pecho: pose.pecho, squash: pose.squash, cabeza: pose.cabeza });
   const lado = (l) => (vista.perfil ? "D" : l);
@@ -223,15 +296,45 @@ export const armar = (vista, piel, pose) => {
   const piernas = {};
   for (const l of ["I", "D"]) {
     const b = pose.brazos[l];
-    const h = ap(Ms.pecho, vista.hombros[l]);
+    let h = ap(Ms.pecho, vista.hombros[l]);
     const L = LARGOS.brazo[lado(l)];
+    const act = [];
+    // hombro alzado: la raíz sube y se abre ANTES de resolver la IK
+    for (const { c, w } of correctivos(vista, "brazo", "elevacion", elevacion(h, b.obj))) {
+      const s = vista.perfil ? 0 : l === "I" ? -1 : 1;
+      h = [h[0] + s * (c.efecto.abreHombro || 0) * w, h[1] + (c.efecto.subeHombro || 0) * w];
+      act.push({ id: c.id, w });
+    }
     const k = ik2(h, b.obj, L / 2, L / 2, signo(vista, "brazo", l, b.codo));
-    brazos[l] = { ...k, S: h, e: espinaMiembro(h, k.E, k.W), guante: b.guante, giro: b.giro || 0, lado: lado(l) };
+    let grosor = 1;
+    let arco = 0;
+    const fx = flexion(h, k.E, k.W);
+    for (const { c, w } of correctivos(vista, "brazo", "flexion", fx)) {
+      arco = Math.max(arco, (c.efecto.arco || 0) * w);
+      grosor *= 1 + ((c.efecto.grosor || 1) - 1) * w;
+      act.push({ id: c.id, w });
+    }
+    brazos[l] = { ...k, S: h, flexion: fx, correctivos: act, e: espinaCorregida(h, k.E, k.W, L * k.estira, arco), guante: b.guante, giro: b.giro || 0, lado: lado(l), estira: k.estira / (grosor * grosor) };
     const p = pose.piernas[l];
     const c = ap(Ms.raiz, vista.caderas[l]);
     const Lp = LARGOS.pierna[lado(l)];
-    const kp = ik2(c, p.obj, Lp / 2, Lp / 2, signo(vista, "pierna", l, p.codo), 1.25);
-    piernas[l] = { ...kp, S: c, e: espinaMiembro(c, kp.E, kp.W), pie: p.pie, lado: lado(l) };
+    // guarda dura: la cadera nunca se acerca al tobillo a menos de medio largo de
+    // pierna (más cerca, ni el arco rubber hose cabe y el tubo se pliega)
+    let obj = p.obj;
+    const dh = Math.hypot(obj[0] - c[0], obj[1] - c[1]);
+    const dmin = 0.5 * Lp;
+    if (dh < dmin) obj = [c[0] + ((obj[0] - c[0]) / (dh || 1)) * dmin, c[1] + ((obj[1] - c[1]) / (dh || 1)) * dmin];
+    const kp = ik2(c, obj, Lp / 2, Lp / 2, signo(vista, "pierna", l, p.codo), 1.25);
+    let gp = 1;
+    let arcop = 0;
+    const fp = flexion(c, kp.E, kp.W);
+    const actp = [];
+    for (const { c: cc, w } of correctivos(vista, "pierna", "flexion", fp)) {
+      arcop = Math.max(arcop, (cc.efecto.arco || 0) * w);
+      gp *= 1 + ((cc.efecto.grosor || 1) - 1) * w;
+      actp.push({ id: cc.id, w });
+    }
+    piernas[l] = { ...kp, S: c, flexion: fp, correctivos: actp, e: espinaCorregida(c, kp.E, kp.W, Lp * kp.estira, arcop), pie: p.pie, lado: lado(l), grosor: gp };
   }
   return {
     Ms,
@@ -240,3 +343,11 @@ export const armar = (vista, piel, pose) => {
     cola: colaCadena(Ms.raiz, vista.cola.base, pose.cola.deltas, vista.cola.espejo),
   };
 };
+
+// Piel frontal con un swap de torso (swaps.json): tapón y cuello de siempre +
+// los rellenos y la tinta del dibujo corregido.
+export const pielConSwap = (base, sw) => ({
+  tapon: base.tapon, cuello: base.cuello,
+  ...Object.fromEntries(sw.piel.rellenos.map((r, i) => [`r${i}`, { tono: r.tono, polys: r.caminos }])),
+  tinta: { tono: "INK", polys: sw.piel.tinta },
+});
