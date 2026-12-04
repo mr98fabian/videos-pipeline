@@ -92,3 +92,9 @@ def test_medidas_al_dia_con_la_logica():
     fresco = json.loads(r.stdout)
     for k in ("patinaje", "auditoria_curvas", "moving_hold", "ojos_lideran", "aterrizajes_pose", "beats", "canales"):
         assert fresco[k] == M[k], f"{k} cambió: corre `py kx_rig3.py`"
+
+
+def test_el_numero_nunca_toca_a_tadeo():
+    """Iteración 2: en la sorpresa (manos arriba) queda aire entre el «$35» y Tadeo."""
+    for f, px in M["holgura_numero_px"].items():
+        assert px >= 20, f"frame {f}: {px} px"

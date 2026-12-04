@@ -54,7 +54,7 @@ export const KxRig3Proto = ({ soloTadeo = false }) => {
   return (
     <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: `scale(${st.camara})`, transformOrigin: `${c.cx}px ${c.cy}px` }}>
-        {soloTadeo ? null : <Set />}
+        {soloTadeo ? null : <Set horizonte={1650} />}
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           {soloTadeo ? null : <ellipse cx={st.x} cy={st.y + 6} rx={w / 2} ry={w * 0.07} fill={SOMBRA} />}
           <Tadeo3 pose={st.pose} x={st.x} y={st.y} alto={st.alto} uid="p3" frame={frame} semilla={11} parpadeo={blink}
@@ -62,7 +62,7 @@ export const KxRig3Proto = ({ soloTadeo = false }) => {
         </svg>
         {st.numero > 0 && !soloTadeo ? (
           <div style={{
-            position: "absolute", left: 20, top: 262, width: 470, height: 300, display: "flex", alignItems: "center",
+            position: "absolute", ...ESC3.numeroCaja, display: "flex", alignItems: "center",
             justifyContent: "center", fontFamily: DISPLAY_FAMILY, fontWeight: TYPE.heroWeight, fontSize: TYPE.heroSize,
             color: DEBT, lineHeight: 1, transform: `scale(${st.numero})`, textShadow: `0 0 3px ${DEBT}`,
           }}>{ESC3.numero}</div>
@@ -80,7 +80,7 @@ export const KxRig3Caminar = ({ soloTadeo = false }) => {
   const frame = useCurrentFrame();
   const s = ALTO_C / 1000;
   const d = distanciaCam(frame, s);
-  const { pose } = caminar3(PERFIL_BASE, d);
+  const { pose } = caminar3(PERFIL_BASE, d, distanciaCam(Math.max(0, frame - 4), s));
   const x = CAM3.entrada + d * s;
   return (
     <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
@@ -102,7 +102,7 @@ export const KxRig3Tira = () => {
       <svg width={2400} height={900}>
         <line x1={0} x2={2400} y1={820} y2={820} stroke={INK} strokeWidth={3} />
         {Array.from({ length: 8 }, (_, k) => {
-          const { pose } = caminar3(PERFIL_BASE, (k * 300) / 8);
+          const { pose } = caminar3(PERFIL_BASE, (k * 300) / 8, (k * 300) / 8 - 40);
           return <Tadeo3 key={k} pose={pose} x={250 + k * 290} y={820} alto={1000 * s} uid={`t${k}`} perfil boil={false} />;
         })}
       </svg>

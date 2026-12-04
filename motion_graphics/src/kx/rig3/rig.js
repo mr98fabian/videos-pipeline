@@ -63,7 +63,13 @@ const distSeg = (p, [a, b]) => {
 // Cada punto: los 2 huesos más cercanos, peso ∝ 1/(d + 12)^4, normalizado (suma 1).
 export const pesosDe = (p, huesos, ajustes = []) => {
   for (const a of ajustes) {
-    if (p[0] >= a.caja[0] && p[1] >= a.caja[1] && p[0] <= a.caja[2] && p[1] <= a.caja[3]) return a.pesos;
+    if (!(p[0] >= a.caja[0] && p[1] >= a.caja[1] && p[0] <= a.caja[2] && p[1] <= a.caja[3])) continue;
+    if (!a.rampa) return a.pesos;
+    // rampa suave entre dos huesos (sin escalón: la tinta no se rompe)
+    const { de, a: hacia, y0, y1, max } = a.rampa;
+    const t = clamp((p[1] - y0) / (y1 - y0), 0, 1);
+    const w = max * t * t * (3 - 2 * t);
+    return w > 0 ? { [de]: 1 - w, [hacia]: w } : { [de]: 1 };
   }
   const ws = Object.entries(huesos).map(([id, h]) => [id, 1 / (distSeg(p, h.seg) + 12) ** 4]).sort((a, b) => b[1] - a[1]).slice(0, 2);
   const s = ws[0][1] + ws[1][1];

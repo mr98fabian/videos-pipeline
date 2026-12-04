@@ -67,6 +67,22 @@ def continuidad(png: Path) -> dict:
             "alto_fraccion": round((ys[-1] - ys[0] + 1) / g.shape[0], 3) if len(ys) else 0}
 
 
+def holgura_numero(color: Path, sil: Path) -> int:
+    """px entre el borde inferior del número rojo y lo más alto de Tadeo (silueta)."""
+    import cv2
+    import numpy as np
+    c = cv2.imread(str(color))
+    rojo = (c[:, :, 2] > 150) & (c[:, :, 1] < 90) & (c[:, :, 0] < 100)
+    t = cv2.imread(str(sil), cv2.IMREAD_GRAYSCALE) < 60
+    if not rojo.any():
+        return 9999
+    yr = np.where(rojo.any(1))[0].max()
+    xs = np.where(rojo.any(0))[0]
+    cols = t[:, xs.min():xs.max() + 1]
+    yt = np.where(cols.any(1))[0]
+    return int(yt.min() - yr) if len(yt) else 9999
+
+
 def hoja(frames: dict, ruta: Path, w=360, h=640):
     from PIL import Image, ImageDraw
     s = Image.new("RGB", (len(frames) * (w + 10), h + 40), "white")
@@ -96,6 +112,14 @@ def main() -> int:
         p = EVID / f"silueta_{k}.png"
         still(comp, p, f, {"soloTadeo": True})
         m["silueta"][k] = continuidad(p)
+    m["holgura_numero_px"] = {}
+    for f in (54, 60, 66, 86):
+        cp, sp = EVID / f"_h{f}.png", EVID / f"_hs{f}.png"
+        still("KxRig3Proto", cp, f)
+        still("KxRig3Proto", sp, f, {"soloTadeo": True})
+        m["holgura_numero_px"][str(f)] = holgura_numero(cp, sp)
+        cp.unlink()
+        sp.unlink()
     hoja(frames, EVID / "proto_frames.png")
     hoja({k: EVID / f"silueta_{k}.png" for k in FLEXION}, EVID / "siluetas.png")
     caminar = {f"c{f}": EVID / f"_c{f}.png" for f in (8, 16, 24, 32, 40, 48)}

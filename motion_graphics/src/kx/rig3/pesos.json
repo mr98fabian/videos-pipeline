@@ -1,4 +1,21 @@
 {
  "_nota": "Ajustes de pesos del skinning (rig v3). Cada regla fuerza los pesos de los puntos de piel dentro de su caja (unidades del rig). Vacío = caída automática pura.",
- "ajustes": []
+ "ajustes": [
+  {
+   "caja": [
+    -420,
+    520,
+    420,
+    1200
+   ],
+   "rampa": {
+    "de": "pecho",
+    "a": "cabeza",
+    "y0": 520,
+    "y1": 640,
+    "max": 0.55
+   },
+   "motivo": "iteración 2 (Fabian, punto 1): hombros y cuello siguen a la cabeza en rampa suave (0 → 55 %). Con la cabeza hundida, los hombros caen con ella en vez de asomar (mella) o romperse (pesos a saltos)."
+  }
+ ]
 }

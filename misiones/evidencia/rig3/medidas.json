@@ -151,37 +151,43 @@
  "_dos": 2,
  "_armar_ok": true,
  "determinismo_pixel": {
-  "a": "45b35b131b768487",
-  "b": "45b35b131b768487",
+  "a": "8eb604282b87caef",
+  "b": "8eb604282b87caef",
   "igual": true
  },
  "silueta": {
   "desplome": {
    "manchas": 1,
-   "hueco_max_px": 7895,
-   "huecos": 16,
-   "alto_fraccion": 0.562
+   "hueco_max_px": 16768,
+   "huecos": 3,
+   "alto_fraccion": 0.474
   },
   "sorpresa": {
    "manchas": 1,
-   "hueco_max_px": 150,
-   "huecos": 11,
-   "alto_fraccion": 0.73
+   "hueco_max_px": 134,
+   "huecos": 9,
+   "alto_fraccion": 0.698
   },
   "caminar": {
    "manchas": 1,
    "hueco_max_px": 135,
-   "huecos": 3,
+   "huecos": 4,
    "alto_fraccion": 0.577
   }
  },
+ "holgura_numero_px": {
+  "54": 37,
+  "60": 76,
+  "66": 78,
+  "86": 74
+ },
  "render": {
-  "proto_s": 30.4,
+  "proto_s": 24.3,
   "proto_frames": 170,
-  "s_por_frame": 0.179,
-  "caminar_s": 10.4,
+  "s_por_frame": 0.143,
+  "caminar_s": 8.4,
   "caminar_frames": 60,
-  "still_medio_s": 6.4,
+  "still_medio_s": 5.4,
   "nota": "1080×1920, render de Remotion con la concurrencia por defecto, en el PC de Fabian; incluye el arranque del bundle"
  }
 }

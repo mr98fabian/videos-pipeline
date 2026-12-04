@@ -236,21 +236,21 @@
    "brazos": {
     "I": {
      "obj": [
-      -280,
-      820
+      -180,
+      895
      ],
      "codo": 1,
      "guante": "garra",
-     "giro": 25
+     "giro": 30
     },
     "D": {
      "obj": [
-      285,
-      830
+      180,
+      895
      ],
      "codo": 1,
      "guante": "garra",
-     "giro": 25
+     "giro": 30
     }
    },
    "piernas": {
@@ -307,21 +307,21 @@
    "brazos": {
     "I": {
      "obj": [
-      -260,
-      760
+      -190,
+      900
      ],
      "codo": 1,
      "guante": "garra",
-     "giro": 15
+     "giro": 30
     },
     "D": {
      "obj": [
-      270,
-      770
+      190,
+      900
      ],
      "codo": 1,
      "guante": "garra",
-     "giro": 15
+     "giro": 30
     }
    },
    "piernas": {
@@ -362,18 +362,18 @@
    "boca": null,
    "mirada": "abajo",
    "raiz": {
-    "x": 6,
-    "y": -62,
-    "rot": 2
+    "x": 90,
+    "y": -66,
+    "rot": 8
    },
-   "lomo": -4,
-   "pecho": -6,
-   "squash": 0.9,
+   "lomo": -10,
+   "pecho": -14,
+   "squash": 0.86,
    "cabeza": {
-    "tilt": -10,
-    "dx": 0,
-    "dy": -85,
-    "gira": 0.05
+    "tilt": -15,
+    "dx": 6,
+    "dy": -112,
+    "gira": 0.06
    },
    "brazos": {
     "I": {
@@ -422,8 +422,8 @@
     ]
    },
    "orejas": {
-    "i": 34,
-    "d": 40
+    "i": 20,
+    "d": 28
    },
    "nota": "línea de acción en C, rodillas dobladas, cola enroscada por el costado"
   }

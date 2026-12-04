@@ -7,9 +7,11 @@ import { resolver, validar } from "./actuacion.js";
 
 export const ESC3 = {
   duracion: 170, ancho: 1080, alto: 1920,
-  tadeoAlto: 1250, sueloY: 1760, x: 660,
+  tadeoAlto: 1130, sueloY: 1880, x: 468,
   numeroIn: 30, numero: "$35", voz: 56,
-  camara: { de: 1, a: 1.06, cx: 600, cy: 900 },
+  camara: { de: 1, a: 1.06, cx: 468, cy: 1000 },
+  // número en la franja alta de la zona segura; Tadeo centrado debajo: nunca se tocan
+  numeroCaja: { left: 48, top: 288, width: 840, height: 260 },
 };
 
 // acentos: frames desde el inicio del audio (frase_cues.json → acentos).
@@ -47,7 +49,9 @@ const swapPie = (q) => {
   return q.fr < 0.3 ? "punta" : q.fr > 0.75 ? "talon" : "colgando";
 };
 // base: una pose v3 de perfil (cabeza, cara, cola). d en u.
-export const caminar3 = (base, d) => {
+// dBrazos: la distancia de 4 frames antes (los brazos van con 4 frames de retraso).
+export const BRAZO = { amp: 1.15, alza: 46, lag: 4 };
+export const caminar3 = (base, d, dBrazos = d) => {
   const c = CAMINAR3;
   const L = pie(d, 0.5, c.S, c.alto);
   const R = pie(d, 0, c.S, c.alto);
@@ -65,10 +69,15 @@ export const caminar3 = (base, d) => {
     D: { obj: [c.cadera + R.x - d, 90 + R.y], codo: 1, pie: swapPie(R) },
   };
   // brazos en oposición (el lejano va con el pie cercano)
-  p.brazos = {
-    I: { obj: [c.hombro + 0.8 * (R.x - d), 372 + bob + 20 * Math.max(0, (R.x - d) / c.S)], codo: 1, guante: "relajada", giro: -40 },
-    D: { obj: [c.hombro + 0.8 * (L.x - d), 372 + bob + 20 * Math.max(0, (L.x - d) / c.S)], codo: 1, guante: "relajada", giro: -40 },
+  // counter-swing: cada brazo va CONTRA su pierna (el lejano con la cercana), en
+  // arco: adelante sube y dobla el codo, atrás se estira
+  const Lb = pie(dBrazos, 0.5, c.S, c.alto);
+  const Rb = pie(dBrazos, 0, c.S, c.alto);
+  const brazo = (q, dd) => {
+    const fx = (q.x - dd) / (c.S / 4); // −1 atrás … +1 adelante
+    return { obj: [c.hombro + BRAZO.amp * (c.S / 4) * fx, 360 + bob + BRAZO.alza * Math.max(0, fx) ** 2 - 10 * Math.max(0, -fx)], codo: 1, guante: "relajada", giro: -40 + 25 * fx };
   };
+  p.brazos = { I: brazo(Rb, dBrazos), D: brazo(Lb, dBrazos) };
   p.cabeza = { ...p.cabeza, tilt: 1.5 * Math.sin(2 * fase + 0.6) };
   p.cola.deltas = p.cola.deltas.map((v, i) => v + 6 * Math.sin(2 * fase - 1 - i * 0.7));
   return { pose: p, pies: { L, R } };

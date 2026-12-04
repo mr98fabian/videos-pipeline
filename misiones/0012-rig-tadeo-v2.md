@@ -297,3 +297,38 @@ Evidencia: `proto_rig3.mp4` · `caminar_rig3.mp4` · `proto_frames.png` ·
 
 **Estado: PARADA A.** Fabian juzga fluidez / sin cercenar / sin acartonamiento.
 Iteración 1 de 2 permitidas antes de reportar alternativa.
+
+### Fase A — iteración 2 (orden de Fabian, 4 correcciones)
+
+1. **Hombro del desplome sin mella.** `pesos.json`: los puntos de hombros y
+   cuello (y ≥ 520 u) siguen a la cabeza en **rampa suave** (0 → 55 %, smoothstep
+   entre y 520 y 640) en vez de pesos a saltos; `rig.js` admite ajustes en rampa.
+   Con la cabeza hundida, los hombros caen con ella. Las orejas del desplome
+   bajan a 20/28° para que no se despeguen. Silueta: 1 mancha.
+2. **Sorpresa reencuadrada.** El número pasa a la franja alta de la zona segura
+   (`numeroCaja`: x 48-888, y 288-548) y Tadeo se centra debajo (x 468, alto
+   1130 px, suelo 1880). Manos arriba por encima de la cabeza (±180, 895 u),
+   dentro de la zona segura y sin tapar la cara. Medida nueva
+   `holgura_numero_px` (borde inferior del rojo → lo más alto de la silueta):
+   37 / 76 / 78 / 74 px en los frames 54 / 60 / 66 / 86 (test ≥ 20).
+3. **Counter-swing al caminar.** Cada brazo va contra su pierna (el lejano con
+   la cercana) con **4 frames de retraso** (`caminar3(base, d, dBrazos)`, donde
+   `dBrazos` es la distancia de 4 frames antes); amplitud ±86 u en arco: adelante
+   sube 46 u y la mano gira, atrás se estira.
+4. **C más vencida.** Desplome: raíz +8°, lomo −10°, pecho −14°, squash 0,86,
+   cabeza hundida 112 u e inclinada −15°; la raíz se corre 90 u para que la
+   cabeza quede en cuadro. Pies plantados y cola al costado.
+
+| Medida | Iteración 2 |
+|---|---|
+| Patinaje | 6 apoyos, 3e-14 u |
+| Hash de píxel (frame 140 ×2) | idéntico (`8eb60428…`) |
+| Canales lineales | 0 de 45 |
+| Silueta en máxima flexión | 1 mancha en desplome, sorpresa y caminar; huecos: entre dedos ≤ 135 px; espacio negativo brazo-torso del desplome 16.768 px (0,8 % del cuadro) |
+| Moving hold | 0 / 40 ventanas quietas |
+| Ojos lideran | +3 frames en los 5 beats |
+| Render | 0,14 s/frame a 1080×1920 |
+| Tests | 234 passed, 1 xfailed |
+
+**Estado: PARADA A (iteración 2 de 2).** Si no pasa la barra, la siguiente
+entrega es un reporte con propuesta alternativa, no otro parche.
