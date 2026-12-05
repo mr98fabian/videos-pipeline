@@ -155,6 +155,106 @@ def fase_b(m: dict) -> None:
     m["fase_b"]["render"] = {"escena_s": round(t1, 1), "escena_frames": 200, "s_por_frame": round(t1 / 200, 3), "clips_s": round(t2, 1)}
 
 
+SFX_GAN = {"whoosh": 0.32, "pop": 0.6, "impact": 0.2}  # pop e impact: GAIN de kx_sonido (casa)
+
+
+def sonido_cine(mp4_mudo: Path, dst: Path) -> dict:
+    """SFX del propio rig (eventos3.mjs) + voz del narrador, ducking y máster −14 LUFS."""
+    import numpy as np
+    import korex_motion as KM
+    import kx_sonido as KS
+    ev = json.loads(subprocess.run(["node", "src/kx/rig3/eventos3.mjs"], cwd=MG, check=True, capture_output=True,
+                                   text=True, encoding="utf-8").stdout)
+    SR = KM.SR
+    bus = np.zeros(int(SR * ev["duracion"] / ev["fps"]) + SR, np.float32)
+    for i, e in enumerate(ev["eventos"]):
+        x = KM.sfx(e["tipo"])
+        if e["tipo"] == "whoosh":  # cada whoosh con su tono (sembrado): un sonido repetido se lee como tic
+            k = 0.88 + 0.24 * ((i * 0.618) % 1)
+            x = np.interp(np.arange(0, len(x) - 1, k), np.arange(len(x)), x).astype(np.float32)
+        a = int(SR * e["f"] / ev["fps"])
+        g = SFX_GAN[e["tipo"]] * e.get("ganancia", 1)
+        bus[a: a + len(x)] += g * x[: len(bus) - a]
+    tmp = EVID / "fase_c" / "_sfx.wav"
+    KM._write_wav(tmp, bus)
+    voz = ROOT / "misiones" / "evidencia" / "rig2" / "frase.wav"
+    ms = int(1000 * ev["voz"] / ev["fps"])
+    graf = (f"[1:a]aresample={SR},adelay={ms}|{ms},apad[v];"
+            "[2:a]aresample=48000[s];[v]asplit[v1][v2];"
+            "[s][v1]sidechaincompress=threshold=0.05:ratio=6:attack=5:release=200[sd];"
+            "[v2][sd]amix=inputs=2:normalize=0:duration=first,"
+            # los picos (impacto, golpes de voz) no dejaban subir a −14 sin pasar −1 dBTP:
+            # limitador suave ANTES del máster, como un bus de mezcla
+            f"atrim=0:{ev['duracion'] / ev['fps']},volume=7dB,alimiter=limit=0.6:attack=4:release=60:level=false[a]")
+    mezcla = EVID / "fase_c" / "_mezcla.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4_mudo), "-i", str(voz), "-i", str(tmp),
+                    "-filter_complex", graf, "-map", "[a]", "-ar", "48000", str(mezcla)], check=True)
+    # máster en dos pasadas (como kx_sonido): la 1 mide, la 2 aplica lineal con lo medido
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", str(mezcla), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    med = json.loads(r.stderr[r.stderr.rindex("{"): r.stderr.rindex("}") + 1])
+    ln = ("loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
+          f"measured_I={med['input_i']}:measured_TP={med['input_tp']}:measured_LRA={med['input_lra']}:"
+          f"measured_thresh={med['input_thresh']}:offset={med['target_offset']}")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4_mudo), "-i", str(mezcla), "-filter_complex",
+                    f"[1:a]{ln},aresample=48000[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "192k", "-shortest", str(dst)], check=True)
+    tmp.unlink()
+    mezcla.unlink()
+    return {"eventos": ev["eventos"], "master": KS.medir_archivo(dst)}
+
+
+def fase_c(m: dict) -> None:
+    """Cine: mundo por capas, cámara 2.5D, acabado y sonido."""
+    c = EVID / "fase_c"
+    c.mkdir(exist_ok=True)
+    for n in ("fondo", "medio", "frente"):
+        shutil.copyfile(ROOT / "assets" / "kx_sets" / "rig3" / f"{n}.png", MG / "public" / f"rig3_{n}.png")
+    frames = {}
+    for k, f in {"entrada": 20, "giro": 46, "sorpresa": 78, "recula": 110, "impacto": 146, "hold": 180}.items():
+        frames[k] = c / f"cine_{k}.png"
+        still("KxRig3Cine", frames[k], f)
+    hoja(frames, c / "cine_frames.png", 300, 533)
+    bis = c / "_bis.png"
+    still("KxRig3Cine", bis, 146)
+    m["fase_c"] = {"hash": {"a": sha(frames["impacto"]), "b": sha(bis), "igual": sha(frames["impacto"]) == sha(bis)}}
+    bis.unlink()
+    m["fase_c"]["rojo"] = {k: rojo_fraccion(p) for k, p in frames.items()}
+    m["fase_c"]["holgura_numero_px"] = {}
+    for f in (76, 80, 84, 110, 120):
+        cp, sp = c / f"_h{f}.png", c / f"_hs{f}.png"
+        still("KxRig3Cine", cp, f)
+        still("KxRig3Cine", sp, f, {"soloTadeo": True})
+        m["fase_c"]["holgura_numero_px"][str(f)] = holgura_numero(cp, sp)
+        if f == 80:
+            m["fase_c"]["alto_tadeo_sorpresa"] = continuidad(sp)["alto_fraccion"]
+        cp.unlink()
+        sp.unlink()
+    lado = {"piloto F8 v2": PILOTO, "rig v2": RIG2_ESCENA / "frame_reaccion.png", "rig v3 (B)": EVID / "fase_b" / "escena_sorpresa.png",
+            "cine (C)": frames["sorpresa"]}
+    hoja({k: v for k, v in lado.items() if v.exists()}, c / "lado_a_lado.png", 360, 640)
+    mudo = c / "_mudo.mp4"
+    t = remotion("render", "src/index.jsx", "KxRig3Cine", str(mudo), "--crf=18", "--muted")
+    m["fase_c"]["render"] = {"s": round(t, 1), "frames": 200, "s_por_frame": round(t / 200, 3)}
+    m["fase_c"]["sonido"] = sonido_cine(mudo, c / "cine_rig3.mp4")
+    mudo.unlink()
+
+
+def rojo_fraccion(p: Path) -> float:
+    import cv2
+    c = cv2.imread(str(p))
+    r = (c[:, :, 2] > 150) & (c[:, :, 1] < 90) & (c[:, :, 0] < 100)
+    return round(float(r.mean()), 4)
+
+
+def solo_c() -> int:
+    m = json.loads((EVID / "medidas.json").read_text(encoding="utf-8"))
+    fase_c(m)
+    (EVID / "medidas.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(m["fase_c"]["sonido"]["master"]))
+    return 0
+
+
 def main() -> int:
     EVID.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "misiones" / "evidencia" / "rig2" / "frase.wav", MG / "public" / "rig2_frase.wav")
@@ -201,10 +301,11 @@ def main() -> int:
         "nota": "1080×1920, render de Remotion con la concurrencia por defecto, en el PC de Fabian; incluye el arranque del bundle",
     }
     fase_b(m)
+    fase_c(m)
     (EVID / "medidas.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: m[k] for k in ("patinaje", "determinismo_pixel", "silueta", "render")}, ensure_ascii=False))
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(solo_c() if "--solo-c" in sys.argv else main())

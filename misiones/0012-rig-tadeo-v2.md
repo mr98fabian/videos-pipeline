@@ -404,3 +404,65 @@ cabeza), no un giro 3D; en perfil la cara no cambia de expresión; en el frame
 del giro aparecen guantes fantasma (las manos cambian de sitio de golpe).
 
 **Estado: PARADA B.** Fabian aprueba la escena completa frente al piloto v2.
+
+### Fase C — cine (PARADA C)
+
+Aprobada la Fase B por Fabian (3 dic 2026, «Aprobado, sigue a C»).
+Composición `KxRig3Cine` (200 f, 1080×1920 a sangre): la escena completa de la
+Fase B, ahora dentro de un mundo, con cámara, acabado y sonido.
+
+**Mundo por capas** (`kx_mundo.py` → `assets/kx_sets/rig3/`): ComfyUI local +
+FLUX.1-schnell Q4 GGUF, gratis. **Licencias verificadas antes de producir**
+(API de Hugging Face, 4 dic 2026): FLUX.1-schnell apache-2.0 · su GGUF
+apache-2.0 · codificadores T5 apache-2.0 · `ae.safetensors` del repo schnell
+apache-2.0 · CLIP-L de OpenAI MIT. Tres capas con **semilla fija**: fondo
+(cocina, placa a sangre), medio (mueble con tostadora, recorte con alfa) y
+frente (planta, recorte con alfa). Se generan UNA vez y se commitean: el render
+no genera nada (determinismo). Pasadas a la recta INK→PAPER (B/N estricto). La
+franja de arriba del fondo se descarta (traía un reloj repetido).
+
+**Cámara 2.5D** (`rig3/camara3.js`): push-in lento ×1 → ×1,08 (inOutSine)
+anclado cerca del suelo para que los pies no salgan; parallax por capa (fondo
+0,35 · medio 0,7 · Tadeo 1 · planta 1,45) y la cámara acompaña el paso al 30 %
+mientras camina; **micro-sacudida** sembrada que cae en ~6 frames en el pop del
+número (f56), la recula (f110) y el desplome (f144). El número es pantalla: no
+hace parallax.
+
+**Acabado:** boil sembrado en dos también en las capas del fondo; perspectiva
+atmosférica (el fondo con la línea en gris, el medio al 72 %, la planta en tinta
+plena: Tadeo se despega del fondo sin color ni desenfoque); grano de película
+sutil (`FilmGrain`, sembrado por frame); **motion blur dibujado**: 2 fantasmas
+de mano en los golpes rápidos y de pie al caminar (velocidad en el mundo);
+rojo solo en «$35» (2,5 % del cuadro; 0 % antes de que aparezca); Tadeo al 67 %
+del alto en la sorpresa; la holgura número–Tadeo se mide CON la cámara (≥ 38 px
+en los frames de la sorpresa; la caja del número bajó a 220 px de alto para eso).
+
+**Sonido** (`rig3/eventos3.mjs` + `kx_rig3.py`): los eventos salen del propio
+rig, no a mano: whoosh en el arranque de cada acción rápida (la mano cruza el
+umbral del smear; ≥ 10 frames entre whooshes, nunca pisando un golpe, cada uno
+con su tono sembrado para que no suene a tic) → f44 giro, f68 anticipación, f130
+desplome; pop en el «$35» (f56); impacto en la recula (f110, medio) y en el
+desplome (f144, pleno), que son los aterrizajes de pose sobre los acentos de la
+voz. SFX sintetizados de la casa (`korex_motion.sfx`, sin licencias de
+terceros), ducking contra la voz del narrador (attack 5 ms / release 200 ms),
+limitador de bus y máster en dos pasadas: **−14,9 LUFS / −1,4 dBTP**.
+
+| Medida (Fase C) | Resultado |
+|---|---|
+| Hash de píxel (frame 146 ×2) | idéntico |
+| Rojo | 0 % sin número · 2,5 % con «$35» (≤ 8 %) |
+| Holgura número–Tadeo con cámara | 255 / 97 / 38 / 104 / 117 px (f76/80/84/110/120) |
+| Tadeo en la sorpresa | 67 % del alto |
+| Sonido | whoosh 44/68/130 · pop 56 · impactos 110/144 = acentos |
+| Máster | −14,9 LUFS integrados, −1,4 dBTP |
+| Render | 0,16 s/frame a 1080×1920 |
+| Tests | 250 passed, 1 xfailed |
+
+Evidencia: `evidencia/rig3/fase_c/cine_rig3.mp4` (con sonido),
+`cine_frames.png`, `lado_a_lado.png` (piloto F8 v2 · rig v2 · rig v3 B · cine).
+
+**Límites:** el fondo es una placa plana (sin capas de profundidad dentro de la
+propia cocina); la sacudida y el push son de cámara 2D por capas, no 3D;
+whooshes y golpes son síntesis de la casa, sin foley grabado.
+
+**Estado: PARADA C.** Aprobación final de Fabian. Sin merge.

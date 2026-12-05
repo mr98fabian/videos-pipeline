@@ -11,7 +11,7 @@ export const ESC3 = {
   numeroIn: 30, numero: "$35", voz: 56,
   camara: { de: 1, a: 1.06, cx: 468, cy: 1000 },
   // número en la franja alta de la zona segura; Tadeo centrado debajo: nunca se tocan
-  numeroCaja: { left: 48, top: 288, width: 840, height: 260 },
+  numeroCaja: { left: 48, top: 288, width: 840, height: 220 },
 };
 
 // acentos: frames desde el inicio del audio (frase_cues.json → acentos).

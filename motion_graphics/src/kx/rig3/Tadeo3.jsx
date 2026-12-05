@@ -4,7 +4,7 @@
 import React from "react";
 import { INK } from "../tokens.js";
 import { RIG } from "../tadeo/poses.js";
-import { BrazoEspina, CabezaPartes, Cola, Guante, PiernaEspina, TONOS_TADEO, cerradoSVG } from "../tadeo/partes.jsx";
+import { BrazoEspina, CabezaPartes, Cola, Guante, Pie, PiernaEspina, TONOS_TADEO, cerradoSVG } from "../tadeo/partes.jsx";
 import { BoilRig } from "../rig2/Cuerpo.jsx";
 import VISTAS from "../rig2/vistas.json";
 import { PIEL_FRENTE, VISTA_FRENTE, armar, pielConSwap, pielPerfil, vistaPerfil } from "./rig.js";
@@ -89,7 +89,11 @@ export const Tadeo3 = ({ pose: pose0, x, y, alto, uid = "t3", frame = 0, semilla
               )}
             </g>
             {fantasmas.map((f, i) => (
-              <g key={`f${i}`} opacity={f.op}><Guante tipo={f.guante} lado={f.lado} x={f.x} y={f.y} angulo={f.ang} espejo={f.lado === "D" ? -1 : 1} /></g>
+              <g key={`f${i}`} opacity={f.op}>
+                {f.tipo === "pie"
+                  ? <g transform={`translate(${f.x} ${f.y})`}><Pie lado={f.lado} swap={BIBLIA.pies[f.pie]} /></g>
+                  : <Guante tipo={f.guante} lado={f.lado} x={f.x} y={f.y} angulo={f.ang} espejo={f.lado === "D" ? -1 : 1} />}
+              </g>
             ))}
             {["I", "D"].map((l) => <BrazoEspina key={`g${l}`} lado={g.brazos[l].lado} e={g.brazos[l].e} parte="guante" guante={g.brazos[l].guante} giro={g.brazos[l].giro} uid={`${uid}-${l}`} />)}
           </g>

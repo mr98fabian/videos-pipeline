@@ -21,6 +21,7 @@ import { KxRig2Escena, KxRig2Vistas } from "./kx/rig2/Escena";
 import { ESCENA as RIG2_ESCENA } from "./kx/rig2/escenaPrueba";
 import { DURACION_CLIPS, KxRig3Biblioteca, KxRig3Caminar, KxRig3Clips, KxRig3EscenaB, KxRig3Proto, KxRig3Swap, KxRig3Tira } from "./kx/rig3/Escena3";
 import { CAM3, ESC3, ESCB } from "./kx/rig3/logica3";
+import { KxRig3Cine } from "./kx/rig3/Cine3";
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
@@ -211,6 +212,7 @@ const RemotionRoot = () => {
       <Composition id="KxRig3Swap" component={KxRig3Swap} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} />
       <Composition id="KxRig3EscenaB" component={KxRig3EscenaB} durationInFrames={ESCB.duracion} fps={FPS} width={WIDTH} height={HEIGHT} />
       <Composition id="KxRig3Clips" component={KxRig3Clips} durationInFrames={DURACION_CLIPS} fps={FPS} width={WIDTH} height={HEIGHT} />
+      <Composition id="KxRig3Cine" component={KxRig3Cine} durationInFrames={ESCB.duracion} fps={FPS} width={WIDTH} height={HEIGHT} />
       <Composition id="KxRig3Tira" component={KxRig3Tira} durationInFrames={1} fps={FPS} width={2400} height={900} />
       <Composition id="KxRig2Escena" component={KxRig2Escena} durationInFrames={RIG2_ESCENA.duracion} fps={FPS} width={WIDTH} height={HEIGHT} />
       <Composition
