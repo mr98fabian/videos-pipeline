@@ -1,0 +1,113 @@
+{
+ "patinaje_escena": {
+  "tramos": 6,
+  "max_px": 1.1368683772161603e-13
+ },
+ "patinaje_ciclo_u": {
+  "caminar": 0,
+  "correr": 0
+ },
+ "frames_rotos_en_dos": 0,
+ "determinista": true,
+ "clips_puros": {
+  "idle": true,
+  "walk": true,
+  "run": true,
+  "jump": true,
+  "point": true,
+  "shrug": true,
+  "panic": true,
+  "celebrate": true
+ },
+ "beats": [
+  {
+   "pose": "perfil_andar",
+   "frameIn": 0,
+   "dur": 2,
+   "easing": "out",
+   "anticipation": 0,
+   "settle": 6
+  },
+  {
+   "pose": "tres_cuartos_parado",
+   "frameIn": 44,
+   "dur": 4,
+   "easing": "outBack",
+   "anticipation": 0,
+   "settle": 6
+  },
+  {
+   "pose": "neutro",
+   "frameIn": 54,
+   "dur": 4,
+   "easing": "outBack",
+   "anticipation": 0,
+   "settle": 8
+  },
+  {
+   "pose": "anticipacion",
+   "frameIn": 66,
+   "dur": 6,
+   "easing": "inOut",
+   "anticipation": 0,
+   "settle": 6
+  },
+  {
+   "pose": "sorpresa",
+   "frameIn": 78,
+   "dur": 6,
+   "easing": "outBack",
+   "anticipation": 0,
+   "settle": 8
+  },
+  {
+   "pose": "desplome",
+   "frameIn": 92,
+   "dur": 10,
+   "easing": "outBack",
+   "anticipation": 4,
+   "settle": 12
+  }
+ ],
+ "anticipacion": {
+  "min": 4,
+  "max": 6,
+  "amp": 0.16
+ },
+ "hold": {
+  "min": 6,
+  "max": 12
+ },
+ "sigue_lag": {
+  "panza": 2,
+  "orejas": 2,
+  "cola": 4
+ },
+ "parpadeo_gaps": [
+  62,
+  104
+ ],
+ "easings": [
+  "in",
+  "out",
+  "inOut",
+  "inOutSine",
+  "outBack"
+ ],
+ "determinismo_pixel": {
+  "a": "2958666d1e56027a",
+  "b": "2958666d1e56027a",
+  "igual": true
+ },
+ "alto_tadeo_reaccion": {
+  "top": 328,
+  "bottom": 1686,
+  "fraccion": 0.708
+ },
+ "rojo_fraccion": {
+  "entrada": 0.0,
+  "reaccion": 0.0257,
+  "hold": 0.0261,
+  "narrador": 0.0265
+ }
+}

@@ -1,0 +1,131 @@
+{
+"_nota": "GENERADO desde frase.wav (qw_korex): energía por frame en dos + fonemas del texto. Rhubarb no está instalado (bajarlo requiere permiso).",
+"texto": "¿Treinta y cinco dólares? ¿Otra vez?",
+"audio": "frase.wav",
+"fps": 30,
+"paso": 2,
+"duracion_s": 2.48,
+"cues": [
+{
+"f": 0,
+"v": "reposo"
+},
+{
+"f": 10,
+"v": "cerrada"
+},
+{
+"f": 12,
+"v": "cerrada"
+},
+{
+"f": 14,
+"v": "esfuerzo"
+},
+{
+"f": 16,
+"v": "sonrisa"
+},
+{
+"f": 18,
+"v": "cerrada"
+},
+{
+"f": 20,
+"v": "cerrada"
+},
+{
+"f": 22,
+"v": "abierta"
+},
+{
+"f": 24,
+"v": "sonrisa"
+},
+{
+"f": 26,
+"v": "cerrada"
+},
+{
+"f": 28,
+"v": "cerrada"
+},
+{
+"f": 30,
+"v": "cerrada"
+},
+{
+"f": 32,
+"v": "O"
+},
+{
+"f": 34,
+"v": "cerrada"
+},
+{
+"f": 36,
+"v": "O"
+},
+{
+"f": 38,
+"v": "cerrada"
+},
+{
+"f": 40,
+"v": "abierta"
+},
+{
+"f": 42,
+"v": "cerrada"
+},
+{
+"f": 44,
+"v": "cerrada"
+},
+{
+"f": 46,
+"v": "reposo"
+},
+{
+"f": 54,
+"v": "O"
+},
+{
+"f": 56,
+"v": "O"
+},
+{
+"f": 58,
+"v": "cerrada"
+},
+{
+"f": 60,
+"v": "cerrada"
+},
+{
+"f": 62,
+"v": "abierta"
+},
+{
+"f": 64,
+"v": "FV"
+},
+{
+"f": 66,
+"v": "esfuerzo"
+},
+{
+"f": 68,
+"v": "cerrada"
+},
+{
+"f": 70,
+"v": "reposo"
+}
+],
+"acentos": [
+30,
+64
+],
+"_nota_acentos": "frames (desde el inicio del audio) del pico de energía de cada frase: «dólares» y «vez». Los cambios de pose caen ahí."
+}

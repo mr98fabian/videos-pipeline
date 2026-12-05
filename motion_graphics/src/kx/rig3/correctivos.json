@@ -1,0 +1,47 @@
+{
+ "_nota": "Correctivos por ángulo (rig v3, Fase B): se activan solos según la flexión del codo/rodilla (ángulo interior, grados) o la elevación del brazo (grados desde colgando). Peso suave (smoothstep) en la banda de entrada; nunca un salto.",
+ "correctivos": [
+  {
+   "id": "codo_cerrado",
+   "miembro": "brazo",
+   "medida": "flexion",
+   "entra": [
+    125,
+    80
+   ],
+   "efecto": {
+    "arco": 1,
+    "grosor": 1.06
+   },
+   "motivo": "con el codo cerrado la curva por el codo hace pico y el lado interior del tubo se pliega: la espina pasa a un arco de curvatura constante (rubber hose) y el tubo engorda un poco"
+  },
+  {
+   "id": "rodilla_cerrada",
+   "miembro": "pierna",
+   "medida": "flexion",
+   "entra": [
+    130,
+    85
+   ],
+   "efecto": {
+    "arco": 1,
+    "grosor": 1.04
+   },
+   "motivo": "igual en la rodilla (desplome, aterrizaje, salto recogido, correr)"
+  },
+  {
+   "id": "hombro_alzado",
+   "miembro": "brazo",
+   "medida": "elevacion",
+   "entra": [
+    70,
+    140
+   ],
+   "efecto": {
+    "subeHombro": 16,
+    "abreHombro": 10
+   },
+   "motivo": "con el brazo arriba la raíz sube y se abre: la axila no se hunde en el torso"
+  }
+ ]
+}

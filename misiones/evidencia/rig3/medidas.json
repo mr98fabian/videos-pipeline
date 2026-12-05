@@ -1,0 +1,503 @@
+{
+ "fase_b": {
+  "biblioteca": {
+   "neutro": {
+    "ratio": 4.16,
+    "correctivos": []
+   },
+   "mirar": {
+    "ratio": 4.16,
+    "correctivos": []
+   },
+   "anticipacion": {
+    "ratio": 1.39,
+    "correctivos": [
+     "rodilla_cerrada"
+    ]
+   },
+   "sorpresa": {
+    "ratio": 2.42,
+    "correctivos": [
+     "hombro_alzado",
+     "codo_cerrado"
+    ]
+   },
+   "recula": {
+    "ratio": 2.73,
+    "correctivos": [
+     "hombro_alzado",
+     "codo_cerrado"
+    ]
+   },
+   "desplome": {
+    "ratio": 1.21,
+    "correctivos": [
+     "rodilla_cerrada"
+    ]
+   },
+   "desplome_total": {
+    "ratio": 1.02,
+    "correctivos": [
+     "rodilla_cerrada"
+    ]
+   },
+   "aplastado": {
+    "ratio": 1.33,
+    "correctivos": [
+     "codo_cerrado",
+     "rodilla_cerrada"
+    ]
+   },
+   "panico": {
+    "ratio": 2.26,
+    "correctivos": [
+     "hombro_alzado",
+     "codo_cerrado"
+    ]
+   },
+   "encogerse": {
+    "ratio": 2.5,
+    "correctivos": [
+     "hombro_alzado",
+     "codo_cerrado"
+    ]
+   },
+   "senalar": {
+    "ratio": 3.37,
+    "correctivos": [
+     "hombro_alzado"
+    ]
+   },
+   "celebrar": {
+    "ratio": 5.75,
+    "correctivos": [
+     "hombro_alzado"
+    ]
+   },
+   "saltar_aire": {
+    "ratio": 1.04,
+    "correctivos": [
+     "hombro_alzado",
+     "codo_cerrado",
+     "rodilla_cerrada"
+    ]
+   },
+   "aterrizaje": {
+    "ratio": 1.19,
+    "correctivos": [
+     "hombro_alzado",
+     "codo_cerrado",
+     "rodilla_cerrada"
+    ]
+   },
+   "orgulloso": {
+    "ratio": 5.8,
+    "correctivos": []
+   },
+   "pensar": {
+    "ratio": 2.11,
+    "correctivos": [
+     "codo_cerrado",
+     "hombro_alzado"
+    ]
+   },
+   "asomarse": {
+    "ratio": 1.74,
+    "correctivos": [
+     "hombro_alzado",
+     "codo_cerrado"
+    ]
+   },
+   "alivio": {
+    "ratio": 2.37,
+    "correctivos": []
+   },
+   "enojo": {
+    "ratio": 1.69,
+    "correctivos": [
+     "rodilla_cerrada"
+    ]
+   },
+   "estafado": {
+    "ratio": 2.1,
+    "correctivos": [
+     "codo_cerrado"
+    ]
+   }
+  },
+  "clips": {
+   "idle": {
+    "frames": 42,
+    "ratio_min": 4.16,
+    "frames_repetidos": 21,
+    "squash_min": 1.001
+   },
+   "caminar": {
+    "frames": 48,
+    "ratio_min": 1.37,
+    "frames_repetidos": 24,
+    "squash_min": 0.975
+   },
+   "correr": {
+    "frames": 48,
+    "ratio_min": 1.02,
+    "frames_repetidos": 0,
+    "squash_min": 0.975
+   },
+   "saltar": {
+    "frames": 52,
+    "ratio_min": 1.04,
+    "frames_repetidos": 13,
+    "squash_min": 0.802
+   },
+   "senalar": {
+    "frames": 36,
+    "ratio_min": 3.06,
+    "frames_repetidos": 12,
+    "squash_min": 1.004
+   },
+   "encogerse": {
+    "frames": 38,
+    "ratio_min": 2.44,
+    "frames_repetidos": 13,
+    "squash_min": 0.939
+   },
+   "panico": {
+    "frames": 45,
+    "ratio_min": 1.77,
+    "frames_repetidos": 8,
+    "squash_min": 1.004
+   },
+   "celebrar": {
+    "frames": 66,
+    "ratio_min": 1.14,
+    "frames_repetidos": 18,
+    "squash_min": 0.794
+   }
+  },
+  "escena": {
+   "patinaje_px": 1.1368683772161603e-13,
+   "moving_hold_quietas": 0,
+   "aterrizajes": [
+    110,
+    144
+   ],
+   "acentos": [
+    110,
+    144
+   ],
+   "determinista": true
+  },
+  "poses": 20,
+  "especiales": [
+   "sorpresa",
+   "desplome",
+   "desplome_total",
+   "aplastado",
+   "panico"
+  ],
+  "biblioteca_manchas": {
+   "0": 1,
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 1,
+   "10": 1,
+   "11": 1,
+   "12": 1,
+   "13": 1,
+   "14": 1,
+   "15": 1,
+   "16": 1,
+   "17": 1,
+   "18": 1,
+   "19": 1
+  },
+  "swap_diferencia": 0.00137,
+  "silueta_escena": {
+   "sorpresa": {
+    "manchas": 1,
+    "hueco_max_px": 21,
+    "huecos": 4,
+    "alto_fraccion": 0.622
+   },
+   "desplome": {
+    "manchas": 1,
+    "hueco_max_px": 16586,
+    "huecos": 4,
+    "alto_fraccion": 0.473
+   }
+  },
+  "hash_escena": {
+   "a": "80cfd7b51512d031",
+   "b": "80cfd7b51512d031",
+   "igual": true
+  },
+  "render": {
+   "escena_s": 25.5,
+   "escena_frames": 200,
+   "s_por_frame": 0.128,
+   "clips_s": 24.9
+  }
+ },
+ "patinaje": {
+  "tramos": 6,
+  "max_u": 2.842170943040401e-14
+ },
+ "auditoria_curvas": {
+  "canales": 45,
+  "lineales": [],
+  "curvas": [
+   "inOut",
+   "out",
+   "outBack",
+   "extremo"
+  ]
+ },
+ "moving_hold": {
+  "ventanas": 40,
+  "quietas": 0
+ },
+ "ojos_lideran": [
+  {
+   "beat": "mirar",
+   "ojos": 33,
+   "cabeza": 36,
+   "ventaja": 3
+  },
+  {
+   "beat": "anticipacion",
+   "ojos": 39,
+   "cabeza": 42,
+   "ventaja": 3
+  },
+  {
+   "beat": "sorpresa",
+   "ojos": 47,
+   "cabeza": 50,
+   "ventaja": 3
+  },
+  {
+   "beat": "recula",
+   "ojos": 79,
+   "cabeza": 82,
+   "ventaja": 3
+  },
+  {
+   "beat": "desplome",
+   "ojos": 103,
+   "cabeza": 106,
+   "ventaja": 3
+  }
+ ],
+ "determinista": true,
+ "acentos_voz": [
+  86,
+  120
+ ],
+ "aterrizajes_pose": [
+  86,
+  120
+ ],
+ "beats": [
+  {
+   "pose": "neutro",
+   "frameIn": 0,
+   "dur": 2,
+   "curva": null,
+   "anticipacion": 0
+  },
+  {
+   "pose": "mirar",
+   "frameIn": 32,
+   "dur": 4,
+   "curva": "out",
+   "anticipacion": 0
+  },
+  {
+   "pose": "anticipacion",
+   "frameIn": 38,
+   "dur": 6,
+   "curva": null,
+   "anticipacion": 0
+  },
+  {
+   "pose": "sorpresa",
+   "frameIn": 46,
+   "dur": 8,
+   "curva": "extremo",
+   "anticipacion": 0
+  },
+  {
+   "pose": "recula",
+   "frameIn": 78,
+   "dur": 6,
+   "curva": "outBack",
+   "anticipacion": 0
+  },
+  {
+   "pose": "desplome",
+   "frameIn": 102,
+   "dur": 12,
+   "curva": "extremo",
+   "anticipacion": 4
+  }
+ ],
+ "canales": {
+  "ojos": {
+   "lag": 0,
+   "paso": 1
+  },
+  "cejas": {
+   "lag": 0,
+   "paso": 1
+  },
+  "cara": {
+   "lag": 2,
+   "paso": 2
+  },
+  "raiz": {
+   "lag": 2,
+   "paso": 2
+  },
+  "piernas": {
+   "lag": 2,
+   "paso": 2
+  },
+  "cabeza": {
+   "lag": 3,
+   "paso": 2
+  },
+  "lomo": {
+   "lag": 4,
+   "paso": 2
+  },
+  "pecho": {
+   "lag": 4,
+   "paso": 2
+  },
+  "brazos": {
+   "lag": 4,
+   "paso": 2
+  }
+ },
+ "caminar": {
+  "S": 300,
+  "alto": 44,
+  "bob": 16,
+  "cadera": -87,
+  "hombro": -88
+ },
+ "en_dos_frente": 0,
+ "_dos": 2,
+ "_armar_ok": true,
+ "determinismo_pixel": {
+  "a": "bbd05a95014afb64",
+  "b": "bbd05a95014afb64",
+  "igual": true
+ },
+ "silueta": {
+  "desplome": {
+   "manchas": 1,
+   "hueco_max_px": 16768,
+   "huecos": 5,
+   "alto_fraccion": 0.474
+  },
+  "sorpresa": {
+   "manchas": 1,
+   "hueco_max_px": 134,
+   "huecos": 10,
+   "alto_fraccion": 0.658
+  },
+  "caminar": {
+   "manchas": 1,
+   "hueco_max_px": 171,
+   "huecos": 3,
+   "alto_fraccion": 0.577
+  }
+ },
+ "holgura_numero_px": {
+  "54": 131,
+  "60": 97,
+  "66": 123,
+  "86": 169
+ },
+ "render": {
+  "proto_s": 21.9,
+  "proto_frames": 170,
+  "s_por_frame": 0.129,
+  "caminar_s": 7.8,
+  "caminar_frames": 60,
+  "still_medio_s": 5.0,
+  "nota": "1080×1920, render de Remotion con la concurrencia por defecto, en el PC de Fabian; incluye el arranque del bundle"
+ },
+ "fase_c": {
+  "hash": {
+   "a": "57b37f2f977ccb9c",
+   "b": "57b37f2f977ccb9c",
+   "igual": true
+  },
+  "rojo": {
+   "entrada": 0.0,
+   "giro": 0.0,
+   "sorpresa": 0.0246,
+   "recula": 0.0246,
+   "impacto": 0.0245,
+   "hold": 0.0246
+  },
+  "holgura_numero_px": {
+   "76": 255,
+   "80": 97,
+   "84": 38,
+   "110": 104,
+   "120": 117
+  },
+  "alto_tadeo_sorpresa": 0.668,
+  "render": {
+   "s": 32.1,
+   "frames": 200,
+   "s_por_frame": 0.161
+  },
+  "sonido": {
+   "eventos": [
+    {
+     "f": 44,
+     "tipo": "whoosh"
+    },
+    {
+     "f": 56,
+     "tipo": "pop",
+     "ganancia": 0.5
+    },
+    {
+     "f": 68,
+     "tipo": "whoosh"
+    },
+    {
+     "f": 110,
+     "tipo": "impact",
+     "ganancia": 0.5
+    },
+    {
+     "f": 130,
+     "tipo": "whoosh"
+    },
+    {
+     "f": 144,
+     "tipo": "impact",
+     "ganancia": 1
+    }
+   ],
+   "master": {
+    "lufs_integrado": -14.9,
+    "true_peak_dbtp": -1.4,
+    "lra": 3.7
+   }
+  }
+ }
+}
