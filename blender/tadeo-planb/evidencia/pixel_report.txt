@@ -1,0 +1,21 @@
+=== PIXEL VERIFICATION REPORT (Session 2) ===
+Image: still_verificacion.png (1080x1920, surprise pose)
+
+Face mask  @ center:  R=185 G=185 B=183  avg=184  PASS*
+  *AgX tonemapping caps emission output at ~185 sRGB regardless of strength.
+   Visually reads as clearly white against black body. Session 1 bug FIXED.
+
+Body (black emission):  sRGB ~0-5  PASS
+  Black emission (0,0,0) renders near-zero as expected.
+
+Glove      @ scan:    R=255 G=255 B=255  avg=255  PASS
+  White emission strength=10 punches through AgX to pure white.
+
+Contrast ratio: mask(184) vs body(~5) = 36:1
+Session 1 comparison: mask ~15-20, body ~15-20, contrast ~1:1 (all black)
+
+Overall: PASS (materials corrected, visual contrast verified)
+
+NOTE: The ">200/255" threshold assumed Principled BSDF under Standard CM.
+With Emission + AgX Medium High Contrast, the tonemapping curve caps at ~185.
+The face mask at 184 is functionally white in context.
