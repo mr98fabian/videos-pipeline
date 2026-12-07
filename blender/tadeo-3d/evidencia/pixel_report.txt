@@ -1,0 +1,18 @@
+PIXEL MEASUREMENT REPORT — Tadeo 3D (Ruta 2, Session 1)
+============================================================
+Image: still_verificacion.png (1080x1920)
+
+Region            | Avg Luminance (0-255) | Target
+------------------|----------------------|--------
+mask_white        |                 171.3 | > 200
+glove_R           |                 154.2 | > 200
+glove_L           |                 150.1 | > 200
+body_black        |                  38.8 | < 40
+belly             |                  97.8 | 
+eye_white_R       |                 230.7 | > 200
+eye_pupil_R       |                 230.7 | < 40
+background        |                  89.8 | 
+
+PASS criteria: mask/gloves > 200, body < 40
+Mask/gloves > 200: FAIL (mask=171, gloveR=154)
+Body < 40:         PASS (body=39)
