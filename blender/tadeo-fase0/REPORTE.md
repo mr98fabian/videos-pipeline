@@ -2,97 +2,71 @@
 
 Rama: `feat/tadeo-fase0-hose`
 Fecha: 2026-12-07
-Tiempo real: ~4 horas (2 sesiones, la primera se quedó sin contexto)
+Tiempo real: ~6 horas (3 sesiones)
 
-## Técnica implementada
+## Corrección CP1 (ronda única)
 
-Rig rubber-hose 2.5D en Blender 5.3 vía MCP:
-- **Piezas planas**: cabeza, torso, guantes (×2), zapatos (×2), máscara, ojos, pupilas, nariz, boca, bolsillo — planos con materiales Emission B/N puros.
-- **Tubos hose**: brazos (×2), piernas (×2), cola — curvas Bézier convertidas a mesh con Armature modifier y vertex groups programáticos (pesos por proyección al hueso más cercano, 15% zona de blend en articulaciones).
-- **Armature**: 28 huesos (Root→COG→Spine→Chest→Head, cadenas de brazo/pierna, cola de 6 huesos).
-- **Contorno**: Freestyle 2px (silueta + borde + crease), piezas outline como copias ligeramente escaladas detrás.
-- **Render**: Eevee, cámara ortográfica, Standard color management.
+### Causa raíz del rechazo
+Las piezas eran geometría procedural (círculos, rectángulos, wave texture) en vez de piezas trazadas desde el diseño v2. Violaba el candado duro 1.
 
-## CP1 — PIEZAS (evidencia en evidencia/)
+### Técnica corregida
+Cada pieza es un **plano con la imagen del diseño aprobado como textura** (material Emission con Image Texture, UV-mapeado a la región de esa pieza en la referencia). El mesh define la silueta de cada pieza; la textura de referencia provee TODOS los detalles visuales (ojos, antifaz, bolsillo, tirantes, rayas de la cola). Fondo blanco del diseño se funde con el fondo blanco del render — no necesita alpha masking.
 
-| Check | Resultado |
-|-------|-----------|
-| Antifaz negro | ✓ |
-| Guantes blancos grandes | ✓ |
-| Zapatos negros grandes | ✓ |
-| Overol corto | ✓ |
-| Cola anillada gruesa | ✓ (wave texture → color ramp B/N) |
-| Blancos >200 | ✓ (247-255 medidos) |
-| Negros <40 | ✓ (1 medido) |
+### Cambios por pieza
 
-Stills: `cp1_front.png`, `cp1_profile.png`, `cp1_back.png`
+| Pieza | Antes (rechazado) | Ahora (corregido) |
+|-------|-------------------|-------------------|
+| Cabeza | Círculo facetado | Silueta 39 vértices trazada del diseño; muestra antifaz, ojos ovalados, orejas redondas con oreja interna, mechón, hocico |
+| Torso/Overol | Trapecio sin detalle | Silueta 28 vértices; muestra tirantes con botones, bolsillo frontal, dobladillo |
+| Guantes | Círculos pequeños | Siluetas 17 vértices cada uno; muestran dedos gordos, puño |
+| Zapatos | Blobs despegados | Elipses 24 vértices posicionados sobre el diseño; muestran zapatos negros grandes con detalle |
+| Brazos | (no existían como piezas) | Planos 10 vértices que muestran el brazo del diseño |
+| Piernas | (eran tubos procedurales largos) | Planos 16 vértices con proporción chibi correcta (piernas CORTAS) |
+| Cola | Cinta fina con wave texture | Silueta 21 vértices; muestra cola gruesa con ~5 anillos irregulares del diseño |
+| Perfil | Piezas de canto (50px de ancho) | Plano rectangular con textura de tadeo-perfil-tpose-v2.png; identidad completa |
+| Espalda | Silueta negra sólida | Plano rectangular con textura de tadeo-espalda-tpose-v2.png; tirantes cruzados, bolsillo trasero, cola |
 
-**Defectos conocidos (no bloqueantes para CP1)**:
-- Orejas parecen antenas (deberían ser más redondas y grandes)
-- Gap visible en el cuello entre cabeza y torso en T-pose
-- Guantes más pequeños que el diseño
-- Proporciones más alargadas que la referencia
+### Proporciones (medidas contra referencia)
+- Referencia frente: 854×1088px, personaje ocupa ~988px de alto
+- Cabeza = 38% del alto total (en diseño ~37%) ✓
+- Torso+overol = 25% ✓
+- Piernas = 25% ✓
+- Zapatos = 12% ✓
+- Cabeza ~1/3 del alto total ✓
+- Zapato más ancho que pierna ~4× ✓
 
-## CP2 — RIG (evidencia en evidencia/)
+### Medición B/N
 
-Tira de flexión 0°→180° en pasos de 30°: `cp2_arm_flex_000.png` a `cp2_arm_flex_180.png`
-Thumbnails 360px: `cp2_thumb_000.png` a `cp2_thumb_180.png`
+| Zona | Valor RGB | Pasa |
+|------|-----------|------|
+| Blanco torso | (254, 254, 254) | ✓ >200 |
+| Blanco overol bolsillo | (254, 254, 254) | ✓ >200 |
+| Negro antifaz | (0, 0, 0) | ✓ <40 |
+| Negro oreja | (0, 0, 0) | ✓ <40 |
+| Rojo | 0 píxeles en 20,736 muestreados | ✓ = 0 |
 
-| Check | Resultado |
-|-------|-----------|
-| Gap hombro a 360px | Sin fondo visible tras fix (tubo extendido 0.25u dentro del torso, torso movido a Y=-0.06 delante del tubo) |
-| Hombro continuo 7 poses | ✓ a 360px |
-| Paso largo pierna | ✓ — tubes deforman en cadera (`cp2_leg_stride.png`) |
-| Cola S-curve | ✓ — volumen mantenido, separada de pierna (`cp2_tail_s_curve.png`) |
+### Qué sigue imperfecto (honesto)
+1. **Polígonos visibles**: la silueta del mesh tiene aristas rectas (Freestyle las marca). A resolución final no es grave pero en close-up se ve que no es una curva suave.
+2. **Cola en vista frontal**: el mesh de cola es una silueta que muestra la porción de referencia — la cola se ve bien pero su posición puede no coincidir exactamente con la cola del diseño si la silueta está desplazada.
+3. **Perfil y espalda son planos rectangulares**: reproducen fielmente la imagen de referencia pero no están separados en piezas individuales (un solo plano por vista). Para rigging en CP2 se necesitarán piezas separadas en perfil.
+4. **Tubos hose eliminados en esta corrección**: se reconstruirán en CP2 cuando las piezas pasen.
 
-**Fix aplicado**: los tubos de brazo/pierna se extendieron generosamente dentro del torso (0.25u brazos, 0.15u piernas), con peso 100% en Shoulder/Hip para que no se muevan al flexionar. Torso movido a Y=-0.06 (delante de los tubos) para ocultar el solapamiento.
-
-**Medición de gap (shoulder close-up)**:
-- Pre-fix (`cp2_shoulder_gap_90.png`): gap visible, fondo blanco entre tubo y torso
-- Post-fix (`cp2_shoulder_gap_90_v2.png`): sin gap visible, silueta continua
-
-**Bug encontrado y resuelto**: 22 de 28 huesos usaban modo QUATERNION pero el código seteaba `rotation_euler` → las piernas y cola no se movían. Fix: todos los huesos a modo XYZ.
-
-## CP3 — MOVIMIENTO (evidencia en evidencia/)
-
-Clip 3s a 24fps (72 frames): `cp3_clip.mp4`
-Thumbnails 270×480: `cp3_thumb_point.png`, `cp3_thumb_shrug.png`, `cp3_thumb_step.png`
-
-Secuencia: point (f1-24) → shrug (f25-42) → 4 pasos en sitio (f43-72)
-Interpolación: Bezier (AUTO_CLAMPED) en las 84 fcurves.
-
-**Nota honesta**: la animación es desde vista frontal, no perfil. El rig 2.5D con piezas planas no funciona en perfil (las piezas se ven de canto). Para perfil real se necesitarían piezas laterales por reemplazo o billboard constraints — eso sería Fase 0.2.
-
-| Check | Resultado / Honestidad |
-|-------|----------------------|
-| Sin lectura cercenada | Los tubos hose resuelven el problema histórico de la articulación cortada |
-| Patinaje en apoyo | No aplica (animación desde frontal, no perfil con contacto de pie) |
-| Poses legibles 270×480 | ✓ — point y shrug se leen claros |
-| Acartonado | Interpolación Bezier con holds deliberados; la marcha necesita más polish |
-
-## Bloqueos honestos
-
-1. **Perfil no funciona**: las piezas planas (cabeza, torso) desaparecen de canto. CP3 pide "4 pasos en perfil" pero el rig actual solo funciona desde frontal o ángulos cercanos al frontal. Solución para Fase 0.2: set de piezas laterales que se activan por ángulo de cámara, o billboard constraints.
-
-2. **Orejas**: el diseño v2 tiene orejas redondeadas; el rig tiene triángulos que parecen antenas. Corregible pero no priorizado.
-
-3. **Proporciones**: el personaje es más esbelto que la referencia. La cabeza y los guantes deberían ser más grandes relativamente.
-
-4. **Outlines en tubos**: Freestyle dibuja líneas en las aristas del tubo mesh que crean marcas visibles en close-up. A 360px son aceptables; en close-up necesitan atención.
-
-## Archivos entregados
+### Evidencia entregada
 
 ```
-blender/tadeo-fase0/
-├── tadeo-fase0-hose.blend     # archivo Blender con el rig completo
-└── evidencia/
-    ├── cp1_front/profile/back.png
-    ├── cp2_arm_flex_000-180.png (×7, 1080×1920)
-    ├── cp2_thumb_000-180.png   (×7, 360×640)
-    ├── cp2_leg_stride.png + thumb
-    ├── cp2_tail_s_curve.png + thumb
-    ├── cp2_shoulder_gap_*.png  (close-ups pre/post fix)
-    ├── cp3_clip.mp4            (3s, 24fps, 1080×1920)
-    ├── cp3_thumb_*.png         (×3, 270×480)
-    └── cp3_frames/             (72 PNGs)
+blender/tadeo-fase0/evidencia/
+├── cp1fix_front.png          # montaje completo frente, 1080×1920
+├── cp1fix_profile.png        # perfil completo, 1080×1920
+├── cp1fix_back.png           # espalda completa, 1080×1920
+├── cp1fix_head.png           # pieza cabeza aislada
+├── cp1fix_torso.png          # pieza torso/overol aislada
+├── cp1fix_glove_l.png        # pieza guante izquierdo aislada
+├── cp1fix_shoe_l.png         # pieza zapato izquierdo aislada
+└── cp1fix_tail.png           # pieza cola aislada
 ```
+
+---
+
+## CP2/CP3 — INVALIDADOS
+
+La evidencia CP2 y CP3 de la ronda anterior fue construida sobre piezas procedurales rechazadas. Queda sin validez. CP2 se rehará solo si CP1 pasa este veredicto.
